@@ -27,7 +27,7 @@ cp .env.example .env
 
 ```env
 # Backend Service Configuration
-PORT=8080
+PORT=8081
 
 # Database Settings
 DB_URL=jdbc:mysql://localhost:3306/smartcoursehub_db?createDatabaseIfNotExist=true
@@ -40,7 +40,7 @@ JWT_SECRET=mySecretKeyForJWTTokenGenerationMustBeAtLeast256BitsLongForHS256Algor
 JWT_EXPIRATION=86400000
 
 # Frontend Configuration
-REACT_APP_API_BASE_URL=http://localhost:8080/api
+REACT_APP_API_BASE_URL=http://localhost:8081
 ```
 
 ---
@@ -69,7 +69,7 @@ cd server
 ./mvnw spring-boot:run
 ```
 
-The REST API will initialize on `http://localhost:8080`.  
+The REST API will initialize on `http://localhost:8081`.  
 > *Note:* On first startup, `DataInitializer` automatically seeds default admin credentials (`admin@smartcoursehub.com` / `admin123`) and initial course catalog data from `Courses_Processed.csv`.
 
 ---
@@ -95,5 +95,5 @@ The client SPA will open automatically at `http://localhost:3000`.
 ## Verification & Health Check
 
 Confirm system operation by visiting:
-- Backend Health Endpoint: `http://localhost:8080/actuator/health`
+- Backend Health Endpoint: `http://localhost:8081/actuator/health`
 - Frontend Web App: `http://localhost:3000/login`

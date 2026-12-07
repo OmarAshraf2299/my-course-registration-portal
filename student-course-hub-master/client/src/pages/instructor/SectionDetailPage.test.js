@@ -9,12 +9,14 @@ jest.mock('react-router-dom', () => ({
     Link: ({ children, to }) => <a href={to}>{children}</a>
 }), { virtual: true });
 
-// Mock the API
+// Mock the API (session-based attendance)
 jest.mock('../../api/axiosClient', () => ({
     instructorAPI: {
         getSectionById: jest.fn(),
         getSectionStudents: jest.fn(),
-        getSectionAttendanceByDate: jest.fn(),
+        getSessions: jest.fn(),
+        generateSessions: jest.fn(),
+        getSessionAttendance: jest.fn(),
         markAttendance: jest.fn()
     }
 }));
@@ -34,83 +36,76 @@ describe('SectionDetailPage', () => {
         { id: 2, studentId: 102, studentName: 'Jane Smith', status: 'ENROLLED' }
     ];
 
+    const mockSessions = [
+        { id: 7, sessionDate: '2026-01-05', startTime: '10:00', topic: 'Week 1' }
+    ];
+
+    const openModal = async () => {
+        render(<SectionDetailPage />);
+        fireEvent.click(await screen.findByText('Mark Attendance'));
+        await screen.findByText('All Present');
+    };
+
+    const statusSelects = () => screen.getAllByRole('combobox');
+
     beforeEach(() => {
         jest.clearAllMocks();
         instructorAPI.getSectionById.mockResolvedValue({ data: { data: mockSection } });
         instructorAPI.getSectionStudents.mockResolvedValue({ data: { data: mockStudents } });
-        instructorAPI.getSectionAttendanceByDate.mockResolvedValue({ data: { data: [] } });
+        instructorAPI.getSessions.mockResolvedValue({ data: { data: mockSessions } });
+        instructorAPI.getSessionAttendance.mockResolvedValue({ data: { data: [] } });
+        instructorAPI.markAttendance.mockResolvedValue({ data: { data: [] } });
     });
 
-    test('renders section details and students', async () => {
+    test('renders section details, sessions and students', async () => {
         render(<SectionDetailPage />);
 
-        await waitFor(() => {
-            expect(screen.getByText('CS101 - Intro to CS')).toBeInTheDocument();
-            expect(screen.getByText('John Doe')).toBeInTheDocument();
-            expect(screen.getByText('Jane Smith')).toBeInTheDocument();
-        });
+        expect(await screen.findByText('CS101 - Intro to CS')).toBeInTheDocument();
+        expect(screen.getByText('Week 1')).toBeInTheDocument();
+        expect(screen.getAllByText('John Doe').length).toBeGreaterThan(0);
+        expect(screen.getAllByText('Jane Smith').length).toBeGreaterThan(0);
+        expect(instructorAPI.getSessions).toHaveBeenCalledWith('1');
     });
 
-    test('opens attendance modal and fetches data', async () => {
-        render(<SectionDetailPage />);
+    test('opens attendance modal and fetches session attendance', async () => {
+        await openModal();
 
-        await waitFor(() => screen.getByText('Mark Attendance'));
-        
-        fireEvent.click(screen.getByText('Mark Attendance'));
-
-        await waitFor(() => {
-            expect(screen.getByText('Mark Attendance', { selector: '.modal-title' })).toBeInTheDocument();
-            expect(instructorAPI.getSectionAttendanceByDate).toHaveBeenCalled();
-        });
+        expect(instructorAPI.getSessionAttendance).toHaveBeenCalledWith(7);
+        expect(screen.getByText(/Mark Attendance - 2026-01-05/)).toBeInTheDocument();
+        // No existing records: everyone defaults to PRESENT
+        statusSelects().forEach(select => expect(select).toHaveValue('PRESENT'));
     });
 
     test('handles mark all present/absent', async () => {
-        render(<SectionDetailPage />);
+        await openModal();
 
-        await waitFor(() => screen.getByText('Mark Attendance'));
-        fireEvent.click(screen.getByText('Mark Attendance'));
+        fireEvent.click(screen.getByText('All Absent'));
+        statusSelects().forEach(select => expect(select).toHaveValue('ABSENT'));
 
-        await waitFor(() => screen.getByText('Mark All Present'));
-
-        const checkboxes = screen.getAllByRole('checkbox');
-        
-        // Mark all absent
-        fireEvent.click(screen.getByText('Mark All Absent'));
-        checkboxes.forEach(cb => expect(cb).not.toBeChecked());
-
-        // Mark all present
-        fireEvent.click(screen.getByText('Mark All Present'));
-        checkboxes.forEach(cb => expect(cb).toBeChecked());
+        fireEvent.click(screen.getByText('All Present'));
+        statusSelects().forEach(select => expect(select).toHaveValue('PRESENT'));
     });
-    
-    test('fetches existing attendance when date changes', async () => {
-        // Mock existing attendance for a specific date
-        instructorAPI.getSectionAttendanceByDate.mockImplementation((id, date) => {
-            if (date === '2025-01-01') {
-                return Promise.resolve({
-                    data: {
-                        data: [{ studentId: 101, present: false }, { studentId: 102, present: true }]
-                    }
-                });
-            }
-            return Promise.resolve({ data: { data: [] } });
+
+    test('loads existing attendance and saves changes', async () => {
+        instructorAPI.getSessionAttendance.mockResolvedValue({
+            data: { data: [{ studentId: 101, status: 'ABSENT' }, { studentId: 102, status: 'LATE' }] }
         });
 
-        render(<SectionDetailPage />);
+        await openModal();
 
-        await waitFor(() => screen.getByText('Mark Attendance'));
-        fireEvent.click(screen.getByText('Mark Attendance'));
+        const [john, jane] = statusSelects();
+        expect(john).toHaveValue('ABSENT');
+        expect(jane).toHaveValue('LATE');
 
-        // Change date
-        const dateInput = screen.getByLabelText('Date');
-        fireEvent.change(dateInput, { target: { value: '2025-01-01' } });
+        fireEvent.change(john, { target: { value: 'PRESENT' } });
+        fireEvent.click(screen.getByText('Save Attendance'));
 
         await waitFor(() => {
-            expect(instructorAPI.getSectionAttendanceByDate).toHaveBeenCalledWith("1", '2025-01-01');
+            expect(instructorAPI.markAttendance).toHaveBeenCalledWith(7, [
+                { studentId: 101, status: 'PRESENT' },
+                { studentId: 102, status: 'LATE' }
+            ]);
         });
-        
-        const checkboxes = screen.getAllByRole('checkbox');
-        expect(checkboxes[0]).not.toBeChecked(); // John Doe (101) - false
-        expect(checkboxes[1]).toBeChecked();     // Jane Smith (102) - true
+        expect(await screen.findByText('Attendance marked successfully')).toBeInTheDocument();
     });
 });

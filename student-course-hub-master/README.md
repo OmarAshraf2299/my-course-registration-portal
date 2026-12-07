@@ -113,7 +113,7 @@ cd server
 ./mvnw clean package
 ./mvnw spring-boot:run
 ```
-*Backend runs on `http://localhost:8080`*
+*Backend runs on `http://localhost:8081`*
 
 ### Step 3: Frontend Setup
 ```bash

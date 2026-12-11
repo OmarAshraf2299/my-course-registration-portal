@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmartCourseHub - Milestone 4 - Adaptive and Perfective Maintenance</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+  :root { --navy: #1f3a5f; --blue: #2f6fae; --pale: #eaf2fa; --line: #d6dee8; --ink: #1d2733; --muted: #5b6878; --ok: #1f7a4d; --warn: #9a6a00; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Georgia, serif; color: var(--ink); font-size: 9.2pt; line-height: 1.36; margin: 0; }
+  .page { page-break-after: always; position: relative; min-height: 0; height: 265mm; overflow: hidden; padding-bottom: 8mm; }
+  .page:last-child { page-break-after: auto; }
+  .running { font-size: 7.5pt; letter-spacing: .08em; color: var(--blue); text-align: right; font-weight: 700; margin-bottom: 4mm; }
+  .footer { position: absolute; bottom: 0; right: 0; font-size: 8pt; color: var(--muted); }
+  .kicker { font-size: 8pt; letter-spacing: .1em; color: var(--blue); font-weight: 700; text-transform: uppercase; }
+  h1 { font-family: Georgia, serif; color: var(--navy); font-size: 18pt; margin: 0.5mm 0 0.5mm; }
+  h2 { font-family: Georgia, serif; color: var(--navy); font-size: 11.5pt; margin: 3.2mm 0 1.3mm; }
+  .sub { color: var(--muted); margin: 0 0 3mm; }
+  p { margin: 1.5mm 0 2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 2mm; font-size: 8.3pt; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 1.4mm 2.2mm; font-size: 7.2pt; letter-spacing: .04em; text-transform: uppercase; }
+  td { padding: 1.15mm 2.2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f8fc; }
+  .stats { display: flex; gap: 3mm; background: var(--pale); padding: 2.6mm; margin: 2mm 0; }
+  .stat { flex: 1; text-align: center; }
+  .stat b { display: block; font-family: Georgia, serif; font-size: 17pt; color: var(--navy); }
+  .stat span { font-size: 8.2pt; color: var(--muted); }
+  .note { background: var(--pale); border-left: 3px solid var(--blue); padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; }
+  .warnnote { background: #fff6e0; border-left: 3px solid var(--warn); padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; }
+  .pair { display: flex; gap: 5mm; justify-content: center; margin: 2mm 0; }
+  figure { margin: 0; text-align: center; }
+  figure .cap { font-size: 8pt; font-weight: 700; color: var(--blue); margin-bottom: 1.5mm; text-transform: uppercase; letter-spacing: .04em; }
+  img { border: 1px solid var(--line); display: block; margin: 0 auto; }
+  .crop { overflow: hidden; border: 1px solid var(--line); }
+  .crop img { border: 0; }
+  figcaption { font-size: 7.8pt; color: var(--muted); margin-top: 1.5mm; text-align: left; }
+  .tag { display: inline-block; padding: .3mm 2mm; border-radius: 3mm; font-size: 8pt; font-weight: 700; }
+  .t-ad { background: #dcebfa; color: var(--navy); } .t-pf { background: #def3e8; color: var(--ok); }
+  .ok { color: var(--ok); font-weight: 700; }
+  code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f1f4f8; padding: 0 1mm; }
+  .team { font-size: 9.5pt; margin: 2mm 0 3mm; } .team b { color: var(--navy); letter-spacing: .05em; font-size: 8pt; }
+  .three { display: flex; gap: 4mm; justify-content: center; }
+  .small { font-size: 8.5pt; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Software Maintenance | Milestone 4 | Due end of Week 8</div>
+  <h1>Milestone 4 - Adaptive and Perfective Maintenance</h1>
+  <p class="sub">SmartCourseHub | Improving compatibility, course discovery and everyday usability</p>
+  <div class="team"><b>TEAM MEMBERS</b> &nbsp; Omar Ashraf &middot; Amr Wael &middot; Miral Adel &middot; Eman Ayman &middot; Moamen Mohamed</div>
+
+  <h2>Progress summary</h2>
+  <p>Milestone 4 continues the same Git repository used since Milestone 1. Building on the corrective fixes of Milestone 3, we
+  implemented the two requests our Milestone 2 log scheduled for Week 8: <b>MR-04 (adaptive)</b> - make the system work in more environments
+  and on smaller screens - and <b>MR-05 (perfective)</b> - improve course filtering and seat-availability guidance. Existing registration, login,
+  enrollment, withdrawal and role permissions were preserved and re-tested.</p>
+
+  <div class="stats">
+    <div class="stat"><b>19 / 19</b><span>Browser functional &amp; regression checks</span></div>
+    <div class="stat"><b>33 / 33</b><span>React tests (8 suites)</span></div>
+    <div class="stat"><b>32 / 32</b><span>Spring Boot Maven tests</span></div>
+    <div class="stat"><b>6</b><span>Changes traced to MR-04 / MR-05</span></div>
+  </div>
+
+  <h2>The improvements at a glance</h2>
+  <table>
+    <tr><th style="width:15%">ID</th><th style="width:12%">Type</th><th>Documented user need</th><th>Delivered change</th></tr>
+    <tr><td>M4-AD-01</td><td><span class="tag t-ad">Adaptive</span></td><td>MR-04: reach Enroll / Drop on phones and tablets</td><td>Responsive section cards below 1200 px; desktop table kept</td></tr>
+    <tr><td>M4-AD-02</td><td><span class="tag t-ad">Adaptive</span></td><td>MR-04: usable navigation at small widths</td><td>Collapsible role-aware menu, native labeled Account button</td></tr>
+    <tr><td>M4-AD-03</td><td><span class="tag t-ad">Adaptive</span></td><td>MR-04: run-profile / database compatibility</td><td>New <code>local</code> profile runs the system without a MySQL server</td></tr>
+    <tr><td>M4-PF-01</td><td><span class="tag t-pf">Perfective</span></td><td>MR-05: understand a course before enrolling</td><td>Course Details modal with description and credit hours</td></tr>
+    <tr><td>M4-PF-02</td><td><span class="tag t-pf">Perfective</span></td><td>MR-05: clearer search feedback</td><td>Labeled, normalised search with status messages and Clear Search</td></tr>
+    <tr><td>M4-PF-03</td><td><span class="tag t-pf">Perfective</span></td><td>MR-05: "course filtering and seat-availability guidance"</td><td>Semester filter, open-seats switch, open / almost full / full seat guide</td></tr>
+  </table>
+
+  <h2>How we followed the guide</h2>
+  <table>
+    <tr><th style="width:38%">Guide requirement</th><th>Where it is satisfied</th></tr>
+    <tr><td>At least one adaptive change</td><td>Three: M4-AD-01, M4-AD-02, M4-AD-03 (pages 2-3)</td></tr>
+    <tr><td>At least one perfective improvement</td><td>Three: M4-PF-01, M4-PF-02, M4-PF-03 (pages 4-5)</td></tr>
+    <tr><td>Explain the documented user need</td><td>Every change is a child of MR-04 or MR-05 from the Milestone 2 log (page 7)</td></tr>
+    <tr><td>Registration, withdrawal and login still work</td><td>Re-tested in the real browser plus API and unit tests (page 6)</td></tr>
+    <tr><td>Update documentation and maintenance log</td><td>README, CHANGELOG, setup and user guides; log continued from M2/M3 (pages 7-8)</td></tr>
+    <tr><td>Repository revision, commits, evidence</td><td>Branch <code>milestone-adaptive-and-perfective</code>, tag <code>milestone4</code> (page 8)</td></tr>
+  </table>
+  <div class="footer">Milestone 4 | Adaptive &amp; Perfective Maintenance | 1</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Adaptive maintenance | MR-04</div>
+  <h1>Adaptive 1 - Phones, Tablets and Navigation</h1>
+  <p class="sub">M4-AD-01 responsive course pages &middot; M4-AD-02 navigation and account controls</p>
+
+  <h2>Rationale</h2>
+  <p>At a 360 px viewport, Browse Courses needed a <b>779 px</b> table and My Courses an <b>837 px</b> table inside wrappers only <b>264 px</b> wide,
+  so the Enroll and Drop columns were clipped. Near 1024 px the navigation bar overflowed and the account trigger was not a real button.</p>
+
+  <div class="pair">
+    <figure><div class="cap">Before - 360 px table</div><div class="crop" style="width:52mm;height:100mm"><img src="../screenshots/before/360-browse.png" style="width:52mm"></div></figure>
+    <figure><div class="cap">After - 360 px cards</div><div class="crop" style="width:52mm;height:100mm"><img src="../screenshots/after/360-browse.png" style="width:52mm"></div></figure>
+    <figure><div class="cap">After - 390 px menu</div><div class="crop" style="width:52mm;height:100mm"><img src="../screenshots/final/after/390-navigation-open.png" style="width:52mm"></div></figure>
+  </div>
+  <figcaption>Figure 1. Real Chrome captures of the same Browse workflow. Before: columns run beyond the container. After: each section is a card with its action visible; navigation collapses behind the menu button.</figcaption>
+
+  <h2>Measured screen fit</h2>
+  <table>
+    <tr><th>Viewport</th><th>Before</th><th>After (measured in final run)</th></tr>
+    <tr><td>360 px</td><td>Browse table 779 px, My Courses 837 px, wrapper 264 px</td><td>Cards; page scrollWidth 360 px; filters inside viewport</td></tr>
+    <tr><td>390 px</td><td>Same wide tables in 294 px wrappers</td><td>Cards; page scrollWidth 390 px; Enroll and Drop reachable</td></tr>
+    <tr><td>768 / 1024 px</td><td>Table pressure; page overflow at 1024 px</td><td>Cards; 768 px scrollWidth 768 px; menu fits</td></tr>
+    <tr><td>1440 px</td><td>Desktop table</td><td>Desktop table kept; scrollWidth 1440 px</td></tr>
+  </table>
+
+  <h2>Impact</h2>
+  <p>Presentation-only change in <code>Navbar.js</code>, <code>StudentSectionCard.js</code>, <code>useCompactSectionLayout.js</code>, <code>App.css</code> and the two student course pages.
+  Cards and tables call the <b>same</b> enroll and drop handlers, so business rules are untouched. Admin and instructor links remain role-aware.</p>
+  <div class="footer">Milestone 4 | Adaptive &amp; Perfective Maintenance | 2</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Adaptive maintenance | MR-04</div>
+  <h1>Adaptive 2 - Running Without MySQL</h1>
+  <p class="sub">M4-AD-03 portable <code>local</code> profile and environment compatibility</p>
+
+  <h2>Rationale</h2>
+  <p>Our Milestone 2 log recorded MR-04: <i>"Java 17-targeted build on Java 21; run-profile and DB compatibility checks."</i> In practice the backend
+  could only start when a MySQL 8 server and its password were available, which blocks demonstrations, grading and new developers. When we
+  re-checked the environment in Week 8 the local MySQL password was not available to the person running the tests - a real example of the problem.</p>
+
+  <h2>What we changed</h2>
+  <table>
+    <tr><th style="width:32%">File</th><th>Change</th></tr>
+    <tr><td><code>application-local.properties</code> (new)</td><td>Embedded in-memory H2 in MySQL compatibility mode; schema created at start; catalogue re-seeded from <code>Courses_Processed.csv</code></td></tr>
+    <tr><td><code>pom.xml</code></td><td>H2 dependency moved from <code>test</code> to <code>runtime</code> scope so the profile can be used outside tests</td></tr>
+    <tr><td><code>LocalProfileCompatibilityTest.java</code> (new)</td><td>Starts the full application with profile <code>local</code>, asserts the database is H2 and that courses and sections are seeded</td></tr>
+    <tr><td><code>README.md</code>, <code>docs/setup.md</code></td><td>"Run without MySQL" instructions and the Windows startup fix below</td></tr>
+  </table>
+  <p>Start command: <code>SPRING_PROFILES_ACTIVE=local</code> and <code>JWT_SECRET=&lt;32+ characters&gt;</code>, then <code>mvnw spring-boot:run</code>. The default profile still uses MySQL; nothing changes in production.</p>
+
+  <h2>Environment finding: Windows JDK socket failure</h2>
+  <div class="warnnote">On this Windows 11 build, Tomcat failed to start under JDK 21 with <code>Unable to establish loopback connection</code>
+  (<code>UnixDomainSockets.connect: Invalid argument</code>) - an environment problem, not an application defect. Starting Java with
+  <code>-Djdk.net.unixdomain.tmpdir=&lt;short existing folder&gt;</code> fixed it. The cause and fix are now documented in the README and setup guide.</div>
+
+  <h2>Verification</h2>
+  <table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>LocalProfileCompatibilityTest (Maven)</td><td class="ok">Passed - database product H2, courses &gt; 0, sections &gt; 0</td></tr>
+    <tr><td>Live backend with <code>local</code> profile</td><td class="ok">Passed - started in 9.8 s; 136 sections served to the browser</td></tr>
+    <tr><td>All browser workflows on page 6</td><td class="ok">Ran entirely against the <code>local</code> profile</td></tr>
+    <tr><td>Java 21 runtime, Java 17 bytecode</td><td class="ok">Passed - 32/32 Maven tests</td></tr>
+    <tr><td>Java 17 runtime</td><td>Not run - no JDK 17 installed; remains open under MR-04</td></tr>
+  </table>
+  <div class="footer">Milestone 4 | Adaptive &amp; Perfective Maintenance | 3</div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Perfective maintenance | MR-05</div>
+  <h1>Perfective 1 - Course Details and Search</h1>
+  <p class="sub">M4-PF-01 Course Details &middot; M4-PF-02 clearer search feedback</p>
+
+  <div style="display:flex; gap:6mm">
+    <div style="flex:1">
+      <h2>Rationale</h2>
+      <p>The blue course code looked clickable but was static text, so students enrolled without seeing a description or credit hours.
+      The search box had no label, failed on leading spaces and gave no way back after an unmatched query.</p>
+      <h2>What the details view shows</h2>
+      <table>
+        <tr><td><b>Course</b></td><td>Name, code, description, credit hours</td></tr>
+        <tr><td><b>Section</b></td><td>Instructor, semester, schedule, room, seats</td></tr>
+        <tr><td><b>Missing data</b></td><td>Clear fallback text, never invented values</td></tr>
+        <tr><td><b>Dismiss</b></td><td>Close button or Esc; focus returns to the code</td></tr>
+      </table>
+      <h2>Search: before and after</h2>
+      <table>
+        <tr><th>Before</th><th>After</th></tr>
+        <tr><td>Unlabeled box</td><td>Visible label "Search by name, code, or instructor"</td></tr>
+        <tr><td>Spaces / case broke matches</td><td>Trimmed, case-insensitive partial match</td></tr>
+        <tr><td>No recovery from no results</td><td>Message + Clear Search, focus restored</td></tr>
+        <tr><td>Empty catalogue and load failure looked alike</td><td>Distinct messages and Try again</td></tr>
+      </table>
+    </div>
+    <figure style="width:62mm"><div class="cap">After - Course Details at 390 px</div><img src="../screenshots/final/after/390-course-details.png" style="width:62mm">
+      <figcaption>Figure 2. Live modal; values come from the student sections API.</figcaption></figure>
+  </div>
+
+  <h2>API impact</h2>
+  <p><code>SectionsDTO</code> gained two additive fields, <code>courseDescription</code> and <code>creditHours</code>, mapped in <code>SectionsService</code> from the course already loaded.
+  No new endpoint, no database migration, no permission change.</p>
+  <h2>Verified results</h2>
+  <table>
+    <tr><th>Check (final browser run)</th><th>Result</th></tr>
+    <tr><td>Search by code / name / instructor with mixed case and spaces</td><td class="ok">"cse-101" = 4, "APPLICAT" = 8, "&nbsp;&nbsp;Ms.Ayesha&nbsp;" = 2 - each equals the count computed from the API</td></tr>
+    <tr><td>Course Details opens and Escape closes it</td><td class="ok">Passed</td></tr>
+  </table>
+  <div class="footer">Milestone 4 | Adaptive &amp; Perfective Maintenance | 4</div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+  <div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Perfective maintenance | MR-05</div>
+  <h1>Perfective 2 - Filters and Seat Guidance</h1>
+  <p class="sub">M4-PF-03 completes MR-05: "Improve course filtering and seat-availability guidance"</p>
+
+  <p><b>Need.</b> Students had to scroll through 136 sections from 8 semesters with only a text box. A section with 3 seats left had the same green badge
+  as one with 30, so students could not tell which sections were about to fill.</p>
+
+  <div class="pair">
+    <figure><div class="cap">Before - search only, two seat colours</div><div class="crop" style="width:88mm;height:50mm"><img src="../screenshots/final/before/1440-browse-before-filters.png" style="width:88mm"></div></figure>
+    <figure><div class="cap">After - semester, open seats, seat guide</div><div class="crop" style="width:88mm;height:50mm"><img src="../screenshots/final/after/1440-browse-filters-and-seat-guide.png" style="width:88mm"></div></figure>
+  </div>
+  <figcaption>Figure 3. Same data at 1440 px. Before: CSE-103 with 3 seats is green like CSE-101 with 30. After: CSE-103 is "Almost full - 3 seats left" (yellow) and CSE-102 is "Full - 0 seats left" (red).</figcaption>
+
+  <div class="three" style="margin-top:3mm">
+    <figure><div class="cap">Open seats + semester</div><div class="crop" style="width:58mm;height:34mm"><img src="../screenshots/final/after/1440-semester-and-open-seats.png" style="width:93mm;margin-left:0"></div></figure>
+    <figure><div class="cap">No-match message</div><div class="crop" style="width:58mm;height:34mm"><img src="../screenshots/final/after/1440-no-match-message.png" style="width:93mm"></div></figure>
+    <figure><div class="cap">390 px filters</div><div class="crop" style="width:30mm;height:34mm"><img src="../screenshots/final/after/390-browse-filters-and-seat-guide.png" style="width:30mm"></div></figure>
+  </div>
+
+  <h2>What we changed</h2>
+  <table>
+    <tr><th style="width:28%">Control</th><th>Behaviour</th></tr>
+    <tr><td>Semester drop-down</td><td>Lists the semesters present in the data; "All semesters" by default</td></tr>
+    <tr><td>Only show sections with open seats</td><td>Hides sections with 0 seats; combines with search and semester</td></tr>
+    <tr><td>Seat guide</td><td>Green = open, yellow = almost full (5 seats or fewer), red = full; legend shown above the list</td></tr>
+    <tr><td>Clear Search</td><td>Now resets the text and both filters and returns focus to the search box</td></tr>
+  </table>
+
+  <h2>Measured results (final browser run)</h2>
+  <table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Open seats only</td><td class="ok">136 → 135 sections (the full section is hidden)</td></tr>
+    <tr><td>Semester + open seats</td><td class="ok">8 semesters offered; "BS Computer Science Semester I" → 18 sections, all from that semester</td></tr>
+    <tr><td>No match → Clear Search</td><td class="ok">Message names the filters; reset restored 136 sections and focus</td></tr>
+    <tr><td>Layout at 360 / 390 / 768 / 1440 px</td><td class="ok">No horizontal overflow; filters inside the viewport</td></tr>
+  </table>
+  <p class="small"><b>Impact:</b> client-side only, in <code>AvailableCoursesPage.js</code> and <code>App.css</code>, over the existing API data. Enroll and drop code paths are unchanged. 5 new React tests.</p>
+  <div class="footer">Milestone 4 | Adaptive &amp; Perfective Maintenance | 5</div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page">
+  <div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Testing</div>
+  <h1>Functional and Regression Testing</h1>
+  <p class="sub">New behaviour checked, and registration, login and withdrawal shown to still work</p>
+
+  <div class="stats">
+    <div class="stat"><b>19 / 19</b><span>Headless Chrome checks</span></div>
+    <div class="stat"><b>33 / 33</b><span>React tests / 8 suites</span></div>
+    <div class="stat"><b>32 / 32</b><span>Maven tests</span></div>
+    <div class="stat"><b>Exit 0</b><span>Production build</span></div>
+  </div>
+
+  <table>
+    <tr><th style="width:9%">ID</th><th style="width:33%">Test case</th><th style="width:30%">Expected</th><th>Actual</th></tr>
+    <tr><td>FT-01</td><td>Register a student through the UI</td><td>Account created with STUDENT role</td><td class="ok">Passed - redirected to /student, role STUDENT</td></tr>
+    <tr><td>FT-02</td><td>Sign out</td><td>Back to login, token removed</td><td class="ok">Passed</td></tr>
+    <tr><td>FT-03</td><td>Log in through the UI</td><td>Student dashboard opens</td><td class="ok">Passed</td></tr>
+    <tr><td>FT-04-11</td><td>Filters, seat guide, layout (page 5)</td><td>As specified</td><td class="ok">8 / 8 passed</td></tr>
+    <tr><td>RT-01</td><td>Search by name / code / instructor</td><td>Same matches as API</td><td class="ok">Passed</td></tr>
+    <tr><td>RT-02</td><td>Course Details + Escape</td><td>Opens and closes</td><td class="ok">Passed</td></tr>
+    <tr><td>RT-03</td><td>Enroll from the filtered list</td><td>Seat count drops by 1</td><td class="ok">Passed - CSE-103 seats 3 → 2</td></tr>
+    <tr><td>RT-04</td><td>Withdraw (Drop) with confirmation</td><td>Status DROPPED, seat returned</td><td class="ok">Passed - seats 2 → 3</td></tr>
+    <tr><td>RT-05</td><td>Collapsed navigation at 390 px</td><td>All student links reachable</td><td class="ok">Passed</td></tr>
+    <tr><td>RT-06</td><td>Access control</td><td>Blocked</td><td class="ok">Student → admin API 403; anonymous → student API 403</td></tr>
+    <tr><td>RT-07</td><td>M3 BUG-01: public ADMIN sign-up</td><td>Rejected</td><td class="ok">HTTP 400, role not granted</td></tr>
+    <tr><td>RT-08</td><td>M3 BUG-02 / BUG-03 (Maven)</td><td>No duplicates</td><td class="ok">6 + 12 tests passed</td></tr>
+  </table>
+
+  <div class="three">
+    <figure><div class="cap">Registration</div><div class="crop" style="width:56mm;height:35mm"><img src="../screenshots/final/after/01-register-form.png" style="width:56mm"></div></figure>
+    <figure><div class="cap">Enrolled</div><div class="crop" style="width:30mm;height:56mm"><img src="../screenshots/final/after/390-enrolled-success.png" style="width:30mm"></div></figure>
+    <figure><div class="cap">Drop confirmation</div><div class="crop" style="width:30mm;height:56mm"><img src="../screenshots/final/after/390-drop-confirmation.png" style="width:30mm"></div></figure>
+    <figure><div class="cap">Login 390 px</div><div class="crop" style="width:30mm;height:56mm"><img src="../screenshots/final/after/390-login.png" style="width:30mm"></div></figure>
+  </div>
+  <p class="small"><b>Environment:</b> React dev server on port 3000, Spring Boot on 8081 with the <code>local</code> H2 profile, Chrome headless driven by
+  <code>tools/m4-final-checks.mjs</code>. Accounts were synthetic and generated per run; no passwords are stored in the evidence.
+  <b>Not tested:</b> Java 17 runtime, real phones, screen readers, live admin/instructor browser sessions (covered by Maven MockMvc instead).</p>
+  <div class="footer">Milestone 4 | Adaptive &amp; Perfective Maintenance | 6</div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page">
+  <div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Maintenance log</div>
+  <h1>Maintenance Log and Traceability</h1>
+  <p class="sub">Continues the Milestone 2 request log and the Milestone 3 defect records</p>
+
+  <table>
+    <tr><th style="width:12%">ID</th><th style="width:9%">Parent</th><th style="width:13%">Type</th><th>Request</th><th style="width:27%">Status after M4</th></tr>
+    <tr><td>BUG-01</td><td>-</td><td>Corrective</td><td>Public sign-up granted ADMIN</td><td>Closed (M3); re-verified</td></tr>
+    <tr><td>BUG-02</td><td>-</td><td>Corrective</td><td>Duplicate weekly sessions</td><td>Closed (M3); re-verified</td></tr>
+    <tr><td>BUG-03</td><td>-</td><td>Corrective</td><td>Duplicate attendance</td><td>Closed (M3); re-verified</td></tr>
+    <tr><td><b>MR-04</b></td><td>-</td><td>Adaptive</td><td>Environment and compatibility</td><td><b>Implemented</b>; Java 17 runtime open</td></tr>
+    <tr><td>M4-AD-01</td><td>MR-04</td><td>Adaptive</td><td>Responsive course pages</td><td class="ok">Verified</td></tr>
+    <tr><td>M4-AD-02</td><td>MR-04</td><td>Adaptive</td><td>Navigation and Account button</td><td class="ok">Verified</td></tr>
+    <tr><td>M4-AD-03</td><td>MR-04</td><td>Adaptive</td><td>Run without MySQL (<code>local</code> profile)</td><td class="ok">Verified</td></tr>
+    <tr><td><b>MR-05</b></td><td>-</td><td>Perfective</td><td>Course filtering and seat guidance</td><td><b>Implemented and verified</b></td></tr>
+    <tr><td>M4-PF-01</td><td>MR-05</td><td>Perfective</td><td>Course Details modal</td><td class="ok">Verified</td></tr>
+    <tr><td>M4-PF-02</td><td>MR-05</td><td>Perfective</td><td>Clearer search feedback</td><td class="ok">Verified</td></tr>
+    <tr><td>M4-PF-03</td><td>MR-05</td><td>Perfective</td><td>Semester / open-seat filters, seat guide</td><td class="ok">Verified</td></tr>
+    <tr><td>MR-06</td><td>-</td><td>Preventive</td><td>Consolidate capacity checks</td><td>Open - Milestone 5</td></tr>
+    <tr><td>MR-07</td><td>-</td><td>Feature</td><td>Waiting list (WL-01-12)</td><td>Open - Milestone 5</td></tr>
+  </table>
+
+  <h2>Rationale and impact summary</h2>
+  <table>
+    <tr><th style="width:15%">Change</th><th style="width:28%">Why (user need)</th><th style="width:30%">Impact area</th><th>Risk control</th></tr>
+    <tr><td>M4-AD-01/02</td><td>Students on phones could not reach actions</td><td>React presentation only</td><td>Same handlers; 5 viewports tested</td></tr>
+    <tr><td>M4-AD-03</td><td>System only ran with MySQL 8</td><td>Config, pom scope, new test</td><td>Opt-in profile; MySQL default unchanged</td></tr>
+    <tr><td>M4-PF-01</td><td>Choose a section with full information</td><td>Modal + 2 additive DTO fields</td><td>No new endpoint or migration</td></tr>
+    <tr><td>M4-PF-02</td><td>Find courses and recover from no results</td><td>Search UI</td><td>Old matching preserved; tests</td></tr>
+    <tr><td>M4-PF-03</td><td>Filter list; see which sections are filling</td><td>Browse page (client side)</td><td>Enroll/drop unchanged; 5 new tests</td></tr>
+  </table>
+
+  <h2>Measurements before / after</h2>
+  <table>
+    <tr><th>Measure</th><th>Before</th><th>After</th></tr>
+    <tr><td>Browse width at 360 px</td><td>779 px table in 264 px wrapper</td><td>360 px, no overflow</td></tr>
+    <tr><td>Ways to narrow 136 sections</td><td>Text search</td><td>Text + semester + open seats</td></tr>
+    <tr><td>Seat availability levels shown</td><td>2</td><td>3</td></tr>
+    <tr><td>Database needed to start backend</td><td>MySQL 8 + password</td><td>MySQL, or none with <code>local</code></td></tr>
+    <tr><td>Automated tests</td><td>React 28, Maven 31</td><td>React 33, Maven 32</td></tr>
+  </table>
+  <div class="footer">Milestone 4 | Adaptive &amp; Perfective Maintenance | 7</div>
+</section>
+
+<!-- PAGE 8 -->
+<section class="page">
+  <div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Repository and documentation</div>
+  <h1>Git Record, Documentation and Evidence</h1>
+  <p class="sub">Submitted revision, commits and updated project documentation</p>
+
+  <h2>Repository at the submitted revision</h2>
+  <table>
+    <tr><td style="width:28%"><b>Repository</b></td><td>github.com/OmarAshraf2299/my-course-registration-portal</td></tr>
+    <tr><td><b>Branch</b></td><td><code>milestone-adaptive-and-perfective</code> (from <code>milestone3-corrective</code>)</td></tr>
+    <tr><td><b>Release tag</b></td><td><code>milestone4</code></td></tr>
+  </table>
+
+  <h2>Milestone 4 commits</h2>
+  <table>
+    <tr><th style="width:14%">Commit</th><th style="width:20%">Request</th><th>What was committed</th></tr>
+    <tr><td><code>d2d4ff9</code></td><td>M4-AD-01, AD-02</td><td>Student navigation and small-screen course layouts</td></tr>
+    <tr><td><code>ec7629a</code></td><td>M4-PF-01, PF-02</td><td>Course Details and course search refinements</td></tr>
+    <tr><td><code>f9ff264</code></td><td>Verification</td><td>First verification evidence and maintenance notes</td></tr>
+    <tr><td><code>65867ef</code></td><td>M4-AD-03</td><td>Run backend without MySQL via <code>local</code> H2 profile</td></tr>
+    <tr><td><code>f139e63</code></td><td>M4-PF-03</td><td>Semester filter, open-seats filter and seat guide</td></tr>
+    <tr><td><code>832fe91</code></td><td>Docs / evidence</td><td>README, CHANGELOG, guides, maintenance log, final test evidence</td></tr>
+  </table>
+  <p class="small">A final commit adds this report to <code>Milestone4_Final_Evidence/</code>; the <code>milestone4</code> tag points at it.</p>
+
+  <h2>Documentation updated</h2>
+  <table>
+    <tr><th style="width:30%">Document</th><th>Update</th></tr>
+    <tr><td><code>README.md</code></td><td>New student features; "Run without MySQL"; Windows startup note</td></tr>
+    <tr><td><code>CHANGELOG.md</code></td><td>Releases 1.1.0 (Milestone 3) and 1.2.0 (Milestone 4)</td></tr>
+    <tr><td><code>docs/setup.md</code></td><td><code>local</code> profile, verified runtimes, known issues</td></tr>
+    <tr><td><code>docs/usage.md</code></td><td>Student guide: search, filters, seat guide, Course Details, phone menu</td></tr>
+  </table>
+
+  <h2>Evidence package (<code>Milestone4_Final_Evidence/</code>)</h2>
+  <table>
+    <tr><td style="width:40%">Before / after screenshots</td><td>15 before and 16 after (5 viewports) + 2 MR-05 baseline + 17 final captures</td></tr>
+    <tr><td>Test results</td><td><code>Functional_and_Regression_Test_Results.md</code>, <code>results-final-after.json</code>, React / Maven / build summaries</td></tr>
+    <tr><td>Log and rationale</td><td><code>Updated_Maintenance_Request_Log.md</code>, <code>Milestone4_Rationale_and_Impact.md</code></td></tr>
+    <tr><td>Reproducible checks</td><td><code>tools/m4-final-checks.mjs</code> (setup, before, after)</td></tr>
+  </table>
+
+  <h2>Team</h2>
+  <p>Omar Ashraf &middot; Amr Wael &middot; Miral Adel &middot; Eman Ayman &middot; Moamen Mohamed</p>
+  <div class="note"><b>Scope kept.</b> Existing features stay operational. Open items are recorded rather than hidden: the Java 17 runtime check (MR-04),
+  the preventive refactor (MR-06) and the waiting list (MR-07) for Milestone 5.</div>
+  <div class="footer">Milestone 4 | Adaptive &amp; Perfective Maintenance | 8</div>
+</section>
+</body>
+</html>

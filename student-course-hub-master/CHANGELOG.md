@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-11 - Milestone 4: Adaptive and Perfective Maintenance
+
+### Added
+- **Adaptive (MR-04 / M4-AD-01, M4-AD-02):** responsive student course cards below 1200 px, collapsible role-aware navigation and a native, labeled Account button with visible focus.
+- **Adaptive (MR-04 / M4-AD-03):** portable `local` Spring profile (`application-local.properties`) that runs the full backend on embedded H2, so the system starts on machines without a MySQL server. H2 moved from `test` to `runtime` scope. Covered by `LocalProfileCompatibilityTest`.
+- **Perfective (MR-05 / M4-PF-01):** Course Details modal (description, credit hours, selected section) backed by two additive `SectionsDTO` fields.
+- **Perfective (MR-05 / M4-PF-03):** semester filter, "Only show sections with open seats" switch and a three-level seat guide (open / almost full, 5 seats or fewer / full) on Available Courses.
+
+### Changed
+- **Perfective (MR-05 / M4-PF-02):** course search is labeled, trims whitespace, is case-insensitive, handles missing fields, and Clear Search now resets the text search and both filters and returns focus to the search box.
+
+### Verified
+- React 33/33 tests (8 suites), Maven 32/32 tests, production build, and 19/19 headless Chrome functional/regression checks (registration, login, logout, enrollment, withdrawal, access control, Milestone 3 BUG-01).
+
+### Known limitations
+- A Java 17 runtime and real phones/screen readers were not available for testing; Java 21 runtime with Java 17 bytecode was used.
+
+## [1.1.0] - 2026-11-11 - Milestone 3: Corrective Maintenance
+
+### Fixed
+- BUG-01 public registration could create ADMIN accounts; BUG-02 duplicate weekly class sessions; BUG-03 duplicate attendance rows.
+
 ## [1.0.0] - 2026-08-08
 
 ### Added

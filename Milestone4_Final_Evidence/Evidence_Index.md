@@ -18,3 +18,16 @@ The before images show the original branch revision. The after images show the s
 - [Git references](Git_Commit_References.md)
 
 The screenshot manifest records the PNG dimensions and SHA-256 hashes. The ZIP includes a final Git log with all three milestone commits.
+
+## Final additions (branch `milestone-adaptive-and-perfective`)
+
+| Evidence | Location |
+| --- | --- |
+| Milestone 4 report (PDF) | `SmartCourseHub_Milestone4_Report.pdf` |
+| Rationale and impact per change | `Milestone4_Rationale_and_Impact.md` |
+| Maintenance log continuing M2/M3 IDs | `Updated_Maintenance_Request_Log.md` |
+| Final functional and regression results | `Functional_and_Regression_Test_Results.md` (final section), `results-final-after.json` |
+| MR-05 baseline (before filters) | `screenshots/final/before/` |
+| Final screenshots (17) | `screenshots/final/after/` |
+| Test and build summaries | `react-suite-summary-final.txt`, `maven-suite-summary-final.txt`, `production-build-summary-final.txt` |
+| Browser check script | `tools/m4-final-checks.mjs` |

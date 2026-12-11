@@ -58,6 +58,15 @@ This document outlines the core workflows for Administrators, Instructors, and S
 3. Click **Enroll** to register for an open section seat (system verifies capacity limits and duplicate course checks).
 4. Manage current active enrollments under **My Enrollments** (`/student/enrollments`).
 
+### Finding the Right Section (Milestone 4)
+1. Type part of a course name, code or instructor in **Search by name, code, or instructor** (upper/lower case and extra spaces do not matter).
+2. Narrow the list with the **Semester** drop-down.
+3. Switch on **Only show sections with open seats** to hide full sections.
+4. Read the seat badge: green = open, yellow = almost full (5 seats or fewer), red = full.
+5. Click a blue course code to open **Course Details** (description, credit hours, instructor, schedule, room, seats). Close it with **Close details** or **Esc**; your search stays in place.
+6. **Clear Search** resets the text and both filters at once.
+7. On phones and tablets the list is shown as cards and the menu is behind the ☰ button.
+
 ### Academic Progress & GPA Tracking
 1. Navigate to **Academic Progress** (`/student/progress`).
 2. Filter by semester term or view cumulative GPA, total earned credit hours, and detailed grade reports.

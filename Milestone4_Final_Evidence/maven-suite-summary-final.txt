@@ -1,0 +1,8 @@
+Milestone 4 final Maven suite - Java 21.0.10 runtime, Java 17 target
+Command: mvn test
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.62 s -- in io.khadijah.smartcoursehub.AttendanceRegressionTest
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.729 s -- in io.khadijah.smartcoursehub.AuthSecurityRegressionTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.030 s -- in io.khadijah.smartcoursehub.LocalProfileCompatibilityTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.735 s -- in io.khadijah.smartcoursehub.SmartCourseHubApplicationTests
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.125 s -- in io.khadijah.smartcoursehub.WeeklySessionRegressionTest
+Total: 32 tests, 0 failures, 0 errors, 0 skipped

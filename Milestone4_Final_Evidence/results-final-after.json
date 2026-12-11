@@ -1,0 +1,109 @@
+{
+  "phase": "after",
+  "executedAt": "2026-12-11T19:02:11.540Z",
+  "browser": "Chrome headless (DevTools protocol)",
+  "app": "http://localhost:3000",
+  "api": "http://localhost:8081",
+  "summary": {
+    "passed": 19,
+    "failed": 0,
+    "total": 19
+  },
+  "results": [
+    {
+      "name": "Registration through the UI (student role)",
+      "status": "Passed",
+      "actual": "Redirected to /student, stored role STUDENT"
+    },
+    {
+      "name": "Logout clears the session",
+      "status": "Passed",
+      "actual": "Returned to /login, token removed"
+    },
+    {
+      "name": "Login through the UI",
+      "status": "Passed",
+      "actual": "Student dashboard opened"
+    },
+    {
+      "name": "1440px page fits viewport with filters visible",
+      "status": "Passed",
+      "actual": "scrollWidth 1440px <= 1440px; semester filter and switch inside viewport"
+    },
+    {
+      "name": "768px page fits viewport with filters visible",
+      "status": "Passed",
+      "actual": "scrollWidth 768px <= 768px; semester filter and switch inside viewport"
+    },
+    {
+      "name": "390px page fits viewport with filters visible",
+      "status": "Passed",
+      "actual": "scrollWidth 390px <= 390px; semester filter and switch inside viewport"
+    },
+    {
+      "name": "360px page fits viewport with filters visible",
+      "status": "Passed",
+      "actual": "scrollWidth 360px <= 360px; semester filter and switch inside viewport"
+    },
+    {
+      "name": "Seat guide shows open / almost full / full",
+      "status": "Passed",
+      "actual": "Badges found: 1 full, 2 almost full"
+    },
+    {
+      "name": "Open-seats-only hides full sections",
+      "status": "Passed",
+      "actual": "136 sections found. -> 135 sections found."
+    },
+    {
+      "name": "Semester filter combines with open-seats filter",
+      "status": "Passed",
+      "actual": "8 semesters offered; \"BS Computer Science Semester I\" -> 18 sections found."
+    },
+    {
+      "name": "No-match message and Clear Search reset every filter",
+      "status": "Passed",
+      "actual": "\"No courses match “zzzz-no-course” with the selected filters. Try another search or select Clear Search.\" then reset: 136 sections found., focus on search"
+    },
+    {
+      "name": "Name / code / instructor search still works (M4 regression)",
+      "status": "Passed",
+      "actual": "\"cse-101\"=4, \"APPLICAT\"=8, \"  Ms.Ayesha \"=2"
+    },
+    {
+      "name": "Course Details opens and closes with Escape (M4 regression)",
+      "status": "Passed",
+      "actual": "Modal shown, Escape closed it"
+    },
+    {
+      "name": "Enrollment from the filtered list",
+      "status": "Passed",
+      "actual": "CSE-103: seats 3 -> 2"
+    },
+    {
+      "name": "Withdrawal (Drop) restores the seat",
+      "status": "Passed",
+      "actual": "Status DROPPED, seats 2 -> 3"
+    },
+    {
+      "name": "Collapsed navigation menu at 390px (M4 regression)",
+      "status": "Passed",
+      "actual": "Menu expanded with Browse, My Courses, Grades, Progress"
+    },
+    {
+      "name": "Student blocked from admin API; anonymous blocked from student API",
+      "status": "Passed",
+      "actual": "student->admin HTTP 403; anonymous->student HTTP 403"
+    },
+    {
+      "name": "Public registration cannot create ADMIN (Milestone 3 BUG-01 regression)",
+      "status": "Passed",
+      "actual": "HTTP 400, role not granted"
+    },
+    {
+      "name": "Local H2 profile serves the seeded catalogue (MR-04)",
+      "status": "Passed",
+      "actual": "136 sections served by the backend running with SPRING_PROFILES_ACTIVE=local (no MySQL)"
+    }
+  ]
+}

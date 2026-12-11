@@ -23,3 +23,32 @@ Executed on December 11, 2026. Browser checks used headless Chromium with emulat
 The final browser run has 24 passed checks, zero failed, and 5 layout observations. An earlier browser enrollment attempt targeted a second section for a course the evidence student already held. The application enforced its existing one-section-per-course rule. The final run selected a different course and verified enrollment and withdrawal.
 
 [Before measurements](results-before.json) · [After browser checks](results-after.json) · [React suite](react-suite-summary.txt) · [Maven suite](maven-suite-summary.txt) · [Production build](production-build-summary.txt)
+
+## Final run on branch `milestone-adaptive-and-perfective` (December 11, 2026)
+
+Backend: Spring Boot on port 8081 with `SPRING_PROFILES_ACTIVE=local` (embedded H2, 136 seeded sections). Frontend: React dev server on port 3000.
+Browser: headless Chrome driven by `tools/m4-final-checks.mjs`. Synthetic accounts are generated per run; passwords are not stored.
+
+| ID | Check | Status | Actual result |
+| --- | --- | --- | --- |
+| FT-01 | Registration through the UI | Passed | Redirected to /student, stored role STUDENT |
+| FT-02 | Logout | Passed | Returned to /login, token removed |
+| FT-03 | Login through the UI | Passed | Student dashboard opened |
+| FT-04..07 | Browse page with filters at 1440 / 768 / 390 / 360 px | Passed | scrollWidth equals viewport; semester filter and switch inside viewport |
+| FT-08 | Seat guide | Passed | 1 full, 2 almost-full badges plus open badges |
+| FT-09 | Open seats only | Passed | 136 -> 135 sections (full section hidden) |
+| FT-10 | Semester + open seats combined | Passed | 8 semesters offered; one semester -> 18 sections |
+| FT-11 | No-match message and Clear Search | Passed | Message mentions selected filters; Clear resets text, semester, switch; focus on search |
+| RT-01 | Name / code / instructor search (M4 regression) | Passed | "cse-101"=4, "APPLICAT"=8, "  Ms.Ayesha "=2 |
+| RT-02 | Course Details + Escape (M4 regression) | Passed | Modal shown, Escape closed it |
+| RT-03 | Enrollment from filtered list | Passed | CSE-103 seats 3 -> 2 |
+| RT-04 | Withdrawal (Drop) | Passed | Status DROPPED, seats 2 -> 3 |
+| RT-05 | Collapsed navigation at 390 px | Passed | Menu expanded with all student links |
+| RT-06 | Access control | Passed | student -> admin API 403; anonymous -> student API 403 |
+| RT-07 | Milestone 3 BUG-01 | Passed | Public ADMIN registration rejected (HTTP 400) |
+| AD-03 | `local` profile (MR-04) | Passed | 136 sections served without MySQL |
+
+**Totals:** browser 19/19 passed, React 33/33 (8 suites), Maven 32/32, production build exit 0.
+Raw data: [results-final-after.json](results-final-after.json), [results-final-before.json](results-final-before.json),
+[react-suite-summary-final.txt](react-suite-summary-final.txt), [maven-suite-summary-final.txt](maven-suite-summary-final.txt),
+[production-build-summary-final.txt](production-build-summary-final.txt). Screenshots: `screenshots/final/`.

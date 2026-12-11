@@ -51,6 +51,8 @@ Key motivations:
 
 ### 🎓 Student Portal
 - **Course Enrollment:** Real-time seat availability check with duplicate enrollment prevention.
+- **Course Discovery (Milestone 4):** labeled search by name, code or instructor; semester filter; "only open seats" switch; seat guide (open / almost full / full); Course Details modal with description and credit hours.
+- **Phone & Tablet Friendly (Milestone 4):** course pages switch to readable cards below 1200 px and navigation collapses into a menu.
 - **My Academic Schedule:** Manage active enrollments and drop courses within add/drop periods.
 - **Academic Progress & GPA:** Automatic calculation of term GPA, total credits earned, and degree progress.
 
@@ -99,7 +101,7 @@ For detailed architectural specifications, see [`docs/architecture.md`](docs/arc
 ### Prerequisites
 - **JDK:** Java 17 or higher
 - **Node.js:** Node v18+ and npm
-- **Database:** MySQL 8.0+ running on port 3306
+- **Database:** MySQL 8.0+ running on port 3306 *(optional for local runs - see "Run without MySQL" below)*
 
 ### Step 1: Environment Configuration
 Copy `.env.example` to set up environment variables:
@@ -122,6 +124,19 @@ npm install
 npm start
 ```
 *Frontend runs on `http://localhost:3000`*
+
+### Run without MySQL (Milestone 4 `local` profile)
+For demos, grading or development on a machine without MySQL, start the backend on the embedded H2 database.
+Data is in memory and is re-seeded from `Courses_Processed.csv` on every start.
+```powershell
+cd server
+$env:SPRING_PROFILES_ACTIVE = "local"
+$env:JWT_SECRET = "<any random string of at least 32 characters>"
+./mvnw spring-boot:run
+```
+> **Windows note:** if startup fails with `Unable to establish loopback connection`, the JDK could not create its internal
+> Unix-domain socket in the default temp folder. Add `-Djdk.net.unixdomain.tmpdir=C:\Users\<you>\uds`
+> (any short, existing folder), e.g. `java -Djdk.net.unixdomain.tmpdir=C:\Users\<you>\uds -jar target/smart-course-hub-0.0.1-SNAPSHOT.jar`.
 
 ---
 

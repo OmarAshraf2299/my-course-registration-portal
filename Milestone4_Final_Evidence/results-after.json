@@ -1,0 +1,186 @@
+[
+  {
+    "name": "Browser student login",
+    "status": "Passed",
+    "actual": "Student dashboard opened"
+  },
+  {
+    "name": "360px Browse layout and Enroll action",
+    "status": "Passed",
+    "actual": "Cards, Enroll within viewport"
+  },
+  {
+    "name": "360px navigation and account accessibility",
+    "status": "Passed",
+    "actual": "Account opened by Enter, Sign Out visible, Escape closed menu"
+  },
+  {
+    "name": "360px layout measurements",
+    "status": "Observed",
+    "browse": {
+      "page": 360,
+      "viewport": 360
+    },
+    "my": {
+      "page": 360,
+      "viewport": 360
+    }
+  },
+  {
+    "name": "360px My Courses and Drop cancel",
+    "status": "Passed",
+    "actual": "Drop visible, confirmation opened, Cancel preserved enrollment"
+  },
+  {
+    "name": "390px Browse layout and Enroll action",
+    "status": "Passed",
+    "actual": "Cards, Enroll within viewport"
+  },
+  {
+    "name": "390px navigation and account accessibility",
+    "status": "Passed",
+    "actual": "Account opened by Enter, Sign Out visible, Escape closed menu"
+  },
+  {
+    "name": "390px layout measurements",
+    "status": "Observed",
+    "browse": {
+      "page": 390,
+      "viewport": 390
+    },
+    "my": {
+      "page": 390,
+      "viewport": 390
+    }
+  },
+  {
+    "name": "390px My Courses and Drop cancel",
+    "status": "Passed",
+    "actual": "Drop visible, confirmation opened, Cancel preserved enrollment"
+  },
+  {
+    "name": "768px Browse layout and Enroll action",
+    "status": "Passed",
+    "actual": "Cards, Enroll within viewport"
+  },
+  {
+    "name": "768px navigation and account accessibility",
+    "status": "Passed",
+    "actual": "Account opened by Enter, Sign Out visible, Escape closed menu"
+  },
+  {
+    "name": "768px layout measurements",
+    "status": "Observed",
+    "browse": {
+      "page": 760,
+      "viewport": 768
+    },
+    "my": {
+      "page": 768,
+      "viewport": 768
+    }
+  },
+  {
+    "name": "768px My Courses and Drop cancel",
+    "status": "Passed",
+    "actual": "Drop visible, confirmation opened, Cancel preserved enrollment"
+  },
+  {
+    "name": "1024px Browse layout and Enroll action",
+    "status": "Passed",
+    "actual": "Cards, Enroll within viewport"
+  },
+  {
+    "name": "1024px navigation and account accessibility",
+    "status": "Passed",
+    "actual": "Account opened by Enter, Sign Out visible, Escape closed menu"
+  },
+  {
+    "name": "1024px layout measurements",
+    "status": "Observed",
+    "browse": {
+      "page": 1016,
+      "viewport": 1024
+    },
+    "my": {
+      "page": 1024,
+      "viewport": 1024
+    }
+  },
+  {
+    "name": "1024px My Courses and Drop cancel",
+    "status": "Passed",
+    "actual": "Drop visible, confirmation opened, Cancel preserved enrollment"
+  },
+  {
+    "name": "1440px Browse layout and Enroll action",
+    "status": "Passed",
+    "actual": "Table, Enroll within viewport"
+  },
+  {
+    "name": "1440px navigation and account accessibility",
+    "status": "Passed",
+    "actual": "Account opened by Enter, Sign Out visible, Escape closed menu"
+  },
+  {
+    "name": "1440px layout measurements",
+    "status": "Observed",
+    "browse": {
+      "page": 1432,
+      "table": 1216,
+      "wrapper": 1216,
+      "viewport": 1440
+    },
+    "my": {
+      "page": 1440,
+      "table": 1216,
+      "wrapper": 1216,
+      "viewport": 1440
+    }
+  },
+  {
+    "name": "1440px My Courses and Drop cancel",
+    "status": "Passed",
+    "actual": "Drop visible, confirmation opened, Cancel preserved enrollment"
+  },
+  {
+    "name": "Live mixed-case search by name",
+    "status": "Passed",
+    "actual": "8 matching sections"
+  },
+  {
+    "name": "Live mixed-case search by code",
+    "status": "Passed",
+    "actual": "4 matching sections"
+  },
+  {
+    "name": "Live mixed-case search by instructor",
+    "status": "Passed",
+    "actual": "2 matching sections"
+  },
+  {
+    "name": "No results and Clear Search",
+    "status": "Passed",
+    "actual": "Actionable empty state, restored full list and search focus"
+  },
+  {
+    "name": "Same-code details, keyboard dismissal and focus return",
+    "status": "Passed",
+    "actual": "Both sections matched their API values, Escape and Close restored focus and kept search"
+  },
+  {
+    "name": "Live enrollment after details and withdrawal",
+    "status": "Passed",
+    "actual": "Enrollment recorded, browser withdrawal persisted as DROPPED"
+  },
+  {
+    "name": "Live student authorization",
+    "status": "Passed",
+    "actual": "Student blocked from admin API, anonymous caller blocked from student API"
+  },
+  {
+    "name": "Browser logout",
+    "status": "Passed",
+    "actual": "Redirected to login and removed session from browser storage"
+  }
+]

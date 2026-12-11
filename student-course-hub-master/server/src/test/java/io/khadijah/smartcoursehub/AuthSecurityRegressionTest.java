@@ -3,7 +3,11 @@ package io.khadijah.smartcoursehub;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.khadijah.smartcoursehub.config.DataInitializer;
+import io.khadijah.smartcoursehub.entity.Courses;
+import io.khadijah.smartcoursehub.entity.Sections;
 import io.khadijah.smartcoursehub.entity.Users;
+import io.khadijah.smartcoursehub.repository.CoursesRepository;
+import io.khadijah.smartcoursehub.repository.SectionsRepository;
 import io.khadijah.smartcoursehub.repository.UsersRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -30,6 +34,8 @@ class AuthSecurityRegressionTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
     @Autowired UsersRepository users;
+    @Autowired CoursesRepository courses;
+    @Autowired SectionsRepository sections;
     @Autowired PasswordEncoder encoder;
     @MockitoBean DataInitializer initializer;
 
@@ -92,6 +98,37 @@ class AuthSecurityRegressionTest {
     void anonymousCannotUseAdminEndpoints() throws Exception {
         mvc.perform(get("/api/admin/users")).andExpect(status().isForbidden());
         mvc.perform(post("/api/admin/users").contentType(MediaType.APPLICATION_JSON).content(registration("ADMIN")))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void studentSectionListIncludesCatalogDetailsAndKeepsSectionDataDistinct() throws Exception {
+        Courses course = courses.save(Courses.builder().code("M4-101").title("Test course")
+                .description("A real description from the course record").creditHours(3).build());
+        Courses withoutDescription = courses.save(Courses.builder().code("M4-102")
+                .title("Another test course").creditHours(0).build());
+        Users instructor = users.save(Users.builder().name("Test Instructor").email("m4-instructor@example.test")
+                .password(encoder.encode(java.util.UUID.randomUUID().toString())).role("INSTRUCTOR").enabled(true).build());
+        sections.save(Sections.builder().courseId(course.getId()).instructorId(instructor.getId())
+                .semester("Fall").room("A1").schedule("Monday").capacity(8).build());
+        sections.save(Sections.builder().courseId(course.getId()).instructorId(instructor.getId())
+                .semester("Fall").room("B2").schedule("Tuesday").capacity(4).build());
+        sections.save(Sections.builder().courseId(withoutDescription.getId()).instructorId(instructor.getId())
+                .semester("Fall").capacity(8).build());
+
+        String body = mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
+                        .content(registration("STUDENT"))).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        String token = json.readTree(body).path("data").path("token").asText();
+        mvc.perform(get("/api/student/sections/available").header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[?(@.courseCode == 'M4-101')].courseDescription",
+                        org.hamcrest.Matchers.contains("A real description from the course record", "A real description from the course record")))
+                .andExpect(jsonPath("$.data[?(@.courseCode == 'M4-101')].creditHours", org.hamcrest.Matchers.contains(3, 3)))
+                .andExpect(jsonPath("$.data[?(@.room == 'A1')].schedule", org.hamcrest.Matchers.contains("Monday")))
+                .andExpect(jsonPath("$.data[?(@.room == 'B2')].availableSeats", org.hamcrest.Matchers.contains(4)))
+                .andExpect(jsonPath("$.data[?(@.courseCode == 'M4-102')].creditHours", org.hamcrest.Matchers.contains(0)));
+        mvc.perform(get("/api/admin/courses/{id}", course.getId()).header("Authorization", "Bearer " + token))
                 .andExpect(status().isForbidden());
     }
 

@@ -1,0 +1,10 @@
+﻿PASS src/pages/instructor/AssignmentsPage.test.js
+PASS src/pages/instructor/SectionDetailPage.test.js
+PASS src/App.test.js (5.028 s)
+PASS src/pages/student/AvailableCoursesPage.test.js
+PASS src/pages/student/AcademicProgressPage.test.js
+PASS src/pages/admin/SectionsPage.test.js
+PASS src/pages/admin/UsersPage.test.js
+PASS src/pages/admin/CoursesPage.test.js
+Test Suites: 8 passed, 8 total
+Tests:       28 passed, 28 total

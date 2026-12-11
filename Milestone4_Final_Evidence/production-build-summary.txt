@@ -1,0 +1,5 @@
+﻿npm run build
+Exit code 0. Compiled successfully.
+130.23 kB gzip JavaScript (main.9decda02.js).
+39.59 kB gzip CSS (main.04efe30c.css).
+An informational Browserslist data-age warning appeared.

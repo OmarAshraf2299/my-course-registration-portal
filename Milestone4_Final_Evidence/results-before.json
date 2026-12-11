@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Browser student login",
+    "status": "Passed",
+    "actual": "Student dashboard opened"
+  },
+  {
+    "name": "360px layout measurements",
+    "status": "Observed",
+    "browse": {
+      "page": 360,
+      "table": 779,
+      "wrapper": 264,
+      "viewport": 360
+    },
+    "my": {
+      "page": 360,
+      "table": 837,
+      "wrapper": 264,
+      "viewport": 360
+    }
+  },
+  {
+    "name": "390px layout measurements",
+    "status": "Observed",
+    "browse": {
+      "page": 390,
+      "table": 779,
+      "wrapper": 294,
+      "viewport": 390
+    },
+    "my": {
+      "page": 390,
+      "table": 837,
+      "wrapper": 294,
+      "viewport": 390
+    }
+  },
+  {
+    "name": "768px layout measurements",
+    "status": "Observed",
+    "browse": {
+      "page": 760,
+      "table": 779,
+      "wrapper": 632,
+      "viewport": 768
+    },
+    "my": {
+      "page": 768,
+      "table": 837,
+      "wrapper": 640,
+      "viewport": 768
+    }
+  },
+  {
+    "name": "1024px layout measurements",
+    "status": "Observed",
+    "browse": {
+      "page": 1516,
+      "table": 888,
+      "wrapper": 888,
+      "viewport": 1024
+    },
+    "my": {
+      "page": 1516,
+      "table": 896,
+      "wrapper": 896,
+      "viewport": 1024
+    }
+  },
+  {
+    "name": "1440px layout measurements",
+    "status": "Observed",
+    "browse": {
+      "page": 1568,
+      "table": 1152,
+      "wrapper": 1152,
+      "viewport": 1440
+    },
+    "my": {
+      "page": 1572,
+      "table": 1152,
+      "wrapper": 1152,
+      "viewport": 1440
+    }
+  }
+]

@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Container, Table, Button, Alert, Badge, Form, Card } from 'react-bootstrap';
 import { studentAPI } from '../../api/axiosClient';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import StudentSectionCard from '../../components/StudentSectionCard';
 import useCompactSectionLayout from '../../components/useCompactSectionLayout';
+import CourseDetailsModal from './CourseDetailsModal';
 
 const AvailableCoursesPage = () => {
     const compact = useCompactSectionLayout();
@@ -11,8 +12,12 @@ const AvailableCoursesPage = () => {
     const [enrollments, setEnrollments] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [loadError, setLoadError] = useState('');
     const [success, setSuccess] = useState('');
     const [searchQuery, setSearchQuery] = useState('');
+    const [selectedSection, setSelectedSection] = useState(null);
+    const [showDetails, setShowDetails] = useState(false);
+    const searchInput = useRef(null);
 
     const fetchData = async () => {
         try {
@@ -22,8 +27,9 @@ const AvailableCoursesPage = () => {
             ]);
             setSections(sectionsRes.data.data || []);
             setEnrollments(enrollmentsRes.data.data || []);
+            setLoadError('');
         } catch (err) {
-            setError('Failed to fetch available sections');
+            setLoadError('Could not load course sections. Please try again.');
         } finally {
             setLoading(false);
         }
@@ -47,10 +53,27 @@ const AvailableCoursesPage = () => {
         }
     };
 
-    const filteredSections = sections.filter(section => 
-        section.courseCode.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        section.courseTitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        section.instructorName.toLowerCase().includes(searchQuery.toLowerCase())
+    const query = searchQuery.trim().toLowerCase();
+    const filteredSections = sections.filter(section =>
+        !query || [section.courseCode, section.courseTitle, section.instructorName]
+            .some(value => value?.toLowerCase().includes(query))
+    );
+    const clearSearch = () => {
+        setSearchQuery('');
+        searchInput.current?.focus();
+    };
+    const renderCourseCode = section => (
+        <Button
+            variant="link"
+            className="student-course-code fw-bold"
+            aria-label={`View course details for ${section.courseCode || section.courseTitle || 'this section'}${section.schedule ? `, ${section.schedule}` : ''}`}
+            onClick={() => {
+                setSelectedSection(section);
+                setShowDetails(true);
+            }}
+        >
+            {section.courseCode || 'Course details'}
+        </Button>
     );
     const renderAvailability = section => (
         <Badge bg={section.availableSeats > 0 ? 'success' : 'danger'}>
@@ -72,23 +95,36 @@ const AvailableCoursesPage = () => {
                     <h2 className="fw-bold" style={{ color: 'var(--text-primary)' }}>Available Courses</h2>
                     <p className="text-muted mb-0">Browse and enroll in course sections</p>
                 </div>
-                <Form.Control
-                    type="text"
-                    placeholder="Search courses..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="student-course-search shadow-sm"
-                />
+                <Form.Group controlId="student-course-search" className="student-course-search">
+                    <Form.Label>Search by name, code, or instructor</Form.Label>
+                    <div className="d-flex flex-wrap gap-2">
+                        <Form.Control
+                            ref={searchInput}
+                            type="search"
+                            placeholder="Search courses..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="shadow-sm"
+                        />
+                        {searchQuery && <Button variant="outline-secondary" onClick={clearSearch}>Clear Search</Button>}
+                    </div>
+                </Form.Group>
             </div>
 
+            {loadError && <Alert variant="danger">{loadError} <Button variant="outline-danger" onClick={fetchData}>Try again</Button></Alert>}
             {error && <Alert variant="danger" dismissible onClose={() => setError('')} className="shadow-sm border-0">{error}</Alert>}
             {success && <Alert variant="success" dismissible onClose={() => setSuccess('')} className="shadow-sm border-0">{success}</Alert>}
 
-            {compact ? <ul className="student-section-grid list-unstyled">
+            <div role="status" className={filteredSections.length ? 'visually-hidden' : 'text-muted'}>
+                {!loadError && (sections.length === 0 ? 'No course sections are available right now.' :
+                    filteredSections.length === 0 ? `No courses match “${searchQuery.trim()}”. Try another search or select Clear Search.` :
+                    `${filteredSections.length} ${filteredSections.length === 1 ? 'section' : 'sections'} found.`)}
+            </div>
+            {filteredSections.length > 0 && (compact ? <ul className="student-section-grid list-unstyled">
                 {filteredSections.map(section => (
                     <StudentSectionCard
                         key={section.id}
-                        heading={<><span className="text-primary">{section.courseCode}</span> {section.courseTitle}</>}
+                        heading={<>{renderCourseCode(section)}<span className="d-block">{section.courseTitle}</span></>}
                         fields={[
                             ['Instructor', section.instructorName || 'TBD'],
                             ['Semester', section.semester || 'TBD'],
@@ -99,9 +135,6 @@ const AvailableCoursesPage = () => {
                         action={renderAction(section)}
                     />
                 ))}
-                {filteredSections.length === 0 && (
-                    <li className="text-muted">{searchQuery ? 'No courses match your search.' : 'No available sections found.'}</li>
-                )}
             </ul> :
             <Card className="student-section-table shadow-sm border-0">
                 <Card.Header className="bg-white border-0 py-3">
@@ -123,7 +156,7 @@ const AvailableCoursesPage = () => {
                             {filteredSections.map(section => (
                                 <tr key={section.id}>
                                     <td className="ps-4">
-                                        <div className="fw-bold text-primary">{section.courseCode}</div>
+                                        {renderCourseCode(section)}
                                         <div className="small text-muted">{section.courseTitle}</div>
                                     </td>
                                     <td className="fw-medium">{section.instructorName}</td>
@@ -140,17 +173,16 @@ const AvailableCoursesPage = () => {
                                     </td>
                                 </tr>
                             ))}
-                            {filteredSections.length === 0 && (
-                                <tr>
-                                    <td colSpan="6" className="text-center py-4 text-muted">
-                                        {searchQuery ? 'No courses match your search.' : 'No available sections found.'}
-                                    </td>
-                                </tr>
-                            )}
                         </tbody>
                     </Table>
                 </div>
-            </Card>}
+            </Card>)}
+            <CourseDetailsModal
+                section={selectedSection}
+                show={showDetails}
+                onHide={() => setShowDetails(false)}
+                onExited={() => setSelectedSection(null)}
+            />
         </Container>
     );
 };

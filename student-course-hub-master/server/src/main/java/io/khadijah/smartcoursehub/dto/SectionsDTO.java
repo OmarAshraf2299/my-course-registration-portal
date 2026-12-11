@@ -11,6 +11,8 @@ public class SectionsDTO implements Serializable {
     private Long courseId;
     private String courseCode;
     private String courseTitle;
+    private String courseDescription;
+    private Integer creditHours;
     private Long instructorId;
     private String instructorName;
     private String semester;

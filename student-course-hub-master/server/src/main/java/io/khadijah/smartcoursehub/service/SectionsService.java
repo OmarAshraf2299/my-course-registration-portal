@@ -150,6 +150,8 @@ public class SectionsService {
         coursesRepository.findById(section.getCourseId()).ifPresent(course -> {
             dto.setCourseCode(course.getCode());
             dto.setCourseTitle(course.getTitle());
+            dto.setCourseDescription(course.getDescription());
+            dto.setCreditHours(course.getCreditHours());
         });
 
         // Fetch instructor details

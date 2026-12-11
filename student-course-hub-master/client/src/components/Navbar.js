@@ -41,15 +41,16 @@ const Navbar = () => {
 
     return (
         <BootstrapNavbar
-            expand="lg"
+            expand="xl"
             className="navbar-modern"
             sticky="top"
             expanded={expanded}
-            onToggle={() => setExpanded(!expanded)}
+            onToggle={setExpanded}
+            aria-label="Main navigation"
         >
             <Container>
                 {/* Brand */}
-                <BootstrapNavbar.Brand as={Link} to={getDashboardLink()} className="navbar-brand-modern">
+                <BootstrapNavbar.Brand as={Link} to={getDashboardLink()} className="navbar-brand-modern" onClick={() => setExpanded(false)}>
                     <div className="brand-icon">
                         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3Z" fill="currentColor"/>
@@ -63,13 +64,7 @@ const Navbar = () => {
                 </BootstrapNavbar.Brand>
 
                 {/* Mobile Toggle */}
-                <BootstrapNavbar.Toggle aria-controls="main-navbar" className="navbar-toggler-modern">
-                    <span className="toggler-icon">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </span>
-                </BootstrapNavbar.Toggle>
+                <BootstrapNavbar.Toggle aria-controls="main-navbar" label="Toggle navigation" />
 
                 <BootstrapNavbar.Collapse id="main-navbar">
                     {user && (
@@ -225,17 +220,15 @@ const Navbar = () => {
                             {/* Right Side - User Menu */}
                             <Nav className="navbar-actions">
                                 <Dropdown align="end" className="user-dropdown">
-                                    <Dropdown.Toggle as="div" className="user-menu-toggle">
-                                        <div className="user-avatar">
+                                    <Dropdown.Toggle className="user-menu-toggle" variant="light" aria-label="Account menu">
+                                        <span className="user-avatar" aria-hidden="true">
                                             {getInitials(user.name)}
-                                        </div>
-                                        <div className="user-info d-none d-lg-block">
+                                        </span>
+                                        <span className="d-xl-none">Account</span>
+                                        <span className="user-info d-none d-xl-block">
                                             <span className="user-name">{user.name}</span>
                                             <span className="user-email">{user.email}</span>
-                                        </div>
-                                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="dropdown-arrow d-none d-lg-block">
-                                            <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
-                                        </svg>
+                                        </span>
                                     </Dropdown.Toggle>
 
                                     <Dropdown.Menu className="user-dropdown-menu">
@@ -244,13 +237,13 @@ const Navbar = () => {
                                                 {getInitials(user.name)}
                                             </div>
                                             <div className="dropdown-user-info">
-                                                <span className="dropdown-user-name">{user.name}</span>
-                                                <span className="dropdown-user-email">{user.email}</span>
-                                                <span className={`dropdown-user-role ${role.class}`}>{role.text}</span>
+                                                <span className="dropdown-user-name d-block fw-semibold">{user.name}</span>
+                                                <span className="dropdown-user-email d-block">{user.email}</span>
+                                                <span className={`dropdown-user-role d-block ${role.class}`}>{role.text}</span>
                                             </div>
                                         </div>
                                         <Dropdown.Divider />
-                                        <Dropdown.Item as={Link} to={getDashboardLink()} className="dropdown-item-modern">
+                                        <Dropdown.Item as={Link} to={getDashboardLink()} className="dropdown-item-modern" onClick={() => setExpanded(false)}>
                                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M3 13H11V3H3V13ZM3 21H11V15H3V21ZM13 21H21V11H13V21ZM13 3V9H21V3H13Z" fill="currentColor"/>
                                             </svg>

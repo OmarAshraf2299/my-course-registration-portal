@@ -2,8 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Container, Table, Button, Alert, Badge, Modal } from 'react-bootstrap';
 import { studentAPI } from '../../api/axiosClient';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import StudentSectionCard from '../../components/StudentSectionCard';
+import useCompactSectionLayout from '../../components/useCompactSectionLayout';
 
 const MyEnrollmentsPage = () => {
+    const compact = useCompactSectionLayout();
     const [enrollments, setEnrollments] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -42,16 +45,42 @@ const MyEnrollmentsPage = () => {
         }
     };
 
+    const renderStatus = enrollment => (
+        <Badge bg={enrollment.status === 'ENROLLED' ? 'success' : 'secondary'}>
+            {enrollment.status}
+        </Badge>
+    );
+    const renderDrop = enrollment => enrollment.status === 'ENROLLED' && (
+        <Button variant="outline-danger" onClick={() => handleShowDrop(enrollment)}>Drop</Button>
+    );
+
     if (loading) return <LoadingSpinner />;
 
     return (
-        <Container>
+        <Container className="student-section-page">
             <h2 className="mb-4">My Courses</h2>
 
             {error && <Alert variant="danger" dismissible onClose={() => setError('')}>{error}</Alert>}
             {success && <Alert variant="success" dismissible onClose={() => setSuccess('')}>{success}</Alert>}
 
-            <Table striped bordered hover responsive>
+            {compact ? <ul className="student-section-grid list-unstyled">
+                {enrollments.map(enrollment => (
+                    <StudentSectionCard
+                        key={enrollment.id}
+                        heading={`${enrollment.courseCode} - ${enrollment.courseTitle}`}
+                        fields={[
+                            ['Instructor', enrollment.instructorName || 'TBD'],
+                            ['Semester', enrollment.semester || 'TBD'],
+                            ['Schedule', enrollment.schedule || 'TBD'],
+                            ['Room', enrollment.room || 'No room assigned'],
+                            ['Status', renderStatus(enrollment)]
+                        ]}
+                        action={renderDrop(enrollment)}
+                    />
+                ))}
+                {enrollments.length === 0 && <li>No enrollments found</li>}
+            </ul> :
+            <Table striped bordered hover responsive className="student-enrollment-table">
                 <thead>
                     <tr>
                         <th>Course</th>
@@ -72,20 +101,10 @@ const MyEnrollmentsPage = () => {
                             <td>{enrollment.schedule || '-'}</td>
                             <td>{enrollment.room || '-'}</td>
                             <td>
-                                <Badge bg={enrollment.status === 'ENROLLED' ? 'success' : 'secondary'}>
-                                    {enrollment.status}
-                                </Badge>
+                                {renderStatus(enrollment)}
                             </td>
                             <td>
-                                {enrollment.status === 'ENROLLED' && (
-                                    <Button
-                                        variant="outline-danger"
-                                        size="sm"
-                                        onClick={() => handleShowDrop(enrollment)}
-                                    >
-                                        Drop
-                                    </Button>
-                                )}
+                                {renderDrop(enrollment)}
                             </td>
                         </tr>
                     ))}
@@ -95,7 +114,7 @@ const MyEnrollmentsPage = () => {
                         </tr>
                     )}
                 </tbody>
-            </Table>
+            </Table>}
 
             <Modal show={showDropModal} onHide={() => setShowDropModal(false)}>
                 <Modal.Header closeButton>

@@ -2,8 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Container, Table, Button, Alert, Badge, Form, Card } from 'react-bootstrap';
 import { studentAPI } from '../../api/axiosClient';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import StudentSectionCard from '../../components/StudentSectionCard';
+import useCompactSectionLayout from '../../components/useCompactSectionLayout';
 
 const AvailableCoursesPage = () => {
+    const compact = useCompactSectionLayout();
     const [sections, setSections] = useState([]);
     const [enrollments, setEnrollments] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -49,12 +52,22 @@ const AvailableCoursesPage = () => {
         section.courseTitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
         section.instructorName.toLowerCase().includes(searchQuery.toLowerCase())
     );
+    const renderAvailability = section => (
+        <Badge bg={section.availableSeats > 0 ? 'success' : 'danger'}>
+            {section.availableSeats} seats left
+        </Badge>
+    );
+    const renderAction = section => {
+        if (isEnrolled(section.id)) return <Badge bg="info">Enrolled</Badge>;
+        if (section.availableSeats <= 0) return <Badge bg="secondary">Full</Badge>;
+        return <Button onClick={() => handleEnroll(section.id)}>Enroll</Button>;
+    };
 
     if (loading) return <LoadingSpinner />;
 
     return (
-        <Container>
-            <div className="d-flex justify-content-between align-items-center mb-4">
+        <Container className="student-section-page">
+            <div className="student-browse-header mb-4">
                 <div>
                     <h2 className="fw-bold" style={{ color: 'var(--text-primary)' }}>Available Courses</h2>
                     <p className="text-muted mb-0">Browse and enroll in course sections</p>
@@ -64,15 +77,33 @@ const AvailableCoursesPage = () => {
                     placeholder="Search courses..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    style={{ width: '300px' }}
-                    className="shadow-sm"
+                    className="student-course-search shadow-sm"
                 />
             </div>
 
             {error && <Alert variant="danger" dismissible onClose={() => setError('')} className="shadow-sm border-0">{error}</Alert>}
             {success && <Alert variant="success" dismissible onClose={() => setSuccess('')} className="shadow-sm border-0">{success}</Alert>}
 
-            <Card className="shadow-sm border-0">
+            {compact ? <ul className="student-section-grid list-unstyled">
+                {filteredSections.map(section => (
+                    <StudentSectionCard
+                        key={section.id}
+                        heading={<><span className="text-primary">{section.courseCode}</span> {section.courseTitle}</>}
+                        fields={[
+                            ['Instructor', section.instructorName || 'TBD'],
+                            ['Semester', section.semester || 'TBD'],
+                            ['Schedule', section.schedule || 'TBD'],
+                            ['Room', section.room || 'No room assigned'],
+                            ['Availability', renderAvailability(section)]
+                        ]}
+                        action={renderAction(section)}
+                    />
+                ))}
+                {filteredSections.length === 0 && (
+                    <li className="text-muted">{searchQuery ? 'No courses match your search.' : 'No available sections found.'}</li>
+                )}
+            </ul> :
+            <Card className="student-section-table shadow-sm border-0">
                 <Card.Header className="bg-white border-0 py-3">
                     <h5 className="mb-0 fw-bold">Section List</h5>
                 </Card.Header>
@@ -102,25 +133,10 @@ const AvailableCoursesPage = () => {
                                         <div className="small text-muted">{section.room || 'No Room'}</div>
                                     </td>
                                     <td>
-                                        <Badge bg={section.availableSeats > 0 ? 'success' : 'danger'} className="me-2">
-                                            {section.availableSeats} seats left
-                                        </Badge>
+                                        {renderAvailability(section)}
                                     </td>
                                     <td className="text-end pe-4">
-                                        {isEnrolled(section.id) ? (
-                                            <Badge bg="info" className="px-3 py-2">Enrolled</Badge>
-                                        ) : section.availableSeats > 0 ? (
-                                            <Button
-                                                variant="primary"
-                                                size="sm"
-                                                onClick={() => handleEnroll(section.id)}
-                                                className="px-3"
-                                            >
-                                                Enroll
-                                            </Button>
-                                        ) : (
-                                            <Badge bg="secondary" className="px-3 py-2">Full</Badge>
-                                        )}
+                                        {renderAction(section)}
                                     </td>
                                 </tr>
                             ))}
@@ -134,7 +150,7 @@ const AvailableCoursesPage = () => {
                         </tbody>
                     </Table>
                 </div>
-            </Card>
+            </Card>}
         </Container>
     );
 };

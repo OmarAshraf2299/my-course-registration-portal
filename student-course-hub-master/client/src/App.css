@@ -2183,3 +2183,115 @@
     grid-template-columns: 1fr;
   }
 }
+.navbar-modern > .container {
+  gap: 0.5rem;
+  padding: 0;
+}
+
+.navbar-modern .navbar-brand-modern {
+  min-width: 0;
+  margin-right: 0;
+}
+
+.navbar-modern .navbar-toggler,
+.navbar-modern .nav-link-modern,
+.navbar-modern .user-menu-toggle {
+  min-height: 44px;
+}
+
+.navbar-modern .nav-link-modern {
+  padding-inline: 0.65rem !important;
+}
+
+.navbar-modern .user-dropdown-menu {
+  max-width: min(22rem, 100%);
+}
+
+.navbar-modern .dropdown-header,
+.navbar-modern .dropdown-item-modern,
+.navbar-modern .user-email,
+.navbar-modern .user-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.navbar-modern .user-info {
+  max-width: 10rem;
+  text-align: left;
+}
+
+.navbar-modern .user-email,
+.navbar-modern .user-name {
+  display: block;
+}
+
+.navbar-modern .navbar-toggler:focus-visible,
+.navbar-modern .nav-link-modern:focus-visible,
+.navbar-modern .user-menu-toggle:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1199.98px) {
+  .navbar-modern .navbar-collapse {
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 0.25rem;
+  }
+
+  .navbar-modern .navbar-actions {
+    margin-top: 0.5rem;
+  }
+}
+
+.container.student-section-page {
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.student-browse-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.student-course-search {
+  width: min(100%, 22rem);
+}
+
+.student-section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+
+.student-section-fields {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 0.75rem;
+}
+
+.student-section-fields dd {
+  margin: 0;
+}
+
+.student-section-card .btn {
+  min-height: 44px;
+}
+
+.student-section-table .table-responsive,
+.student-section-page > .table-responsive {
+  overflow-x: auto;
+}
+
+@media (max-width: 767.98px) {
+  .student-browse-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .student-course-search {
+    width: 100%;
+  }
+}

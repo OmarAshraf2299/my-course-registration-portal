@@ -90,7 +90,8 @@
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <scope>test</scope>
+            <!-- M4 / MR-04: runtime scope so the 'local' profile can start without a MySQL server -->
+            <scope>runtime</scope>
         </dependency>
 
         <!-- (Optional) Spring Web Services (SOAP).

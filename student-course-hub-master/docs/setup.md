@@ -92,6 +92,27 @@ The client SPA will open automatically at `http://localhost:3000`.
 
 ---
 
+## 5. Running Without MySQL (`local` profile, Milestone 4)
+
+The `local` Spring profile (`server/src/main/resources/application-local.properties`) uses an embedded
+in-memory H2 database in MySQL compatibility mode. Use it when MySQL 8 is not installed.
+
+| Variable | Value |
+| --- | --- |
+| `SPRING_PROFILES_ACTIVE` | `local` |
+| `JWT_SECRET` | random string, 32+ characters |
+| `DB_*` | not needed |
+
+Everything is recreated at startup; nothing is persisted. Production and normal development keep using MySQL.
+
+**Known Windows issue:** on some Windows builds the JDK fails with `Unable to establish loopback connection`
+when starting Tomcat. Start Java with `-Djdk.net.unixdomain.tmpdir=<short existing folder>` to fix it.
+
+**Supported runtimes verified in Milestone 4:** Java 21 runtime (Java 17 bytecode), Node 25 / npm 11,
+Chrome (current) at 360, 390, 768, 1024 and 1440 px. A Java 17 runtime was not available and remains untested.
+
+---
+
 ## Verification & Health Check
 
 Confirm system operation by visiting:

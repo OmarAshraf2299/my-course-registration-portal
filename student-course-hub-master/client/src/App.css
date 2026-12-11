@@ -2311,3 +2311,38 @@
     width: 100%;
   }
 }
+
+/* M4 / MR-05: course filters and seat guide */
+.student-course-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.5rem;
+}
+
+.student-semester-filter {
+  width: min(100%, 22rem);
+}
+
+.student-open-seats-filter {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.student-open-seats-filter .form-check-input {
+  width: 2.5rem;
+  height: 1.4rem;
+}
+
+@media (max-width: 575.98px) {
+  .student-course-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .student-semester-filter {
+    width: 100%;
+  }
+}

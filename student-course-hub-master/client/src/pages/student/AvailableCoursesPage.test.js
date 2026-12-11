@@ -62,7 +62,9 @@ describe('AvailableCoursesPage', () => {
         expect(screen.getByText('MATH201')).toBeInTheDocument();
         
         // Check availability badges
-        expect(screen.getByText('5 seats left')).toBeInTheDocument();
+        // M4 / MR-05: 5 seats is at the low-seat threshold, so the guide marks it as almost full
+        expect(screen.getByText('Almost full - 5 seats left')).toBeInTheDocument();
+        expect(screen.getByText('Full - 0 seats left')).toBeInTheDocument();
         expect(screen.getByText('Full')).toBeInTheDocument(); // Badge for MATH201
     });
 
@@ -180,5 +182,74 @@ describe('AvailableCoursesPage', () => {
         expect(dialog).toHaveTextContent('Room to be announced');
         fireEvent.keyDown(document, { key: 'Escape', keyCode: 27 });
         await waitFor(() => expect(dialog).not.toBeInTheDocument());
+    });
+
+    // ---- Milestone 4 / MR-05: course filtering and seat-availability guidance ----
+    const filterSections = [
+        ...mockSections,
+        { id: 4, courseCode: 'ENG110', courseTitle: 'Writing', instructorName: 'Dr. Lee', semester: 'Fall 2026', availableSeats: 25 }
+    ];
+
+    test('hides full sections when "open seats only" is switched on', async () => {
+        studentAPI.getAvailableSections.mockResolvedValue({ data: { data: filterSections } });
+        studentAPI.getEnrollments.mockResolvedValue({ data: { data: [] } });
+        render(<AvailableCoursesPage />);
+        await screen.findByText('MATH201');
+        fireEvent.click(screen.getByLabelText('Only show sections with open seats'));
+        expect(screen.queryByText('MATH201')).not.toBeInTheDocument();
+        expect(screen.getByText('CS101')).toBeInTheDocument();
+        expect(screen.getByText('ENG110')).toBeInTheDocument();
+        expect(screen.getByRole('status')).toHaveTextContent('2 sections found');
+    });
+
+    test('filters by semester and combines with search', async () => {
+        studentAPI.getAvailableSections.mockResolvedValue({ data: { data: filterSections } });
+        studentAPI.getEnrollments.mockResolvedValue({ data: { data: [] } });
+        render(<AvailableCoursesPage />);
+        await screen.findByText('ENG110');
+        const select = screen.getByLabelText('Semester');
+        expect(select).toHaveTextContent('All semesters');
+        fireEvent.change(select, { target: { value: 'Fall 2026' } });
+        expect(screen.getByText('ENG110')).toBeInTheDocument();
+        expect(screen.queryByText('CS101')).not.toBeInTheDocument();
+        fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'calculus' } });
+        expect(screen.getByRole('status')).toHaveTextContent(/No courses match.*calculus.*selected filters/);
+    });
+
+    test('Clear Search resets the text search and both filters', async () => {
+        studentAPI.getAvailableSections.mockResolvedValue({ data: { data: filterSections } });
+        studentAPI.getEnrollments.mockResolvedValue({ data: { data: [] } });
+        render(<AvailableCoursesPage />);
+        await screen.findByText('ENG110');
+        fireEvent.change(screen.getByLabelText('Semester'), { target: { value: 'Spring 2026' } });
+        fireEvent.click(screen.getByLabelText('Only show sections with open seats'));
+        expect(screen.getByRole('status')).toHaveTextContent('1 section found');
+        fireEvent.click(screen.getByRole('button', { name: 'Clear Search' }));
+        expect(screen.getByLabelText('Semester')).toHaveValue('');
+        expect(screen.getByLabelText('Only show sections with open seats')).not.toBeChecked();
+        expect(screen.getByRole('searchbox')).toHaveFocus();
+        expect(screen.getByRole('status')).toHaveTextContent('3 sections found');
+    });
+
+    test('explains when filters alone exclude every section', async () => {
+        studentAPI.getAvailableSections.mockResolvedValue({ data: { data: [mockSections[1]] } });
+        studentAPI.getEnrollments.mockResolvedValue({ data: { data: [] } });
+        render(<AvailableCoursesPage />);
+        await screen.findByText('MATH201');
+        fireEvent.click(screen.getByLabelText('Only show sections with open seats'));
+        expect(screen.getByRole('status')).toHaveTextContent('No sections match the selected filters');
+    });
+
+    test('shows open, almost-full and full seat guidance', async () => {
+        studentAPI.getAvailableSections.mockResolvedValue({ data: { data: [
+            { ...mockSections[0], id: 11, availableSeats: 1 },
+            { ...mockSections[0], id: 12, courseCode: 'CS102', availableSeats: 6 },
+            { ...mockSections[1] }
+        ] } });
+        studentAPI.getEnrollments.mockResolvedValue({ data: { data: [] } });
+        render(<AvailableCoursesPage />);
+        expect(await screen.findByText('Almost full - 1 seat left')).toBeInTheDocument();
+        expect(screen.getByText('6 seats left')).toBeInTheDocument();
+        expect(screen.getByText('Full - 0 seats left')).toBeInTheDocument();
     });
 });

@@ -6,6 +6,8 @@ import StudentSectionCard from '../../components/StudentSectionCard';
 import useCompactSectionLayout from '../../components/useCompactSectionLayout';
 import CourseDetailsModal from './CourseDetailsModal';
 
+export const LOW_SEAT_THRESHOLD = 5;
+
 const AvailableCoursesPage = () => {
     const compact = useCompactSectionLayout();
     const [sections, setSections] = useState([]);
@@ -15,6 +17,8 @@ const AvailableCoursesPage = () => {
     const [loadError, setLoadError] = useState('');
     const [success, setSuccess] = useState('');
     const [searchQuery, setSearchQuery] = useState('');
+    const [openSeatsOnly, setOpenSeatsOnly] = useState(false);
+    const [semesterFilter, setSemesterFilter] = useState('');
     const [selectedSection, setSelectedSection] = useState(null);
     const [showDetails, setShowDetails] = useState(false);
     const searchInput = useRef(null);
@@ -54,12 +58,19 @@ const AvailableCoursesPage = () => {
     };
 
     const query = searchQuery.trim().toLowerCase();
+    // M4 / MR-05: semester and open-seat filters combine with the text search.
+    const semesters = [...new Set(sections.map(section => section.semester).filter(Boolean))].sort();
+    const filtersActive = Boolean(query || openSeatsOnly || semesterFilter);
     const filteredSections = sections.filter(section =>
-        !query || [section.courseCode, section.courseTitle, section.instructorName]
-            .some(value => value?.toLowerCase().includes(query))
+        (!query || [section.courseCode, section.courseTitle, section.instructorName]
+            .some(value => value?.toLowerCase().includes(query))) &&
+        (!openSeatsOnly || section.availableSeats > 0) &&
+        (!semesterFilter || section.semester === semesterFilter)
     );
     const clearSearch = () => {
         setSearchQuery('');
+        setOpenSeatsOnly(false);
+        setSemesterFilter('');
         searchInput.current?.focus();
     };
     const renderCourseCode = section => (
@@ -75,11 +86,15 @@ const AvailableCoursesPage = () => {
             {section.courseCode || 'Course details'}
         </Button>
     );
-    const renderAvailability = section => (
-        <Badge bg={section.availableSeats > 0 ? 'success' : 'danger'}>
-            {section.availableSeats} seats left
-        </Badge>
-    );
+    // M4 / MR-05: seat-availability guidance (full, almost full, open).
+    const renderAvailability = section => {
+        const seats = section.availableSeats;
+        if (seats <= 0) return <Badge bg="danger">Full - 0 seats left</Badge>;
+        if (seats <= LOW_SEAT_THRESHOLD) {
+            return <Badge bg="warning" text="dark">Almost full - {seats} {seats === 1 ? 'seat' : 'seats'} left</Badge>;
+        }
+        return <Badge bg="success">{seats} seats left</Badge>;
+    };
     const renderAction = section => {
         if (isEnrolled(section.id)) return <Badge bg="info">Enrolled</Badge>;
         if (section.availableSeats <= 0) return <Badge bg="secondary">Full</Badge>;
@@ -106,9 +121,29 @@ const AvailableCoursesPage = () => {
                             onChange={(e) => setSearchQuery(e.target.value)}
                             className="shadow-sm"
                         />
-                        {searchQuery && <Button variant="outline-secondary" onClick={clearSearch}>Clear Search</Button>}
+                        {filtersActive && <Button variant="outline-secondary" onClick={clearSearch}>Clear Search</Button>}
                     </div>
                 </Form.Group>
+            </div>
+            <div className="student-course-filters mb-3" aria-label="Course filters" role="group">
+                <Form.Group controlId="student-semester-filter" className="student-semester-filter">
+                    <Form.Label>Semester</Form.Label>
+                    <Form.Select value={semesterFilter} onChange={(e) => setSemesterFilter(e.target.value)}>
+                        <option value="">All semesters</option>
+                        {semesters.map(semester => <option key={semester} value={semester}>{semester}</option>)}
+                    </Form.Select>
+                </Form.Group>
+                <Form.Check
+                    type="switch"
+                    id="student-open-seats-filter"
+                    className="student-open-seats-filter"
+                    label="Only show sections with open seats"
+                    checked={openSeatsOnly}
+                    onChange={(e) => setOpenSeatsOnly(e.target.checked)}
+                />
+                <p className="small text-muted mb-0 student-seat-legend">
+                    Seat guide: <Badge bg="success">open</Badge> <Badge bg="warning" text="dark">almost full (5 or fewer)</Badge> <Badge bg="danger">full</Badge>
+                </p>
             </div>
 
             {loadError && <Alert variant="danger">{loadError} <Button variant="outline-danger" onClick={fetchData}>Try again</Button></Alert>}
@@ -117,7 +152,7 @@ const AvailableCoursesPage = () => {
 
             <div role="status" className={filteredSections.length ? 'visually-hidden' : 'text-muted'}>
                 {!loadError && (sections.length === 0 ? 'No course sections are available right now.' :
-                    filteredSections.length === 0 ? `No courses match “${searchQuery.trim()}”. Try another search or select Clear Search.` :
+                    filteredSections.length === 0 ? (query ? `No courses match “${searchQuery.trim()}” with the selected filters. Try another search or select Clear Search.` : 'No sections match the selected filters. Change the filters or select Clear Search.') :
                     `${filteredSections.length} ${filteredSections.length === 1 ? 'section' : 'sections'} found.`)}
             </div>
             {filteredSections.length > 0 && (compact ? <ul className="student-section-grid list-unstyled">

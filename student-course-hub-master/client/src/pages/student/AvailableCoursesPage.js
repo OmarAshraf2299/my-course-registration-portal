@@ -12,6 +12,8 @@ const AvailableCoursesPage = () => {
     const compact = useCompactSectionLayout();
     const [sections, setSections] = useState([]);
     const [enrollments, setEnrollments] = useState([]);
+    const [waitlist, setWaitlist] = useState([]);
+    const [busySectionId, setBusySectionId] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [loadError, setLoadError] = useState('');
@@ -32,6 +34,14 @@ const AvailableCoursesPage = () => {
             setSections(sectionsRes.data.data || []);
             setEnrollments(enrollmentsRes.data.data || []);
             setLoadError('');
+            // M5 / MR-07: waiting-list places are extra information; if they fail to load,
+            // the course list still works and the Join buttons stay available.
+            try {
+                const waitlistRes = await studentAPI.getWaitlist();
+                setWaitlist(waitlistRes?.data?.data || []);
+            } catch (waitlistErr) {
+                setWaitlist([]);
+            }
         } catch (err) {
             setLoadError('Could not load course sections. Please try again.');
         } finally {
@@ -47,6 +57,9 @@ const AvailableCoursesPage = () => {
         return enrollments.some(e => e.sectionId === sectionId);
     };
 
+    const waitingEntry = (sectionId) =>
+        waitlist.find(entry => entry.sectionId === sectionId && entry.status === 'WAITING');
+
     const handleEnroll = async (sectionId) => {
         try {
             await studentAPI.enroll(sectionId);
@@ -56,6 +69,26 @@ const AvailableCoursesPage = () => {
             setError(err.response?.data?.message || 'Failed to enroll');
         }
     };
+
+    // M5 / MR-07: join / leave the waiting list of a full section
+    const runWaitlistAction = async (sectionId, action, fallbackError) => {
+        setBusySectionId(sectionId);
+        setError('');
+        setSuccess('');
+        try {
+            const response = await action();
+            setSuccess(response?.data?.message || 'Done.');
+            await fetchData();
+        } catch (err) {
+            setError(err.response?.data?.message || fallbackError);
+        } finally {
+            setBusySectionId(null);
+        }
+    };
+    const handleJoinWaitlist = section => runWaitlistAction(section.id,
+        () => studentAPI.joinWaitlist(section.id), 'Could not join the waiting list');
+    const handleLeaveWaitlist = (section, entry) => runWaitlistAction(section.id,
+        () => studentAPI.leaveWaitlist(entry.id), 'Could not leave the waiting list');
 
     const query = searchQuery.trim().toLowerCase();
     // M4 / MR-05: semester and open-seat filters combine with the text search.
@@ -95,9 +128,37 @@ const AvailableCoursesPage = () => {
         }
         return <Badge bg="success">{seats} seats left</Badge>;
     };
+    const renderWaitingCount = section => section.waitingCount > 0 && (
+        <div className="small text-muted student-waiting-count">
+            {section.waitingCount} {section.waitingCount === 1 ? 'student' : 'students'} waiting
+        </div>
+    );
+    const renderAvailabilityCell = section => <>{renderAvailability(section)}{renderWaitingCount(section)}</>;
     const renderAction = section => {
         if (isEnrolled(section.id)) return <Badge bg="info">Enrolled</Badge>;
-        if (section.availableSeats <= 0) return <Badge bg="secondary">Full</Badge>;
+        const entry = waitingEntry(section.id);
+        const busy = busySectionId === section.id;
+        if (entry) {
+            return (
+                <div className="student-waitlist-action">
+                    <Badge bg="warning" text="dark">On waiting list - position {entry.position} of {entry.waitingCount}</Badge>
+                    <Button variant="outline-secondary" size="sm" disabled={busy}
+                        aria-label={`Leave the waiting list for ${section.courseCode || 'this section'}`}
+                        onClick={() => handleLeaveWaitlist(section, entry)}>
+                        Leave
+                    </Button>
+                </div>
+            );
+        }
+        if (section.availableSeats <= 0) {
+            return (
+                <Button variant="outline-primary" disabled={busy}
+                    aria-label={`Join the waiting list for ${section.courseCode || 'this section'}`}
+                    onClick={() => handleJoinWaitlist(section)}>
+                    Join Waiting List
+                </Button>
+            );
+        }
         return <Button onClick={() => handleEnroll(section.id)}>Enroll</Button>;
     };
 
@@ -108,7 +169,7 @@ const AvailableCoursesPage = () => {
             <div className="student-browse-header mb-4">
                 <div>
                     <h2 className="fw-bold" style={{ color: 'var(--text-primary)' }}>Available Courses</h2>
-                    <p className="text-muted mb-0">Browse and enroll in course sections</p>
+                    <p className="text-muted mb-0">Browse and enroll in course sections. Full section? Join its waiting list - you are enrolled automatically when a seat opens.</p>
                 </div>
                 <Form.Group controlId="student-course-search" className="student-course-search">
                     <Form.Label>Search by name, code, or instructor</Form.Label>
@@ -165,7 +226,7 @@ const AvailableCoursesPage = () => {
                             ['Semester', section.semester || 'TBD'],
                             ['Schedule', section.schedule || 'TBD'],
                             ['Room', section.room || 'No room assigned'],
-                            ['Availability', renderAvailability(section)]
+                            ['Availability', renderAvailabilityCell(section)]
                         ]}
                         action={renderAction(section)}
                     />
@@ -201,7 +262,7 @@ const AvailableCoursesPage = () => {
                                         <div className="small text-muted">{section.room || 'No Room'}</div>
                                     </td>
                                     <td>
-                                        {renderAvailability(section)}
+                                        {renderAvailabilityCell(section)}
                                     </td>
                                     <td className="text-end pe-4">
                                         {renderAction(section)}

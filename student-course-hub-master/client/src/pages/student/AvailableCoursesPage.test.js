@@ -8,13 +8,17 @@ jest.mock('../../api/axiosClient', () => ({
     studentAPI: {
         getAvailableSections: jest.fn(),
         getEnrollments: jest.fn(),
-        enroll: jest.fn()
+        enroll: jest.fn(),
+        getWaitlist: jest.fn(),
+        joinWaitlist: jest.fn(),
+        leaveWaitlist: jest.fn()
     }
 }));
 
 describe('AvailableCoursesPage', () => {
     beforeEach(() => {
         jest.clearAllMocks();
+        studentAPI.getWaitlist.mockResolvedValue({ data: { data: [] } });
     });
 
     const mockSections = [
@@ -65,7 +69,8 @@ describe('AvailableCoursesPage', () => {
         // M4 / MR-05: 5 seats is at the low-seat threshold, so the guide marks it as almost full
         expect(screen.getByText('Almost full - 5 seats left')).toBeInTheDocument();
         expect(screen.getByText('Full - 0 seats left')).toBeInTheDocument();
-        expect(screen.getByText('Full')).toBeInTheDocument(); // Badge for MATH201
+        // M5 / MR-07: a full section now offers the waiting list instead of a plain "Full" badge
+        expect(screen.getByRole('button', { name: 'Join the waiting list for MATH201' })).toBeInTheDocument();
     });
 
     test('filters sections by search query', async () => {
@@ -251,5 +256,58 @@ describe('AvailableCoursesPage', () => {
         expect(await screen.findByText('Almost full - 1 seat left')).toBeInTheDocument();
         expect(screen.getByText('6 seats left')).toBeInTheDocument();
         expect(screen.getByText('Full - 0 seats left')).toBeInTheDocument();
+    });
+
+    // ---- M5 / MR-07 waiting list ----
+    test('joins the waiting list of a full section and shows the new position', async () => {
+        studentAPI.getAvailableSections.mockResolvedValue({ data: { data: mockSections } });
+        studentAPI.getEnrollments.mockResolvedValue({ data: { data: [] } });
+        studentAPI.joinWaitlist.mockResolvedValue({ data: { message: 'You joined the waiting list. Your position is 1.' } });
+        render(<AvailableCoursesPage />);
+        const join = await screen.findByRole('button', { name: 'Join the waiting list for MATH201' });
+        studentAPI.getAvailableSections.mockResolvedValue({ data: { data: [mockSections[0], { ...mockSections[1], waitingCount: 1 }] } });
+        studentAPI.getWaitlist.mockResolvedValue({ data: { data: [
+            { id: 7, sectionId: 2, status: 'WAITING', position: 1, waitingCount: 1 }
+        ] } });
+        fireEvent.click(join);
+        expect(studentAPI.joinWaitlist).toHaveBeenCalledWith(2);
+        expect(await screen.findByText('You joined the waiting list. Your position is 1.')).toBeInTheDocument();
+        expect(screen.getByText('On waiting list - position 1 of 1')).toBeInTheDocument();
+        expect(screen.getByText('1 student waiting')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Join the waiting list for MATH201' })).not.toBeInTheDocument();
+    });
+
+    test('leaves the waiting list', async () => {
+        studentAPI.getAvailableSections.mockResolvedValue({ data: { data: mockSections } });
+        studentAPI.getEnrollments.mockResolvedValue({ data: { data: [] } });
+        studentAPI.getWaitlist.mockResolvedValue({ data: { data: [
+            { id: 7, sectionId: 2, status: 'WAITING', position: 2, waitingCount: 3 }
+        ] } });
+        studentAPI.leaveWaitlist.mockResolvedValue({ data: { message: 'You left the waiting list.' } });
+        render(<AvailableCoursesPage />);
+        expect(await screen.findByText('On waiting list - position 2 of 3')).toBeInTheDocument();
+        studentAPI.getWaitlist.mockResolvedValue({ data: { data: [] } });
+        fireEvent.click(screen.getByRole('button', { name: 'Leave the waiting list for MATH201' }));
+        expect(studentAPI.leaveWaitlist).toHaveBeenCalledWith(7);
+        expect(await screen.findByText('You left the waiting list.')).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: 'Join the waiting list for MATH201' })).toBeInTheDocument();
+    });
+
+    test('shows the server message when joining is refused (duplicate request)', async () => {
+        studentAPI.getAvailableSections.mockResolvedValue({ data: { data: mockSections } });
+        studentAPI.getEnrollments.mockResolvedValue({ data: { data: [] } });
+        studentAPI.joinWaitlist.mockRejectedValue({ response: { data: { message: 'You are already on the waiting list for this section.' } } });
+        render(<AvailableCoursesPage />);
+        fireEvent.click(await screen.findByRole('button', { name: 'Join the waiting list for MATH201' }));
+        expect(await screen.findByText('You are already on the waiting list for this section.')).toBeInTheDocument();
+    });
+
+    test('still lists courses if the waiting list cannot be loaded', async () => {
+        studentAPI.getAvailableSections.mockResolvedValue({ data: { data: mockSections } });
+        studentAPI.getEnrollments.mockResolvedValue({ data: { data: [] } });
+        studentAPI.getWaitlist.mockRejectedValue(new Error('network'));
+        render(<AvailableCoursesPage />);
+        expect(await screen.findByText('CS101')).toBeInTheDocument();
+        expect(screen.queryByText('Could not load course sections. Please try again.')).not.toBeInTheDocument();
     });
 });

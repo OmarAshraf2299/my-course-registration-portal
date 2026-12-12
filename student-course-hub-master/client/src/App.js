@@ -23,6 +23,7 @@ import AssignmentsPage from './pages/instructor/AssignmentsPage';
 import StudentDashboard from './pages/student/StudentDashboard';
 import AvailableCoursesPage from './pages/student/AvailableCoursesPage';
 import MyEnrollmentsPage from './pages/student/MyEnrollmentsPage';
+import MyWaitingListPage from './pages/student/MyWaitingListPage';
 import GradesPage from './pages/student/GradesPage';
 import AcademicProgressPage from './pages/student/AcademicProgressPage';
 
@@ -138,6 +139,14 @@ function App() {
             element={
               <ProtectedRoute allowedRoles={['STUDENT']}>
                 <MyEnrollmentsPage />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/student/waitlist" 
+            element={
+              <ProtectedRoute allowedRoles={['STUDENT']}>
+                <MyWaitingListPage />
               </ProtectedRoute>
             } 
           />

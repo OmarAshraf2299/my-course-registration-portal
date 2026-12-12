@@ -193,6 +193,17 @@ const Navbar = () => {
                                         </Nav.Link>
                                         <Nav.Link
                                             as={Link}
+                                            to="/student/waitlist"
+                                            className={`nav-link-modern ${location.pathname.includes('/student/waitlist') ? 'active' : ''}`}
+                                            onClick={() => setExpanded(false)}
+                                        >
+                                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="nav-icon">
+                                                <path d="M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2ZM12 20C7.59 20 4 16.41 4 12S7.59 4 12 4 20 7.59 20 12 16.41 20 12 20ZM12.5 7H11V13L16.2 16.2L17 14.9L12.5 12.2V7Z" fill="currentColor"/>
+                                            </svg>
+                                            <span>Waiting List</span>
+                                        </Nav.Link>
+                                        <Nav.Link
+                                            as={Link}
                                             to="/student/grades"
                                             className={`nav-link-modern ${location.pathname.includes('/student/grades') ? 'active' : ''}`}
                                             onClick={() => setExpanded(false)}

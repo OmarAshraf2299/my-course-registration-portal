@@ -9,7 +9,8 @@ jest.mock('../../api/axiosClient', () => ({
         getAll: jest.fn(),
         create: jest.fn(),
         update: jest.fn(),
-        delete: jest.fn()
+        delete: jest.fn(),
+        getWaitlist: jest.fn()
     },
     coursesAPI: {
         getAll: jest.fn()
@@ -97,5 +98,32 @@ describe('SectionsPage', () => {
         // MATH201 (Fall 2025) should be visible, CS101 should not
         expect(screen.getByText('MATH201')).toBeInTheDocument();
         expect(screen.queryByText('CS101')).not.toBeInTheDocument();
+    });
+
+    test('M5: shows a section waiting list in promotion order', async () => {
+        sectionsAPI.getAll.mockResolvedValue({ data: { data: [{ ...mockSections[0], availableSeats: 0, waitingCount: 2 }] } });
+        coursesAPI.getAll.mockResolvedValue({ data: { data: [] } });
+        usersAPI.getInstructors.mockResolvedValue({ data: { data: [] } });
+        sectionsAPI.getWaitlist.mockResolvedValue({ data: { data: [
+            { id: 1, position: 1, studentName: 'First Student', studentEmail: 'first@example.test' },
+            { id: 2, position: 2, studentName: 'Second Student', studentEmail: 'second@example.test' }
+        ] } });
+        render(<SectionsPage />);
+        expect(await screen.findByText('2 waiting')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Waiting list for CS101' }));
+        expect(await screen.findByText('First Student')).toBeInTheDocument();
+        const rows = screen.getAllByRole('row').map(row => row.textContent);
+        expect(rows.findIndex(r => r.includes('First Student'))).toBeLessThan(rows.findIndex(r => r.includes('Second Student')));
+        expect(sectionsAPI.getWaitlist).toHaveBeenCalledWith(mockSections[0].id);
+    });
+
+    test('M5: an empty waiting list says so', async () => {
+        sectionsAPI.getAll.mockResolvedValue({ data: { data: mockSections } });
+        coursesAPI.getAll.mockResolvedValue({ data: { data: [] } });
+        usersAPI.getInstructors.mockResolvedValue({ data: { data: [] } });
+        sectionsAPI.getWaitlist.mockResolvedValue({ data: { data: [] } });
+        render(<SectionsPage />);
+        fireEvent.click(await screen.findByRole('button', { name: 'Waiting list for CS101' }));
+        expect(await screen.findByText('Nobody is waiting for this section.')).toBeInTheDocument();
     });
 });

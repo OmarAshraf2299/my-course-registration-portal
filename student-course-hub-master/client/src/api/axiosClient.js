@@ -73,6 +73,8 @@ export const sectionsAPI = {
     create: (sectionData) => axiosClient.post('/api/admin/sections', sectionData),
     update: (id, sectionData) => axiosClient.put(`/api/admin/sections/${id}`, sectionData),
     delete: (id) => axiosClient.delete(`/api/admin/sections/${id}`),
+    // M5 / MR-07: current waiting-list queue for one section
+    getWaitlist: (id) => axiosClient.get(`/api/admin/sections/${id}/waitlist`),
 };
 
 // Instructor API
@@ -102,6 +104,10 @@ export const studentAPI = {
     getAllEnrollments: () => axiosClient.get('/api/student/enrollments/all'),
     enroll: (sectionId) => axiosClient.post('/api/student/enrollments', { sectionId }),
     dropCourse: (enrollmentId) => axiosClient.post(`/api/student/enrollments/${enrollmentId}/drop`),
+    // M5 / MR-07: waiting list
+    getWaitlist: () => axiosClient.get('/api/student/waitlist'),
+    joinWaitlist: (sectionId) => axiosClient.post('/api/student/waitlist', { sectionId }),
+    leaveWaitlist: (entryId) => axiosClient.post(`/api/student/waitlist/${entryId}/cancel`),
     getAttendance: () => axiosClient.get('/api/student/attendance'),
     getAttendanceSummary: () => axiosClient.get('/api/student/attendance/summary'),
     getAssignments: () => axiosClient.get('/api/student/assignments'),

@@ -12,6 +12,11 @@ const SectionsPage = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const [showModal, setShowModal] = useState(false);
     const [editingSection, setEditingSection] = useState(null);
+    // M5 / MR-07: waiting-list viewer
+    const [queueSection, setQueueSection] = useState(null);
+    const [queue, setQueue] = useState([]);
+    const [queueError, setQueueError] = useState('');
+    const [queueLoading, setQueueLoading] = useState(false);
     const [formData, setFormData] = useState({
         courseId: '',
         instructorId: '',
@@ -102,6 +107,21 @@ const SectionsPage = () => {
         }
     };
 
+    const handleShowQueue = async (section) => {
+        setQueueSection(section);
+        setQueue([]);
+        setQueueError('');
+        setQueueLoading(true);
+        try {
+            const response = await sectionsAPI.getWaitlist(section.id);
+            setQueue(response.data.data || []);
+        } catch (err) {
+            setQueueError(err.response?.data?.message || 'Could not load the waiting list');
+        } finally {
+            setQueueLoading(false);
+        }
+    };
+
     const handleDelete = async (id) => {
         if (window.confirm('Are you sure you want to delete this section?')) {
             try {
@@ -173,6 +193,9 @@ const SectionsPage = () => {
                                             {section.availableSeats} seats left
                                         </Badge>
                                         <span className="small text-muted">({section.enrolledCount}/{section.capacity})</span>
+                                        {section.waitingCount > 0 && (
+                                            <div className="small text-muted">{section.waitingCount} waiting</div>
+                                        )}
                                     </td>
                                     <td className="text-end pe-4">
                                         <Button
@@ -182,6 +205,15 @@ const SectionsPage = () => {
                                             onClick={() => handleShowModal(section)}
                                         >
                                             Edit
+                                        </Button>
+                                        <Button
+                                            variant="outline-secondary"
+                                            size="sm"
+                                            className="me-2"
+                                            aria-label={`Waiting list for ${section.courseCode}`}
+                                            onClick={() => handleShowQueue(section)}
+                                        >
+                                            Waiting List{section.waitingCount > 0 ? ` (${section.waitingCount})` : ''}
                                         </Button>
                                         <Button
                                             variant="outline-danger"
@@ -287,6 +319,40 @@ const SectionsPage = () => {
                         </Button>
                     </Modal.Footer>
                 </Form>
+            </Modal>
+            <Modal show={Boolean(queueSection)} onHide={() => setQueueSection(null)} centered size="lg">
+                <Modal.Header closeButton>
+                    <Modal.Title className="fw-bold">
+                        Waiting List - {queueSection?.courseCode} ({queueSection?.semester})
+                    </Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                    <p className="small text-muted">
+                        Seats: {queueSection?.enrolledCount}/{queueSection?.capacity} taken. When a student drops or you raise
+                        the capacity, the first eligible student below is enrolled automatically.
+                    </p>
+                    {queueError && <Alert variant="danger">{queueError}</Alert>}
+                    {queueLoading ? <p>Loading...</p> : (
+                        <Table size="sm" striped className="mb-0">
+                            <thead>
+                                <tr><th>#</th><th>Student</th><th>Email</th><th>Joined</th></tr>
+                            </thead>
+                            <tbody>
+                                {queue.map(entry => (
+                                    <tr key={entry.id}>
+                                        <td>{entry.position}</td>
+                                        <td>{entry.studentName}</td>
+                                        <td>{entry.studentEmail}</td>
+                                        <td>{entry.joinedAt ? new Date(entry.joinedAt).toLocaleString() : '-'}</td>
+                                    </tr>
+                                ))}
+                                {!queueError && queue.length === 0 && (
+                                    <tr><td colSpan="4" className="text-center text-muted">Nobody is waiting for this section.</td></tr>
+                                )}
+                            </tbody>
+                        </Table>
+                    )}
+                </Modal.Body>
             </Modal>
         </Container>
     );

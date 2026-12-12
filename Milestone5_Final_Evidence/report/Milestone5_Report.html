@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmartCourseHub - Milestone 5 - Waiting List and Preventive Maintenance</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+  :root { --navy: #1f3a5f; --blue: #2f6fae; --pale: #eaf2fa; --line: #d6dee8; --ink: #1d2733; --muted: #5b6878; --ok: #1f7a4d; --warn: #9a6a00; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Georgia, serif; color: var(--ink); font-size: 9.2pt; line-height: 1.36; margin: 0; }
+  .page { page-break-after: always; position: relative; min-height: 0; height: 265mm; overflow: hidden; padding-bottom: 8mm; }
+  .page:last-child { page-break-after: auto; }
+  .running { font-size: 7.5pt; letter-spacing: .08em; color: var(--blue); text-align: right; font-weight: 700; margin-bottom: 4mm; }
+  .footer { position: absolute; bottom: 0; right: 0; font-size: 8pt; color: var(--muted); }
+  .kicker { font-size: 8pt; letter-spacing: .1em; color: var(--blue); font-weight: 700; text-transform: uppercase; }
+  h1 { font-family: Georgia, serif; color: var(--navy); font-size: 18pt; margin: 0.5mm 0 0.5mm; }
+  h2 { font-family: Georgia, serif; color: var(--navy); font-size: 11.5pt; margin: 3.2mm 0 1.3mm; }
+  .sub { color: var(--muted); margin: 0 0 3mm; }
+  p { margin: 1.5mm 0 2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 2mm; font-size: 8.3pt; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 1.4mm 2.2mm; font-size: 7.2pt; letter-spacing: .04em; text-transform: uppercase; }
+  td { padding: 1.15mm 2.2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f8fc; }
+  .stats { display: flex; gap: 3mm; background: var(--pale); padding: 2.6mm; margin: 2mm 0; }
+  .stat { flex: 1; text-align: center; }
+  .stat b { display: block; font-family: Georgia, serif; font-size: 17pt; color: var(--navy); }
+  .stat span { font-size: 8.2pt; color: var(--muted); }
+  .note { background: var(--pale); border-left: 3px solid var(--blue); padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; }
+  .warnnote { background: #fff6e0; border-left: 3px solid var(--warn); padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; }
+  .pair { display: flex; gap: 5mm; justify-content: center; margin: 2mm 0; }
+  figure { margin: 0; text-align: center; }
+  figure .cap { font-size: 8pt; font-weight: 700; color: var(--blue); margin-bottom: 1.5mm; text-transform: uppercase; letter-spacing: .04em; }
+  img { border: 1px solid var(--line); display: block; margin: 0 auto; }
+  .crop { overflow: hidden; border: 1px solid var(--line); }
+  .crop img { border: 0; }
+  figcaption { font-size: 7.8pt; color: var(--muted); margin-top: 1.5mm; text-align: left; }
+  .tag { display: inline-block; padding: .3mm 2mm; border-radius: 3mm; font-size: 8pt; font-weight: 700; }
+  .t-ad { background: #dcebfa; color: var(--navy); } .t-pf { background: #def3e8; color: var(--ok); } .t-pv { background: #fdecd3; color: #8a4b00; } .t-wl { background: #e6e0fa; color: #4b2a9a; } .t-bug { background: #fde2e2; color: #9b1c1c; }
+  pre { font-family: Consolas, monospace; font-size: 6.7pt; background: #f4f6f9; border: 1px solid var(--line); padding: 2mm 2.5mm; margin: 1.5mm 0; white-space: pre-wrap; line-height: 1.3; }
+  .cols { display: flex; gap: 4mm; } .cols > div { flex: 1; min-width: 0; }
+  .flow { display:flex; align-items:center; gap:2mm; justify-content:center; margin: 2mm 0; font-size: 8.4pt; } .flow span.b { border:1.5px solid var(--blue); border-radius: 2mm; padding: 1.2mm 2.5mm; background:#fff; } .flow span.a { color: var(--muted); }
+  .ok { color: var(--ok); font-weight: 700; }
+  code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f1f4f8; padding: 0 1mm; }
+  .team { font-size: 9.5pt; margin: 2mm 0 3mm; } .team b { color: var(--navy); letter-spacing: .05em; font-size: 8pt; }
+  .three { display: flex; gap: 4mm; justify-content: center; }
+  .small { font-size: 8.5pt; }
+</style>
+</head>
+<body>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Software Maintenance | Milestone 5 | Due end of Week 10</div>
+  <h1>Milestone 5 - Waiting List and Preventive Maintenance</h1>
+  <p class="sub">SmartCourseHub | Delivering the waiting-list enhancement and making the enrollment code easier to maintain</p>
+  <div class="team"><b>TEAM MEMBERS</b> &nbsp; Omar Ashraf &middot; Amr Wael &middot; Miral Adel &middot; Eman Ayman &middot; Moamen Mohamed</div>
+
+  <h2>Progress summary</h2>
+  <p>Milestone 5 continues the same Git repository and builds directly on the Milestone 4 branch. It delivers the two requests that our
+  Milestone 2 log planned for Week 10: <b>MR-07</b> - a waiting list for full sections with fair, first-eligible promotion - and
+  <b>MR-06 (preventive)</b> - consolidate the enrollment and capacity checks that were repeated in several places. While checking validation,
+  limits and access control we also found and fixed <b>BUG-04</b> (a role denial returned 400 instead of 403) and closed a race on the last seat.
+  All existing features (login, search, enrollment, withdrawal, admin tools and the Milestone 3/4 fixes) were re-tested and still work.</p>
+
+  <div class="stats">
+    <div class="stat"><b>12 / 12</b><span>Waiting-list acceptance criteria (WL-01..12)</span></div>
+    <div class="stat"><b>57 / 57</b><span>Spring Boot tests (25 new)</span></div>
+    <div class="stat"><b>43 / 43</b><span>React tests (10 new)</span></div>
+    <div class="stat"><b>23 / 23</b><span>Browser &amp; API checks, 14 screenshots</span></div>
+  </div>
+
+  <h2>What was delivered</h2>
+  <table>
+    <tr><th style="width:13%">ID</th><th style="width:13%">Type</th><th>Need (from the log)</th><th>Delivered change</th></tr>
+    <tr><td>M5-WL-01</td><td><span class="tag t-wl">Feature</span></td><td>MR-07: join a full section's queue, no duplicates</td><td>Join / Leave on Browse, My Waiting List page with position and status</td></tr>
+    <tr><td>M5-WL-02</td><td><span class="tag t-wl">Feature</span></td><td>MR-07: fair behaviour when a seat opens</td><td>First eligible student enrolled automatically; ineligible entries skipped with a reason</td></tr>
+    <tr><td>M5-WL-03</td><td><span class="tag t-wl">Feature</span></td><td>MR-07: no overbooking, safe failure</td><td>Section row lock; promotion in the same transaction (rollback)</td></tr>
+    <tr><td>M5-WL-04</td><td><span class="tag t-wl">Feature</span></td><td>MR-07: staff can see who is waiting</td><td>Admin Waiting List viewer; more seats -> waiting students enrolled</td></tr>
+    <tr><td>M5-PV-01/02</td><td><span class="tag t-pv">Preventive</span></td><td>MR-06: repeated eligibility / capacity checks</td><td><code>EnrollmentPolicy</code> + <code>EnrollmentStatus</code>; behaviour pinned by characterization tests</td></tr>
+    <tr><td>BUG-04</td><td><span class="tag t-bug">Corrective</span></td><td>Found during the access-control check</td><td>Role denial now 403 Forbidden instead of 400</td></tr>
+  </table>
+
+  <h2>How we followed the guide</h2>
+  <table>
+    <tr><th style="width:42%">Guide requirement</th><th>Where it is satisfied</th></tr>
+    <tr><td>Join when full; prevent duplicate entries</td><td>WL-01, WL-03 (incl. 10 concurrent requests) - pages 2-3, 7</td></tr>
+    <tr><td>Behaviour when a seat opens: first-eligible order, clear status</td><td>Rules on page 2, demonstration on page 4, ADR-004</td></tr>
+    <tr><td>Check data validation, enrollment limits, access control</td><td>Page 7 (row lock, 20-thread race test, BUG-04, roles)</td></tr>
+    <tr><td>At least one preventive refactoring, behaviour preserved</td><td>Page 6: before/after, measurements, 8/8 characterization tests before and after</td></tr>
+    <tr><td>Edge cases: full, withdrawal, duplicate, empty list, invalid user/action</td><td>Page 5 and the edge-case table on page 7</td></tr>
+    <tr><td>Submit: feature evidence, refactoring + module diagram, tests, log</td><td>Pages 2-8 and the evidence package (index on page 8)</td></tr>
+  </table>
+  <div class="footer">Milestone 5 | Waiting List &amp; Preventive Maintenance | 1</div>
+</section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">MR-07 | Waiting list</div>
+  <h1>Defined behaviour</h1>
+  <p class="sub">What happens, in which order, and what the student sees (decision recorded as ADR-004)</p>
+  <div class="cols">
+  <div>
+  <h2>Joining (WL-01 to WL-04)</h2>
+  <p>A student may join a section's waiting list only if <b>all</b> of these hold - otherwise a clear message is shown:</p>
+  <table>
+    <tr><th>Rule</th><th>Message when broken</th></tr>
+    <tr><td>Section is full</td><td>Seats are still available in this section. Please enroll directly.</td></tr>
+    <tr><td>Not already in this course</td><td>You are already enrolled in a section for this course.</td></tr>
+    <tr><td>Not already waiting here</td><td>You are already on the waiting list for this section.</td></tr>
+    <tr><td>Active student account</td><td>Only active student accounts can do this.</td></tr>
+    <tr><td>Section exists / id given</td><td>404 Section not found / 400 Section ID is required</td></tr>
+  </table>
+  <p class="small">The student id always comes from the login token, never from the request, so nobody can join or leave for someone else.</p>
+  </div>
+  <div>
+  <h2>When a seat opens (WL-06, WL-07, WL-11)</h2>
+  <p>A seat opens when a student <b>drops</b> or an admin <b>raises the capacity</b>. In the same transaction, for each free seat:</p>
+  <table>
+    <tr><th style="width:8%">#</th><th>Step</th></tr>
+    <tr><td>1</td><td>Take the earliest <code>WAITING</code> entry (first come, first served).</td></tr>
+    <tr><td>2</td><td>Check it again: account still active? not already in the course?</td></tr>
+    <tr><td>3</td><td>Not eligible -> <b>SKIPPED</b> with the reason; go to the next entry.</td></tr>
+    <tr><td>4</td><td>Eligible -> enrolled, entry <b>PROMOTED</b>: "A seat opened and you were enrolled automatically." Their other waiting places for the course are closed.</td></tr>
+    <tr><td>5</td><td>Stop when seats or entries run out. Empty queue -> the seat simply stays free (WL-10).</td></tr>
+  </table>
+  </div></div>
+  <table class="small" style="margin-top:2mm">
+    <tr><th style="width:18%">Status</th><th>Meaning shown to the student</th></tr>
+    <tr><td><b>WAITING</b></td><td>"Waiting - position X of Y" - in the queue; position updates as others are enrolled or leave</td></tr>
+    <tr><td><b>PROMOTED</b></td><td>"Enrolled from waiting list" - a seat opened and you were enrolled automatically</td></tr>
+    <tr><td><b>SKIPPED</b></td><td>Not eligible when your turn came (reason shown), the next student was served</td></tr>
+    <tr><td><b>CANCELLED</b></td><td>"Left / closed" - you left, or enrolled in this course another way</td></tr>
+  </table>
+  <div class="note">Every seat-changing action (enroll, drop, join, leave, capacity change) first locks the section row, so two requests on the same
+  section run one after another. If anything fails during promotion, the whole action - including the drop - is rolled back (WL-12).</div>
+  <div class="pair">
+    <figure style="width:88mm"><div class="cap">Before</div><div class="crop" style="width:88mm;height:60mm"><img src="../screenshots/00-before-m4-full-section-no-waiting-list.png" style="width:88mm"></div><figcaption>Milestone 4: a full section (CSE-102) only shows a "Full" badge - the student can do nothing.</figcaption></figure>
+    <figure style="width:88mm"><div class="cap">After</div><div class="crop" style="width:88mm;height:60mm"><img src="../screenshots/01-browse-full-section-join-button.png" style="width:88mm"></div><figcaption>Milestone 5: the full section offers "Join Waiting List".</figcaption></figure>
+  </div>
+  <div class="footer">Milestone 5 | Waiting List &amp; Preventive Maintenance | 2</div>
+</section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">MR-07 | Demonstration 1 of 3</div>
+  <h1>Joining and following the queue</h1>
+  <p class="sub">Real browser run against the real backend (headless Chrome, built website, <code>local</code> profile). CSE-101 Section A was set to 1 seat and filled by a test student.</p>
+  <figure style="width:182mm"><div class="cap">Student - Browse</div><div class="crop" style="width:182mm;height:110mm"><img src="../screenshots/02-browse-joined-position-1.png" style="width:182mm"></div><figcaption>WL-01: Amira joins. The message says "Your position is 1"; the row now shows "On waiting list - position 1 of 1", a Leave button, and "1 student waiting" under the seat badge. A second click is impossible in the UI, and a repeated API request returns HTTP 400 "You are already on the waiting list for this section." with still exactly one entry (WL-03).</figcaption></figure>
+  <div class="pair">
+    <figure style="width:88mm"><div class="cap">Student - My Waiting List</div><div class="crop" style="width:88mm;height:62mm"><img src="../screenshots/03-my-waiting-list-position-1-of-2.png" style="width:88mm"></div><figcaption>WL-05: after Basel joins too, Amira's new My Waiting List page shows "Waiting - position 1 of 2" and only her own entry.</figcaption></figure>
+    <figure style="width:88mm"><div class="cap">Admin - queue viewer</div><div class="crop" style="width:88mm;height:62mm"><img src="../screenshots/04-admin-waiting-list-modal.png" style="width:88mm"></div><figcaption>Admin - Sections - Waiting List: the queue in promotion order (1 Amira, 2 Basel) with join times.</figcaption></figure>
+  </div>
+  <div class="footer">Milestone 5 | Waiting List &amp; Preventive Maintenance | 3</div>
+</section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">MR-07 | Demonstration 2 of 3</div>
+  <h1>A seat opens: automatic, first-eligible promotion</h1>
+  <p class="sub">WL-06 and WL-08 - the student holding the only seat drops the course through the normal My Courses page.</p>
+  <div class="pair">
+    <figure style="width:88mm"><div class="cap">1. Withdrawal</div><div class="crop" style="width:88mm;height:70mm"><img src="../screenshots/05-holder-confirms-drop.png" style="width:88mm"></div><figcaption>The seat holder confirms the drop. The drop message is unchanged ("Course dropped successfully").</figcaption></figure>
+    <figure style="width:88mm"><div class="cap">2. First student enrolled</div><div class="crop" style="width:88mm;height:70mm"><img src="../screenshots/06-promoted-student-my-courses.png" style="width:88mm"></div><figcaption>Amira (first in line) now has CSE-101 under My Courses - enrolled automatically. Section: 1 of 1 seats taken.</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure style="width:88mm"><div class="cap">3. Status for the promoted student</div><div class="crop" style="width:88mm;height:70mm"><img src="../screenshots/07-promoted-student-history.png" style="width:88mm"></div><figcaption>Clear status update: "Enrolled from waiting list" with the note "A seat opened and you were enrolled automatically."</figcaption></figure>
+    <figure style="width:88mm"><div class="cap">4. Queue moves up</div><div class="crop" style="width:88mm;height:70mm"><img src="../screenshots/08-queue-moved-up.png" style="width:88mm"></div><figcaption>Basel moved up: "Waiting - position 1 of 1". Capacity was never exceeded (WL-08).</figcaption></figure>
+  </div>
+  <div class="note"><b>WL-11 (several seats):</b> with 3 students waiting, the admin raised the capacity from 1 to 3. Result: the first two were
+  <b>PROMOTED</b> and the third kept <b>WAITING</b>; the section showed 3/3. <b>WL-07:</b> in the automated tests a deactivated student at the front of the
+  queue is <b>SKIPPED</b> with a reason and the next student is enrolled; a promoted student's place in another section's queue of the same course is closed.</div>
+  <div class="footer">Milestone 5 | Waiting List &amp; Preventive Maintenance | 4</div>
+</section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">MR-07 | Demonstration 3 of 3</div>
+  <h1>Edge cases: leaving, empty list, phones</h1>
+  <p class="sub">WL-09 and WL-10, plus the invalid-request checks the guide asks for.</p>
+  <div class="pair">
+    <figure style="width:88mm"><div class="cap">Leaving the list</div><div class="crop" style="width:88mm;height:60mm"><img src="../screenshots/09-left-waiting-list.png" style="width:88mm"></div><figcaption>WL-09: Basel clicks Leave. The entry moves to History as "Left / closed". Rejoining later puts a student at the end of the queue (automated test).</figcaption></figure>
+    <figure style="width:88mm"><div class="cap">Empty waiting list</div><div class="crop" style="width:88mm;height:60mm"><img src="../screenshots/10-admin-empty-waiting-list.png" style="width:88mm"></div><figcaption>Empty waiting list: the admin viewer says "Nobody is waiting for this section."</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure style="width:88mm"><div class="cap">Withdrawal with empty queue</div><div class="crop" style="width:88mm;height:60mm"><img src="../screenshots/11-empty-queue-seat-free-enroll.png" style="width:88mm"></div><figcaption>WL-10: Amira drops while nobody is waiting - the seat simply becomes free and the normal Enroll button returns.</figcaption></figure>
+    <div style="display:flex;gap:3mm"><figure style="width:42mm"><div class="crop" style="width:42mm;height:70mm"><img src="../screenshots/12-phone-390-join-button.png" style="width:42mm"></div><figcaption>Phone 390 px: Join button fits the screen.</figcaption></figure><figure style="width:42mm"><div class="crop" style="width:42mm;height:70mm"><img src="../screenshots/13-phone-390-my-waiting-list.png" style="width:42mm"></div><figcaption>Phone 390 px: My Waiting List as cards.</figcaption></figure></div>
+  </div>
+  <h2>Invalid users and actions (WL-02, WL-04) - API results from the same run</h2>
+  <table>
+    <tr><th>Request</th><th>Result</th></tr>
+    <tr><td>Join a section that still has free seats</td><td>400 "Seats are still available in this section. Please enroll directly."</td></tr>
+    <tr><td>Join section 999999 / join without a section id</td><td>404 "Section not found: 999999" / 400 {"sectionId":"Section ID is required"}</td></tr>
+    <tr><td>Join without logging in / with an admin token</td><td>403 / 403</td></tr>
+    <tr><td>Student opens the admin queue / cancels another student's entry</td><td>403 / 400 "This waiting-list entry does not belong to you"</td></tr>
+  </table>
+  <div class="footer">Milestone 5 | Waiting List &amp; Preventive Maintenance | 5</div>
+</section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">MR-06 | Preventive maintenance</div>
+  <h1>Refactoring: one home for the enrollment rules</h1>
+  <p class="sub">Remove duplicated validation and separate responsibilities - while proving that behaviour did not change.</p>
+  <div class="cols">
+  <div><h2>Before (commit 9e1d1cd)</h2>
+<pre>Sections section = sectionsRepository.findById(id); // no lock
+if (existsByStudentIdAndCourseIdAndStatus(.., "ENROLLED"))
+    throw "You are already enrolled in a section ..."
+Optional&lt;Enrollments&gt; existing = findByStudentIdAndSectionId(..)
+if (existing.isPresent()) {
+  if (status.equals("ENROLLED")) throw ...
+  else if (status.equals("DROPPED")) {
+    Long n = countEnrolledBySection(id);   // capacity #1
+    if (n &gt;= section.getCapacity()) throw "Section full..."
+    ... save; return
+  }
+}
+Long n = countEnrolledBySection(id);       // capacity #2
+if (n &gt;= section.getCapacity()) throw "Section full..."
+... build; save; return
+// capacity #3: SectionsService.update()</pre></div>
+  <div><h2>After (Milestone 5)</h2>
+<pre>Sections section = policy.lockSection(id); // + row lock
+policy.requireNotEnrolledInCourse(student, course);
+Enrollments e = findByStudentIdAndSectionId(..)
+        .orElseGet(() -&gt; new Enrollments(..));
+if (ENROLLED.equals(e.getStatus())) throw ...
+policy.requireFreeSeat(section);  // the only capacity rule
+e.setStatus(EnrollmentStatus.ENROLLED);
+save(e);
+waitlistService.releaseEntriesAfterDirectEnrollment(..);
+return e.getId();
+
+// policy = EnrollmentPolicy, also used by WaitlistService
+// (join, promotion eligibility) and SectionsService
+// (capacity edits)</pre></div></div>
+  <div class="cols">
+  <div>
+  <table>
+    <tr><th>Measure</th><th>Before</th><th>After</th></tr>
+    <tr><td><code>enroll()</code> length</td><td>45 lines</td><td class="ok">18 lines</td></tr>
+    <tr><td><code>if</code> branches in <code>enroll()</code></td><td>6</td><td class="ok">1</td></tr>
+    <tr><td>Copies of the capacity check</td><td>3</td><td class="ok">1 rule</td></tr>
+    <tr><td>"ENROLLED"/"DROPPED" literals</td><td>14</td><td class="ok">2 (constants)</td></tr>
+    <tr><td>Characterization tests</td><td>8 / 8</td><td class="ok">8 / 8</td></tr>
+  </table></div>
+  <div><div class="note small" style="margin-top:1.5mm"><b>How behaviour was preserved:</b> 8 characterization tests were written first and run on the
+  <b>old</b> code (8/8), pinning every message, status code, the re-use of a dropped row, capacity on re-enrollment and the admin capacity rule.
+  After the refactoring the same tests passed again (8/8), together with the full suite (57/57). A new rule such as prerequisites now
+  changes one class and applies to direct enrollment and waiting-list promotion alike (ADR-005).</div></div></div>
+  <h2>Changed-module diagram</h2>
+  <img src="../diagrams/changed-modules.png" style="width:138mm">
+  <div class="footer">Milestone 5 | Waiting List &amp; Preventive Maintenance | 6</div>
+</section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Testing | Validation, limits and access control</div>
+  <h1>Feature tests and edge-case results</h1>
+  <p class="sub">Maven 57/57 &middot; React 43/43 &middot; production build OK &middot; browser/API 23/23 (run 2026-12-12)</p>
+  <table>
+    <tr><th style="width:7%">ID</th><th style="width:33%">Acceptance criterion (Milestone 2)</th><th>Automated test(s)</th><th style="width:22%">Live evidence</th><th style="width:6%">Result</th></tr>
+    <tr><td>WL-01</td><td>Full section lets an eligible student join</td><td><code>wl01JoinFullSection</code>; React join test</td><td>Screens 01, 02</td><td class="ok">Pass</td></tr>
+    <tr><td>WL-02</td><td>Free seat: normal enrollment, not the queue</td><td><code>wl02OpenSectionUsesNormalEnrollment</code></td><td>API 400</td><td class="ok">Pass</td></tr>
+    <tr><td>WL-03</td><td>Duplicate / concurrent joins create one entry</td><td><code>wl03DuplicateJoin</code>; 10 parallel joins -> 1 entry</td><td>API 400, 1 entry</td><td class="ok">Pass</td></tr>
+    <tr><td>WL-04</td><td>Invalid, unauthorized, already-enrolled refused</td><td><code>wl04InvalidRequests</code> (incl. deactivated student)</td><td>Page 5 table</td><td class="ok">Pass</td></tr>
+    <tr><td>WL-05</td><td>Student sees own position / status only</td><td><code>wl05OwnStatusOnly</code>; 4 React tests</td><td>Screen 03</td><td class="ok">Pass</td></tr>
+    <tr><td>WL-06</td><td>Withdrawal enrolls the earliest eligible student</td><td><code>wl06PromotionOnWithdrawal</code></td><td>Screens 05-08</td><td class="ok">Pass</td></tr>
+    <tr><td>WL-07</td><td>Ineligible entry skipped, not blocking</td><td><code>wl07IneligibleSkipped</code>, <code>wl07bOtherQueueReleased</code></td><td>-</td><td class="ok">Pass</td></tr>
+    <tr><td>WL-08</td><td>Concurrency cannot exceed capacity</td><td><code>wl08NeverOverCapacity</code>; 20 threads, 2 seats -> exactly 2</td><td>API 1/1</td><td class="ok">Pass</td></tr>
+    <tr><td>WL-09</td><td>Cancel; rejoining goes to the end</td><td><code>wl09CancelAndRejoin</code>; React leave tests</td><td>Screen 09</td><td class="ok">Pass</td></tr>
+    <tr><td>WL-10</td><td>Empty queue: withdrawal leaves a free seat</td><td><code>wl10EmptyQueue</code></td><td>Screens 10, 11</td><td class="ok">Pass</td></tr>
+    <tr><td>WL-11</td><td>Several seats promote up to that number</td><td><code>wl11CapacityIncreasePromotesSeveral</code></td><td>API 1 -> 3 seats</td><td class="ok">Pass</td></tr>
+    <tr><td>WL-12</td><td>Promotion failure rolls back, clear error</td><td><code>promotionFailureRollsBackEverything</code> (fault injected)</td><td>-</td><td class="ok">Pass</td></tr>
+  </table>
+  <div class="cols"><div>
+  <h2>Guide edge cases</h2>
+  <table>
+    <tr><th>Edge case</th><th>Covered by</th></tr>
+    <tr><td>Full course</td><td>WL-01, characterization test, screen 01</td></tr>
+    <tr><td>Withdrawal</td><td>WL-06, WL-10, screen 05</td></tr>
+    <tr><td>Duplicate request</td><td>WL-03 (sequential + 10 concurrent)</td></tr>
+    <tr><td>Empty waiting list</td><td>WL-10, screens 10-11, React test</td></tr>
+    <tr><td>Invalid user / action</td><td>WL-04: unknown/missing section, anonymous, admin, instructor, deactivated, other's entry</td></tr>
+  </table></div><div>
+  <h2>Validation, limits, access control</h2>
+  <table>
+    <tr><th>Check</th><th>Before</th><th>After M5</th></tr>
+    <tr><td>Last seat, 2 requests at once</td><td>No lock</td><td class="ok">Row lock</td></tr>
+    <tr><td>Role denial (admin on student API)</td><td>400</td><td class="ok">403 (BUG-04)</td></tr>
+    <tr><td>Capacity below enrolled</td><td>Refused</td><td class="ok">Refused</td></tr>
+    <tr><td>Student id source</td><td>Token</td><td class="ok">Token only</td></tr>
+    <tr><td>Deactivated account</td><td>Token still usable</td><td>Blocked from waiting list; skipped at promotion</td></tr>
+  </table></div></div>
+  <p class="small"><b>Regression:</b> all 32 earlier backend tests (BUG-01..03, M4 local profile) and 33 earlier React tests still pass; in the browser run, login,
+  search, enroll and drop on an open section and the Milestone 3 admin-sign-up block were re-checked.</p>
+  <div class="footer">Milestone 5 | Waiting List &amp; Preventive Maintenance | 7</div>
+</section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Maintenance log | Repository | Handover notes</div>
+  <h1>Updated maintenance log and submission details</h1>
+  <table>
+    <tr><th style="width:11%">ID</th><th style="width:9%">Parent</th><th style="width:13%">Type</th><th>Request / evidence</th><th style="width:26%">Status after M5</th></tr>
+    <tr><td>BUG-01..03</td><td>-</td><td>Corrective</td><td>Admin self-registration, duplicate sessions, duplicate attendance</td><td>Closed in M3; regression passed in M5</td></tr>
+    <tr><td>MR-04</td><td>-</td><td>Adaptive</td><td>Environments / screens (M4-AD-01..03); M5 adds configurable CORS origins (M5-AD-01)</td><td>Implemented; Java 17 runtime untested</td></tr>
+    <tr><td>MR-05</td><td>-</td><td>Perfective</td><td>Course filtering and seat guidance</td><td>Closed in M4; re-checked</td></tr>
+    <tr><td><b>MR-06</b></td><td>-</td><td><span class="tag t-pv">Preventive</span></td><td>Repeated eligibility / capacity checks</td><td class="ok">Closed in M5</td></tr>
+    <tr><td>M5-PV-01</td><td>MR-06</td><td>Preventive</td><td><code>EnrollmentPolicy</code>: 3 capacity checks -> 1 rule; enroll() 45 -> 18 lines</td><td class="ok">Done, 8/8 before + after</td></tr>
+    <tr><td>M5-PV-02</td><td>MR-06</td><td>Preventive</td><td>14 status literals -> <code>EnrollmentStatus</code></td><td class="ok">Done</td></tr>
+    <tr><td><b>MR-07</b></td><td>-</td><td><span class="tag t-wl">Feature</span></td><td>Waiting list with first-eligible promotion</td><td class="ok">Closed in M5, WL-01..12 pass</td></tr>
+    <tr><td>M5-WL-01..04</td><td>MR-07</td><td>Feature</td><td>Join/leave + status; promotion; lock + rollback; admin viewer</td><td class="ok">Done</td></tr>
+    <tr><td><b>BUG-04</b></td><td>-</td><td><span class="tag t-bug">Corrective</span></td><td>Role denial returned 400 instead of 403 (found in M5 access-control check)</td><td class="ok">Fixed in M5</td></tr>
+  </table>
+  <div class="warnnote"><b>Unresolved / scope notes.</b> (1) A deactivated account's login token stays valid until it expires (pre-existing): M5 blocks it from the
+  waiting list and skips it at promotion, other endpoints are unchanged - proposed for Milestone 6. (2) Promotion is automatic; there is no
+  "offer and accept" step and no e-mail. (3) Browser checks ran on the built-in H2 database; on MySQL the new <code>waitlist_entries</code> table is
+  created automatically at the next start, but locking was not load-tested on MySQL. (4) Java 17 runtime, real phones and screen readers not tested.</div>
+  <h2>Updated documentation</h2>
+  <p class="small"><code>README.md</code> (features, settings, roadmap), <code>CHANGELOG.md</code> 1.3.0, <code>docs/api.md</code> (new endpoints; also corrected the old
+  drop/sections entries), <code>docs/architecture.md</code> (WaitlistEntry, module flow), <code>docs/decisions.md</code> (ADR-004 automatic promotion,
+  ADR-005 EnrollmentPolicy), <code>docs/usage.md</code> (student and admin waiting-list guide), <code>docs/setup.md</code> (MySQL table, CORS setting, sign-in after secret change).</p>
+  <h2>Repository at the submitted revision</h2>
+  <table>
+    <tr><th style="width:30%">Item</th><th>Value</th></tr>
+    <tr><td>Repository</td><td>github.com/OmarAshraf2299/my-course-registration-portal</td></tr>
+    <tr><td>Branch / tag</td><td><code>milestone5-waiting-list-and-preventive</code> / <code>milestone5</code> (built on <code>milestone-adaptive-and-perfective</code>)</td></tr>
+    <tr><td>Commits</td><td><code>89fb1db</code> waiting list + EnrollmentPolicy (backend) &middot; <code>c43c791</code> waiting-list screens &middot; <code>79a2355</code> documentation &middot; final commit: evidence and this report (tagged <code>milestone5</code>)</td></tr>
+    <tr><td>Evidence package</td><td><code>Milestone5_Final_Evidence/</code> - Evidence_Index, maintenance log, refactoring before/after, test results, diagram, 14 screenshots, check script</td></tr>
+  </table>
+  <h2>Team</h2>
+  <p>Omar Ashraf &middot; Amr Wael &middot; Miral Adel &middot; Eman Ayman &middot; Moamen Mohamed</p>
+  <div class="footer">Milestone 5 | Waiting List &amp; Preventive Maintenance | 8</div>
+</section>
+</body>
+</html>

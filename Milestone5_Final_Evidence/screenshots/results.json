@@ -1,0 +1,127 @@
+{
+  "app": "http://localhost:3100",
+  "api": "http://localhost:8091",
+  "ranAt": "2026-12-12T00:48:30.497Z",
+  "results": [
+    {
+      "name": "Setup",
+      "status": "Recorded",
+      "actual": "Section 1 (CSE-101, BS Software Engineering Semester I) set to capacity 1 and filled by a synthetic student"
+    },
+    {
+      "name": "WL-01 full section offers \"Join Waiting List\" instead of Enroll",
+      "status": "Passed",
+      "actual": "Full badge + Join Waiting List button shown for CSE-101"
+    },
+    {
+      "name": "WL-01 joining shows position 1",
+      "status": "Passed",
+      "actual": "You joined the waiting list. Your position is 1."
+    },
+    {
+      "name": "WL-03 duplicate join is refused and creates no second entry",
+      "status": "Passed",
+      "actual": "HTTP 400 \"You are already on the waiting list for this section.\"; still exactly 1 WAITING entry"
+    },
+    {
+      "name": "Second student joins at position 2",
+      "status": "Passed",
+      "actual": "You joined the waiting list. Your position is 2."
+    },
+    {
+      "name": "WL-05 My Waiting List shows own position and status",
+      "status": "Passed",
+      "actual": "Amira sees \"Waiting - position 1 of 2\" and only her own entry"
+    },
+    {
+      "name": "Admin sees the queue in promotion order",
+      "status": "Passed",
+      "actual": "1 Amira Waiting | 2 Basel Waiting"
+    },
+    {
+      "name": "WL-06 seat holder drops through the UI",
+      "status": "Passed",
+      "actual": "Drop confirmed: \"Course dropped successfully\""
+    },
+    {
+      "name": "WL-06 first student in line is enrolled automatically",
+      "status": "Passed",
+      "actual": "Amira ENROLLED in CSE-101; entry PROMOTED: \"A seat opened and you were enrolled automatically.\""
+    },
+    {
+      "name": "WL-08 capacity respected after promotion (1 of 1 taken)",
+      "status": "Passed",
+      "actual": "enrolled 1/1, waiting 1"
+    },
+    {
+      "name": "Clear status update for the promoted student",
+      "status": "Passed",
+      "actual": "Shown: A seat opened and you were enrolled automatically."
+    },
+    {
+      "name": "Queue moves up: second student is now position 1 of 1",
+      "status": "Passed",
+      "actual": "Basel sees \"Waiting - position 1 of 1\""
+    },
+    {
+      "name": "WL-09 student leaves the waiting list through the UI",
+      "status": "Passed",
+      "actual": "Entry moved to history as \"Left / closed\""
+    },
+    {
+      "name": "Empty waiting list: admin modal says nobody is waiting",
+      "status": "Passed",
+      "actual": "Modal: \"Nobody is waiting for this section.\""
+    },
+    {
+      "name": "WL-10 drop with empty queue leaves a free seat and normal Enroll returns",
+      "status": "Passed",
+      "actual": "Section shows 1 seat left and the Enroll button again"
+    },
+    {
+      "name": "WL-02 joining a section with free seats is refused",
+      "status": "Passed",
+      "actual": "HTTP 400 \"Seats are still available in this section. Please enroll directly.\""
+    },
+    {
+      "name": "WL-04 invalid section id -> 404",
+      "status": "Passed",
+      "actual": "HTTP 404 \"Section not found: 999999\""
+    },
+    {
+      "name": "WL-04 missing section id -> 400 validation",
+      "status": "Passed",
+      "actual": "HTTP 400 {\"sectionId\":\"Section ID is required\"}"
+    },
+    {
+      "name": "WL-04 anonymous and admin tokens cannot use student waiting-list endpoints",
+      "status": "Passed",
+      "actual": "anonymous 403, admin 403"
+    },
+    {
+      "name": "WL-04 student cannot read the admin queue or cancel another student's entry",
+      "status": "Passed",
+      "actual": "admin queue 403; cancel other's entry 400 \"This waiting-list entry does not belong to you\""
+    },
+    {
+      "name": "WL-11 admin raises capacity 1 -> 3: two waiting students promoted, third keeps waiting",
+      "status": "Passed",
+      "actual": "states PROMOTED, PROMOTED, WAITING; section 3/3"
+    },
+    {
+      "name": "390px: full section card shows Join Waiting List inside the screen",
+      "status": "Passed",
+      "actual": "button right edge 199px, page width 390px"
+    },
+    {
+      "name": "Regression: public sign-up still refuses the ADMIN role (M3 fix)",
+      "status": "Passed",
+      "actual": "HTTP 400"
+    },
+    {
+      "name": "Regression: search, enroll and drop on an open section still work",
+      "status": "Passed",
+      "actual": "CSE-102: search found it, enroll 200, drop 200"
+    }
+  ]
+}

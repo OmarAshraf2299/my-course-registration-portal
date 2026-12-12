@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .new{fill:#dcfce7;stroke:#16a34a;stroke-width:2}
+      .chg{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .same{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.5}
+      .t{font-weight:600;fill:#0f172a}
+      .s{fill:#475569;font-size:11.5px}
+      .h{font-weight:700;fill:#334155;font-size:14px}
+      line{stroke:#475569;stroke-width:1.6;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="980" height="590" fill="#ffffff"/>
+  <text x="20" y="28" class="h">Milestone 5 - changed modules (backend)</text>
+  <rect x="610" y="12" width="16" height="14" class="new"/><text x="632" y="24" class="s">new</text>
+  <rect x="680" y="12" width="16" height="14" class="chg"/><text x="702" y="24" class="s">changed</text>
+  <rect x="770" y="12" width="16" height="14" class="same"/><text x="792" y="24" class="s">unchanged (used)</text>
+
+  <text x="20" y="62" class="h">Controllers</text>
+  <rect x="20" y="72" width="210" height="58" rx="8" class="chg"/><text x="32" y="95" class="t">EnrollmentsController</text><text x="32" y="114" class="s">enroll / drop API unchanged</text>
+  <rect x="250" y="72" width="210" height="58" rx="8" class="new"/><text x="262" y="95" class="t">WaitlistController</text><text x="262" y="114" class="s">/api/student/waitlist</text>
+  <rect x="480" y="72" width="230" height="58" rx="8" class="chg"/><text x="492" y="95" class="t">SectionsController</text><text x="492" y="114" class="s">+ GET /sections/{id}/waitlist</text>
+  <rect x="730" y="72" width="230" height="58" rx="8" class="chg"/><text x="742" y="95" class="t">GlobalExceptionHandler</text><text x="742" y="114" class="s">403 for role denials (+ CORS setting)</text>
+
+  <text x="20" y="172" class="h">Services</text>
+  <rect x="20" y="182" width="230" height="70" rx="8" class="chg"/><text x="32" y="205" class="t">EnrollmentsService</text><text x="32" y="224" class="s">enroll(): 45 -> 18 lines, 6 -> 1 ifs</text><text x="32" y="241" class="s">drop() -> promoteWaiting()</text>
+  <rect x="290" y="182" width="250" height="70" rx="8" class="new"/><text x="302" y="205" class="t">WaitlistService</text><text x="302" y="224" class="s">join, cancel, promoteWaiting</text><text x="302" y="241" class="s">(first come, skip ineligible), views</text>
+  <rect x="580" y="182" width="250" height="70" rx="8" class="chg"/><text x="592" y="205" class="t">SectionsService</text><text x="592" y="224" class="s">capacity rule via EnrollmentPolicy</text><text x="592" y="241" class="s">more seats -> promoteWaiting()</text>
+
+  <rect x="190" y="300" width="370" height="88" rx="8" class="new"/><text x="202" y="323" class="t">EnrollmentPolicy  (MR-06 preventive refactoring)</text><text x="202" y="342" class="s">lockSection, freeSeats, isFull, requireFreeSeat,</text><text x="202" y="359" class="s">requireNotEnrolledInCourse, requireCapacityAtLeastEnrolled,</text><text x="202" y="376" class="s">isActiveStudent - one home, same messages as before</text>
+  <rect x="640" y="300" width="320" height="88" rx="8" class="chg"/><text x="652" y="323" class="t">Academic / Assignments / Attendance</text><text x="652" y="342" class="s">"ENROLLED" literals replaced by the</text><text x="652" y="359" class="s">EnrollmentStatus constant</text><text x="652" y="376" class="s">(no behaviour change)</text>
+
+  <text x="20" y="430" class="h">Data</text>
+  <rect x="20" y="440" width="200" height="70" rx="8" class="same"/><text x="32" y="463" class="t">EnrollmentsRepository</text><text x="32" y="482" class="s">enrollments table</text>
+  <rect x="240" y="440" width="220" height="70" rx="8" class="chg"/><text x="252" y="463" class="t">SectionsRepository</text><text x="252" y="482" class="s">findByIdForUpdate now used</text><text x="252" y="499" class="s">(row lock against overbooking)</text>
+  <rect x="480" y="440" width="230" height="70" rx="8" class="new"/><text x="492" y="463" class="t">WaitlistRepository</text><text x="492" y="482" class="s">WaitlistEntry, WaitlistStatus</text><text x="492" y="499" class="s">table waitlist_entries</text>
+  <rect x="730" y="440" width="230" height="70" rx="8" class="new"/><text x="742" y="463" class="t">EnrollmentStatus, DTO / VO</text><text x="742" y="482" class="s">WaitlistEntryDTO, WaitlistJoinVO,</text><text x="742" y="499" class="s">SectionsDTO.waitingCount</text>
+
+  <line x1="125" y1="130" x2="125" y2="182"/>
+  <line x1="355" y1="130" x2="400" y2="182"/>
+  <line x1="595" y1="130" x2="680" y2="182"/>
+  <line x1="250" y1="217" x2="290" y2="217"/>
+  <line x1="580" y1="217" x2="540" y2="217"/>
+  <line x1="135" y1="252" x2="260" y2="300"/>
+  <line x1="400" y1="252" x2="400" y2="300"/>
+  <line x1="690" y1="252" x2="530" y2="300"/>
+  <line x1="320" y1="388" x2="340" y2="440"/>
+  <line x1="250" y1="388" x2="130" y2="440"/>
+  <line x1="541" y1="246" x2="625" y2="440"/>
+  <text x="20" y="545" class="s">Frontend - changed: AvailableCoursesPage (Join / Leave, waiting count), admin SectionsPage (Waiting List viewer), Navbar, App routes. New: MyWaitingListPage.</text>
+  <text x="20" y="565" class="s">Arrows mean "calls". Every seat-changing call locks the section row first and runs in one transaction (rollback on failure).</text>
+</svg>

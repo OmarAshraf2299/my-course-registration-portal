@@ -1,0 +1,11 @@
+PASS src/pages/admin/CoursesPage.test.js (7.022 s)
+PASS src/pages/admin/UsersPage.test.js (7.189 s)
+PASS src/pages/student/AcademicProgressPage.test.js (7.361 s)
+PASS src/pages/student/MyWaitingListPage.test.js (7.382 s)
+PASS src/pages/instructor/AssignmentsPage.test.js (7.423 s)
+PASS src/App.test.js (7.573 s)
+PASS src/pages/admin/SectionsPage.test.js (7.753 s)
+PASS src/pages/instructor/SectionDetailPage.test.js (7.928 s)
+PASS src/pages/student/AvailableCoursesPage.test.js (8.618 s)
+Test Suites: 9 passed, 9 total
+Tests:       43 passed, 43 total

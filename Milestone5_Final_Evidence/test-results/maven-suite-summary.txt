@@ -1,0 +1,10 @@
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.00 s -- in io.khadijah.smartcoursehub.AttendanceRegressionTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.892 s -- in io.khadijah.smartcoursehub.AuthSecurityRegressionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.801 s -- in io.khadijah.smartcoursehub.EnrollmentCharacterizationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.959 s -- in io.khadijah.smartcoursehub.LocalProfileCompatibilityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.225 s -- in io.khadijah.smartcoursehub.SmartCourseHubApplicationTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.005 s -- in io.khadijah.smartcoursehub.WaitlistConcurrencyAndRollbackTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.14 s -- in io.khadijah.smartcoursehub.WaitlistFeatureTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.114 s -- in io.khadijah.smartcoursehub.WeeklySessionRegressionTest
+[INFO] Tests run: 57, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

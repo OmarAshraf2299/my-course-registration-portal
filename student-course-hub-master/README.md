@@ -43,6 +43,7 @@ Key motivations:
 - **User Directory:** Full CRUD operations and instant account enable/disable toggle.
 - **Course Catalog Management:** Manage course titles, codes, and credit hours.
 - **Section Allocation:** Schedule term sections, set student capacity limits, and assign rooms.
+- **Waiting-List Viewer (Milestone 5):** see who is waiting for each section, in promotion order; raising a section's capacity enrolls waiting students automatically.
 
 ### 👩‍🏫 Instructor Portal
 - **Roster & Section Views:** Inspect enrolled student lists per section.
@@ -53,6 +54,7 @@ Key motivations:
 - **Course Enrollment:** Real-time seat availability check with duplicate enrollment prevention.
 - **Course Discovery (Milestone 4):** labeled search by name, code or instructor; semester filter; "only open seats" switch; seat guide (open / almost full / full); Course Details modal with description and credit hours.
 - **Phone & Tablet Friendly (Milestone 4):** course pages switch to readable cards below 1200 px and navigation collapses into a menu.
+- **Waiting List (Milestone 5):** join the waiting list of a full section, see your position, leave at any time; when a seat opens (a drop or more capacity) the first eligible student is enrolled automatically and sees a clear status. Duplicate joins are refused and capacity can never be exceeded.
 - **My Academic Schedule:** Manage active enrollments and drop courses within add/drop periods.
 - **Academic Progress & GPA:** Automatic calculation of term GPA, total credits earned, and degree progress.
 
@@ -140,6 +142,12 @@ $env:JWT_SECRET = "<any random string of at least 32 characters>"
 
 ---
 
+> **Second copy on other ports (Milestone 5):** the backend reads `PORT` and `APP_CORS_ALLOWED_ORIGINS`
+> (comma-separated, default `http://localhost:3000`), and the website reads `REACT_APP_API_BASE_URL` at build time.
+> This lets a test copy run next to your normal one, e.g. backend on 8091 and website on 3100.
+
+---
+
 ## 7. Usage & Default Credentials
 
 Upon startup, the system seeds a default system administrator account and loads initial course data:
@@ -164,6 +172,9 @@ Upon startup, the system seeds a default system administrator account and loads 
 
 - [x] Initial Monorepo Restructuring (`/client`, `/server`)
 - [x] Spring Boot 3 & Security Hardening
+- [x] Milestone 3 corrective fixes (BUG-01..03)
+- [x] Milestone 4 responsive UI, `local` profile, course filters and seat guide
+- [x] Milestone 5 waiting list and preventive refactoring (`EnrollmentPolicy`)
 - [ ] Automated Integration & E2E Test Suite
 - [ ] Docker & Docker Compose Containerization
 - [ ] OpenAPI / Swagger API Documentation UI

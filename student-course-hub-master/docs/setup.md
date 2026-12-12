@@ -113,6 +113,11 @@ Chrome (current) at 360, 390, 768, 1024 and 1440 px. A Java 17 runtime was not a
 
 ---
 
+## 6. Milestone 5 Notes
+- The waiting-list table `waitlist_entries` is created automatically by Hibernate (`spring.jpa.hibernate.ddl-auto=update`) the first time the new version starts against MySQL; existing data is not changed.
+- `APP_CORS_ALLOWED_ORIGINS` (comma-separated, default `http://localhost:3000`) allows the website to be served from another address, e.g. a test copy on `http://localhost:3100` with the backend on `PORT=8091` and the website built with `REACT_APP_API_BASE_URL=http://localhost:8091`.
+- If you keep a browser signed in while restarting the backend with a different `JWT_SECRET`, sign out and in again: old tokens are no longer valid and pages show "Could not load ...".
+
 ## Verification & Health Check
 
 Confirm system operation by visiting:

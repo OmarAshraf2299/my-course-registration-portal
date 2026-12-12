@@ -67,6 +67,16 @@ This document outlines the core workflows for Administrators, Instructors, and S
 6. **Clear Search** resets the text and both filters at once.
 7. On phones and tablets the list is shown as cards and the menu is behind the ☰ button.
 
+### Waiting List for Full Sections (Milestone 5)
+1. On **Browse**, a full section shows **Join Waiting List** instead of Enroll. Click it - the message tells you your position.
+2. The section now shows **On waiting list - position X of Y** and a **Leave** button. You cannot join the same section twice.
+3. **Waiting List** in the menu lists your places with position and status, and a history of earlier places.
+4. When a seat opens (someone drops, or the admin adds seats) the first eligible student in line is **enrolled automatically**. You will see the course under **My Courses** and the status **Enrolled from waiting list** with the note "A seat opened and you were enrolled automatically."
+5. If you enroll in another section of the same course, your other waiting places for that course are closed automatically.
+6. Entries are **Skipped** (with a reason) if, when your turn comes, your account is deactivated or you are already in the course; the next student is served instead.
+
+**Admins:** on **Sections**, the **Waiting List** button shows the queue in promotion order. Raising a full section's capacity enrolls waiting students into the new seats.
+
 ### Academic Progress & GPA Tracking
 1. Navigate to **Academic Progress** (`/student/progress`).
 2. Filter by semester term or view cumulative GPA, total earned credit hours, and detailed grade reports.

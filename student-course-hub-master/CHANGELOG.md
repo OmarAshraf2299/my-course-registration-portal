@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-12 - Milestone 5: Waiting List and Preventive Maintenance
+
+### Added
+- **Waiting list (MR-07):** `waitlist_entries` table (`WaitlistEntry`, statuses `WAITING`, `PROMOTED`, `CANCELLED`, `SKIPPED`), `WaitlistService` and endpoints `POST /api/student/waitlist`, `GET /api/student/waitlist`, `POST /api/student/waitlist/{id}/cancel`, `GET /api/admin/sections/{id}/waitlist`.
+- Automatic first-come-first-served promotion when a student drops or an admin raises capacity; ineligible entries (deactivated account, already in the course) are skipped with a reason; a promoted student's other queue places for the same course are released.
+- Student UI: **Join Waiting List** / **Leave** on full sections, "N students waiting", new **My Waiting List** page (position, status, reason, history). Admin UI: **Waiting List** viewer per section.
+- `waitingCount` on `SectionsDTO` (additive).
+- `APP_CORS_ALLOWED_ORIGINS` setting (default unchanged: `http://localhost:3000`).
+
+### Changed
+- **Preventive (MR-06):** section lookup, "already in course", capacity and active-student rules moved into one `EnrollmentPolicy` class used by enrollment, waiting list and section editing; the capacity check that was written twice inside `enroll()` now exists once; status strings replaced by `EnrollmentStatus` constants. Behaviour pinned by 8 characterization tests run before and after.
+- Enrollment, drop, join and capacity changes lock the section row (`SELECT ... FOR UPDATE`) so concurrent requests cannot overfill a section.
+
+### Fixed
+- A role denial from `@PreAuthorize` (e.g. an ADMIN token on a STUDENT endpoint) returned **400**; it now returns **403 Forbidden**.
+
+### Verified
+- Maven 57/57 (25 new), React 43/43 (10 new), production build, 23/23 browser/API checks with screenshots.
+
 ## [1.2.0] - 2026-12-11 - Milestone 4: Adaptive and Perfective Maintenance
 
 ### Added

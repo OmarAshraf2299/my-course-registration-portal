@@ -1,6 +1,7 @@
 package io.khadijah.smartcoursehub.service;
 
 import io.khadijah.smartcoursehub.dto.EnrollmentsDTO;
+import io.khadijah.smartcoursehub.entity.EnrollmentStatus;
 import io.khadijah.smartcoursehub.entity.Enrollments;
 import io.khadijah.smartcoursehub.entity.Sections;
 import io.khadijah.smartcoursehub.repository.CoursesRepository;
@@ -13,7 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.NoSuchElementException;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -31,50 +31,37 @@ public class EnrollmentsService {
     @Autowired
     private UsersRepository usersRepository;
 
+    @Autowired
+    private EnrollmentPolicy enrollmentPolicy;
+
+    @Autowired
+    private WaitlistService waitlistService;
+
+    /**
+     * M5 / MR-06: the section lookup, "already in this course" and capacity rules now
+     * come from EnrollmentPolicy. Before, the capacity check was written twice in this
+     * method (once for re-enrolling a DROPPED row and once for a new row). Messages,
+     * status codes and the re-use of a DROPPED row are unchanged (see
+     * EnrollmentCharacterizationTest). The section row is now locked so two students
+     * cannot take the last seat at the same time.
+     */
     @Transactional
     public Long enroll(Long studentId, Long sectionId) {
-        // Validate section exists
-        Sections section = sectionsRepository.findById(sectionId)
-                .orElseThrow(() -> new NoSuchElementException("Section not found: " + sectionId));
+        Sections section = enrollmentPolicy.lockSection(sectionId);
+        enrollmentPolicy.requireNotEnrolledInCourse(studentId, section.getCourseId());
 
-        // Check if student is already enrolled in ANY section of this course
-        if (enrollmentsRepository.existsByStudentIdAndCourseIdAndStatus(studentId, section.getCourseId(), "ENROLLED")) {
-            throw new IllegalStateException("You are already enrolled in a section for this course.");
+        Enrollments enrollment = enrollmentsRepository.findByStudentIdAndSectionId(studentId, sectionId)
+                .orElseGet(() -> Enrollments.builder().studentId(studentId).sectionId(sectionId).build());
+        if (EnrollmentStatus.ENROLLED.equals(enrollment.getStatus())) {
+            throw new IllegalStateException("You are already enrolled in this section");
         }
+        enrollmentPolicy.requireFreeSeat(section);
 
-        // Check if student is already enrolled in this section (specific check for re-enrollment logic)
-        Optional<Enrollments> existingEnrollment = enrollmentsRepository.findByStudentIdAndSectionId(studentId, sectionId);
-        if (existingEnrollment.isPresent()) {
-            if (existingEnrollment.get().getStatus().equals("ENROLLED")) {
-                throw new IllegalStateException("You are already enrolled in this section");
-            } else if (existingEnrollment.get().getStatus().equals("DROPPED")) {
-                // Re-enroll
-                Enrollments enrollment = existingEnrollment.get();
-                // Check capacity before re-enrollment
-                Long enrolledCount = enrollmentsRepository.countEnrolledBySection(sectionId);
-                if (enrolledCount >= section.getCapacity()) {
-                    throw new IllegalStateException("Section full. Please select a different section.");
-                }
-                enrollment.setStatus("ENROLLED");
-                enrollment = enrollmentsRepository.save(enrollment);
-                return enrollment.getId();
-            }
-        }
-
-        // Check capacity
-        Long enrolledCount = enrollmentsRepository.countEnrolledBySection(sectionId);
-        if (enrolledCount >= section.getCapacity()) {
-            throw new IllegalStateException("Section full. Please select a different section.");
-        }
-
-        // Create enrollment
-        Enrollments enrollment = Enrollments.builder()
-                .studentId(studentId)
-                .sectionId(sectionId)
-                .status("ENROLLED")
-                .build();
-
+        enrollment.setStatus(EnrollmentStatus.ENROLLED);
         enrollment = enrollmentsRepository.save(enrollment);
+
+        // M5 / MR-07: a direct enrollment releases the student's queue places for this course
+        waitlistService.releaseEntriesAfterDirectEnrollment(studentId, section.getCourseId());
         return enrollment.getId();
     }
 
@@ -88,12 +75,22 @@ public class EnrollmentsService {
             throw new IllegalStateException("This enrollment does not belong to you");
         }
 
-        if (enrollment.getStatus().equals("DROPPED")) {
+        if (EnrollmentStatus.DROPPED.equals(enrollment.getStatus())) {
             throw new IllegalStateException("You have already dropped this course");
         }
 
-        enrollment.setStatus("DROPPED");
+        boolean sectionStillExists = sectionsRepository.existsById(enrollment.getSectionId());
+        if (sectionStillExists) {
+            enrollmentPolicy.lockSection(enrollment.getSectionId());
+        }
+        enrollment.setStatus(EnrollmentStatus.DROPPED);
         enrollmentsRepository.save(enrollment);
+
+        // M5 / MR-07: the freed seat goes to the first eligible waiting student (WL-06).
+        // Same transaction: if promotion fails, the drop is rolled back too (WL-12).
+        if (sectionStillExists) {
+            waitlistService.promoteWaiting(enrollment.getSectionId());
+        }
     }
 
     public EnrollmentsDTO getById(Long id) {
@@ -109,7 +106,7 @@ public class EnrollmentsService {
     }
 
     public List<EnrollmentsDTO> getActiveByStudentId(Long studentId) {
-        return enrollmentsRepository.findByStudentIdAndStatus(studentId, "ENROLLED").stream()
+        return enrollmentsRepository.findByStudentIdAndStatus(studentId, EnrollmentStatus.ENROLLED).stream()
                 .map(this::toDTO)
                 .collect(Collectors.toList());
     }
@@ -121,7 +118,7 @@ public class EnrollmentsService {
     }
 
     public List<EnrollmentsDTO> getEnrolledBySectionId(Long sectionId) {
-        return enrollmentsRepository.findBySectionIdAndStatus(sectionId, "ENROLLED").stream()
+        return enrollmentsRepository.findBySectionIdAndStatus(sectionId, EnrollmentStatus.ENROLLED).stream()
                 .map(this::toDTO)
                 .collect(Collectors.toList());
     }

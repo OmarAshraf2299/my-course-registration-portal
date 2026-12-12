@@ -34,6 +34,12 @@ public class SectionsService {
     @Autowired
     private EnrollmentsRepository enrollmentsRepository;
 
+    @Autowired
+    private EnrollmentPolicy enrollmentPolicy;
+
+    @Autowired
+    private WaitlistService waitlistService;
+
     @Transactional
     public Long save(SectionsVO vO) {
         // Validate course exists
@@ -61,6 +67,7 @@ public class SectionsService {
     @Transactional
     public void delete(Long id) {
         Sections section = requireOne(id);
+        waitlistService.deleteForSection(id);
         sectionsRepository.delete(section);
     }
 
@@ -87,12 +94,12 @@ public class SectionsService {
             section.setSemester(vO.getSemester());
         }
 
+        boolean capacityChanged = false;
         if (vO.getCapacity() != null) {
-            // Check if new capacity is valid (not less than current enrollment)
-            Long enrolledCount = enrollmentsRepository.countEnrolledBySection(id);
-            if (vO.getCapacity() < enrolledCount) {
-                throw new IllegalStateException("Cannot reduce capacity below current enrollment count: " + enrolledCount);
-            }
+            // M5 / MR-06: shared capacity rule (same message as before) under a section lock
+            section = enrollmentPolicy.lockSection(id);
+            enrollmentPolicy.requireCapacityAtLeastEnrolled(id, vO.getCapacity());
+            capacityChanged = !vO.getCapacity().equals(section.getCapacity());
             section.setCapacity(vO.getCapacity());
         }
 
@@ -105,6 +112,11 @@ public class SectionsService {
         }
 
         sectionsRepository.save(section);
+
+        // M5 / MR-07: new seats go to the waiting list first (WL-11)
+        if (capacityChanged) {
+            waitlistService.promoteWaiting(id);
+        }
     }
 
     public SectionsDTO getById(Long id) {
@@ -163,6 +175,7 @@ public class SectionsService {
         Long enrolledCount = enrollmentsRepository.countEnrolledBySection(section.getId());
         dto.setEnrolledCount(enrolledCount.intValue());
         dto.setAvailableSeats(section.getCapacity() - enrolledCount.intValue());
+        dto.setWaitingCount(waitlistService.waitingCount(section.getId()));
 
         return dto;
     }

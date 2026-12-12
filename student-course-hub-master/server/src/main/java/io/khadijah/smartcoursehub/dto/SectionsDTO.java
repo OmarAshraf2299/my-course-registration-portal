@@ -19,6 +19,8 @@ public class SectionsDTO implements Serializable {
     private Integer capacity;
     private Integer enrolledCount;
     private Integer availableSeats;
+    /** M5 / MR-07: students currently on this section's waiting list. */
+    private Integer waitingCount;
     private String room;
     private String schedule;
 }

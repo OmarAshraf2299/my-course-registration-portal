@@ -1,5 +1,7 @@
 package io.khadijah.smartcoursehub.service;
 
+import io.khadijah.smartcoursehub.entity.EnrollmentStatus;
+
 import io.khadijah.smartcoursehub.dto.AcademicProgressDTO;
 import io.khadijah.smartcoursehub.dto.CourseGradeDTO;
 import io.khadijah.smartcoursehub.entity.Assignments;
@@ -55,7 +57,7 @@ public class AcademicProgressService {
         double totalGradePoints = 0;
         int totalCredits = 0;
 
-        List<Enrollments> enrollments = enrollmentsRepository.findByStudentIdAndStatus(studentId, "ENROLLED");
+        List<Enrollments> enrollments = enrollmentsRepository.findByStudentIdAndStatus(studentId, EnrollmentStatus.ENROLLED);
 
         for (Enrollments enrollment : enrollments) {
             CourseGradeDTO courseGrade = calculateCourseGrade(studentId, enrollment.getSectionId());
@@ -85,7 +87,7 @@ public class AcademicProgressService {
         double totalGradePoints = 0;
         int totalCredits = 0;
 
-        List<Enrollments> enrollments = enrollmentsRepository.findByStudentIdAndStatus(studentId, "ENROLLED");
+        List<Enrollments> enrollments = enrollmentsRepository.findByStudentIdAndStatus(studentId, EnrollmentStatus.ENROLLED);
 
         for (Enrollments enrollment : enrollments) {
             Sections section = sectionsRepository.findById(enrollment.getSectionId()).orElse(null);

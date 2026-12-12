@@ -1,5 +1,7 @@
 package io.khadijah.smartcoursehub.service;
 
+import io.khadijah.smartcoursehub.entity.EnrollmentStatus;
+
 import io.khadijah.smartcoursehub.dto.AttendanceDTO;
 import io.khadijah.smartcoursehub.dto.AttendanceRecordDTO;
 import io.khadijah.smartcoursehub.dto.AttendanceSummaryDTO;
@@ -104,7 +106,7 @@ public class AttendanceService {
             if (!enrollmentsRepository.existsByStudentIdAndSectionIdAndStatus(
                     record.getStudentId(),
                     session.getSection().getId(),
-                    "ENROLLED")) {
+                    EnrollmentStatus.ENROLLED)) {
                 throw new IllegalStateException("Student is not enrolled in this section");
             }
 
@@ -159,7 +161,7 @@ public class AttendanceService {
     public List<AttendanceSummaryDTO> getStudentAttendanceSummary(Long studentId) {
         List<AttendanceSummaryDTO> summaries = new ArrayList<>();
         
-        enrollmentsRepository.findByStudentIdAndStatus(studentId, "ENROLLED").forEach(enrollment -> {
+        enrollmentsRepository.findByStudentIdAndStatus(studentId, EnrollmentStatus.ENROLLED).forEach(enrollment -> {
             Long sectionId = enrollment.getSectionId();
             // Count recorded sessions, not rows left by the old insert-only writer.
             Map<Long, AttendanceStatus> statusBySession = new HashMap<>();

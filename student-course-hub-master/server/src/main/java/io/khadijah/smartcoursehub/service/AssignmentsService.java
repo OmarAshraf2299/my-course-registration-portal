@@ -1,5 +1,7 @@
 package io.khadijah.smartcoursehub.service;
 
+import io.khadijah.smartcoursehub.entity.EnrollmentStatus;
+
 import io.khadijah.smartcoursehub.dto.AssignmentsDTO;
 import io.khadijah.smartcoursehub.dto.GradeRecordDTO;
 import io.khadijah.smartcoursehub.dto.SubmissionsDTO;
@@ -114,7 +116,7 @@ public class AssignmentsService {
     }
 
     public List<AssignmentsDTO> getByStudentId(Long studentId) {
-        List<Long> sectionIds = enrollmentsRepository.findByStudentIdAndStatus(studentId, "ENROLLED")
+        List<Long> sectionIds = enrollmentsRepository.findByStudentIdAndStatus(studentId, EnrollmentStatus.ENROLLED)
                 .stream()
                 .map(Enrollments::getSectionId)
                 .collect(Collectors.toList());

@@ -120,8 +120,9 @@ class WaitlistFeatureTest {
         String offToken = login("wl-off@example.test");
         off.setEnabled(false);
         users.save(off);
-        join(offToken, full.getId()).andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("Only active student accounts can do this."));
+        // M6 / BUG-05: the token of a deactivated account is now refused for every request (401);
+        // in M5 this was a 400 from the waiting-list check, which remains as a second safeguard.
+        join(offToken, full.getId()).andExpect(status().isUnauthorized());
         // cancelling: unknown entry, someone else's entry
         cancel(s, 999999L).andExpect(status().isNotFound());
         long entry = entryId(join(s, full.getId()));

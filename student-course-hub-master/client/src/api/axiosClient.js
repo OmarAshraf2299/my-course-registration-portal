@@ -24,13 +24,22 @@ axiosClient.interceptors.request.use(
     }
 );
 
+export const SESSION_NOTICE_KEY = 'sessionNotice';
+
 // Response interceptor to handle errors
 axiosClient.interceptors.response.use(
     (response) => response,
     (error) => {
         if (error.response?.status === 401) {
+            // M6 / BUG-05: the server answers 401 when the saved login is no longer valid
+            // (account deactivated, deleted or re-roled, or the token is expired or broken).
+            // Sign out and tell the login page why.
             localStorage.removeItem('token');
             localStorage.removeItem('user');
+            try {
+                sessionStorage.setItem(SESSION_NOTICE_KEY,
+                    error.response?.data?.message || 'Your session is no longer valid. Please sign in again.');
+            } catch { /* storage unavailable */ }
             window.location.href = '/login';
         }
         return Promise.reject(error);

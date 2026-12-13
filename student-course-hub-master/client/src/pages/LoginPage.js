@@ -2,12 +2,23 @@ import React, { useState } from 'react';
 import { Form, Button, Alert, InputGroup } from 'react-bootstrap';
 import { Link, useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { SESSION_NOTICE_KEY } from '../api/axiosClient';
 
 const LoginPage = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
+    // M6 / BUG-05: shown once after the app signed the user out because the saved login stopped being valid.
+    const [notice] = useState(() => {
+        try {
+            const message = sessionStorage.getItem(SESSION_NOTICE_KEY);
+            sessionStorage.removeItem(SESSION_NOTICE_KEY);
+            return message || '';
+        } catch {
+            return '';
+        }
+    });
     const [loading, setLoading] = useState(false);
     const { login, user } = useAuth();
     const navigate = useNavigate();
@@ -99,6 +110,12 @@ const LoginPage = () => {
                         <h2>Sign In</h2>
                         <p>Enter your credentials to access your account</p>
                     </div>
+
+                    {notice && !error && (
+                        <Alert variant="warning" className="auth-alert" role="status">
+                            {notice}
+                        </Alert>
+                    )}
 
                     {error && (
                         <Alert variant="danger" className="auth-alert">

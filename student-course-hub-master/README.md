@@ -105,16 +105,16 @@ For detailed architectural specifications, see [`docs/architecture.md`](docs/arc
 - **Node.js:** Node v18+ and npm
 - **Database:** MySQL 8.0+ running on port 3306 *(optional for local runs - see "Run without MySQL" below)*
 
-### Step 1: Environment Configuration
-Copy `.env.example` to set up environment variables:
-```bash
-cp .env.example .env
-```
+### Step 1: Settings
+The backend reads **environment variables** (it does not load a `.env` file; `.env.example` only lists the names).
+At minimum set `DB_PASSWORD` (MySQL) and `JWT_SECRET` (32+ characters, keep it the same between restarts).
+All settings and IntelliJ steps: [`docs/setup.md`](docs/setup.md).
 
 ### Step 2: Backend Setup
-```bash
+```powershell
 cd server
-./mvnw clean package
+$env:DB_PASSWORD = "<your MySQL password>"
+$env:JWT_SECRET  = "<any text of 32 or more characters>"
 ./mvnw spring-boot:run
 ```
 *Backend runs on `http://localhost:8081`*
@@ -165,6 +165,8 @@ Upon startup, the system seeds a default system administrator account and loads 
 - 📖 [User & Workflows Guide](docs/usage.md)
 - 💻 [Developer & Contribution Guide](docs/development.md)
 - 💡 [Architecture Decisions (ADRs)](docs/decisions.md)
+- 🧪 [Testing Guide](docs/testing.md)
+- 🗂️ [Maintenance History, Milestones 1-6](docs/maintenance-history.md)
 
 ---
 
@@ -175,6 +177,7 @@ Upon startup, the system seeds a default system administrator account and loads 
 - [x] Milestone 3 corrective fixes (BUG-01..03)
 - [x] Milestone 4 responsive UI, `local` profile, course filters and seat guide
 - [x] Milestone 5 waiting list and preventive refactoring (`EnrollmentPolicy`)
+- [x] Milestone 6 final QA and handover: 36-case regression suite, BUG-05 fixed (disabled accounts lose access at once), final documentation - release `v1.0.0`
 - [ ] Automated Integration & E2E Test Suite
 - [ ] Docker & Docker Compose Containerization
 - [ ] OpenAPI / Swagger API Documentation UI

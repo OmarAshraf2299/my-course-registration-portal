@@ -21,12 +21,11 @@ student-course-hub/
 │
 └── server/                      # Spring Boot REST API Service
     ├── src/main/java/io/khadijah/smartcoursehub/
-    │   ├── config/              # Security, CORS, DataInitializer, Exception Handling
+    │   ├── config/              # SecurityConfig, JwtFilter, JwtUtil, CORS, DataInitializer, exception handling
     │   ├── controller/          # REST Controllers (/api/auth, /api/admin, etc.)
     │   ├── dto/                 # Request & Response Data Transfer Objects
     │   ├── entity/              # JPA Persistence Entities
     │   ├── repository/          # Spring Data JPA Repositories
-    │   ├── security/            # JwtFilter, JwtUtil, UserDetailsService
     │   └── service/             # Business Logic Layer
     └── pom.xml                  # Maven dependencies & build configuration
 ```
@@ -56,11 +55,14 @@ cd server
 ./mvnw test
 ```
 
-### Frontend Build & Lint Verification
+### Frontend Tests, Build & Lint Verification
 ```bash
 cd client
+npm test -- --watchAll=false
 npm run build
 ```
+
+Full test instructions, including the documented browser regression suite, are in [`testing.md`](testing.md).
 
 ---
 

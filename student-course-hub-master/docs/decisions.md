@@ -29,3 +29,10 @@
 - **Context:** Capacity and "already enrolled" checks were repeated in `EnrollmentsService.enroll()` (twice) and `SectionsService.update()`, and the waiting list needed them again.
 - **Decision:** Move them into `EnrollmentPolicy`, keep the exact user-facing messages, and pin behaviour with characterization tests written before the change.
 - **Consequences:** A future rule change (e.g. prerequisites) is made in one place and automatically applies to direct enrollment and waiting-list promotion.
+
+## ADR-006: Check the Account Behind Every Token (Milestone 6, BUG-05)
+- **Status:** Approved
+- **Context:** Logins are stateless JWTs that were trusted until they expired (24 h). A disabled, deleted or re-roled account kept full access with its old token; the Milestone 5 server even let a disabled student enroll. A broken token was silently treated as "anonymous", which the website showed as "Could not load ...".
+- **Options:** (a) shorter token lifetime - still leaves a gap; (b) a server-side token block-list - extra table and clean-up; (c) look the account up on each request.
+- **Decision:** (c). `JwtFilter` loads the user by id and requires enabled + same e-mail + same role; anything else is 401 with one clear message. `/api/auth/**` is not checked. The website signs out on 401 and tells the user why.
+- **Consequences:** One primary-key lookup per API request (indexed, negligible at this scale). Disabling or changing a role takes effect immediately. Changing `JWT_SECRET` signs everyone out with a clear notice instead of broken pages.

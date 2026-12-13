@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-13 - Milestone 6: Final Quality Assurance and Handover (release tag `v1.0.0`)
+
+### Fixed
+- **BUG-05 (security):** a login token kept working after its account was disabled, deleted or given another role (on the Milestone 5 server a disabled student could still enroll). `JwtFilter` now checks the account on every request and answers **401** "Your session is no longer valid. Please sign in again."; broken, expired or wrongly signed tokens get the same 401 instead of a silent 403. `/api/auth/**` is not checked, so an old token never blocks signing in.
+- Website: on a 401 the user is signed out and the Sign In page explains why, instead of pages saying "Could not load ...".
+- Documentation: setup guide no longer tells users to create a `.env` file (never read by the backend) or to use the login-protected `/actuator/health`; API doc corrected for user enable/disable and student-only sign-up.
+
+### Added
+- `SessionValidityRegressionTest` (6) and `LoginPage.test.js` (2).
+- Documented regression suite (`Milestone6_Final_Evidence/tools/m6-regression-suite.mjs`, 36 cases: login, registration, search, enrollment, withdrawal, waiting list, admin workflows, security, phone/tablet).
+- `docs/testing.md`, `docs/maintenance-history.md`, ADR-006.
+
+### Verified
+- Maven 63/63, React 45/45, production build, regression suite 36/36, BUG-05 before/after comparison against the Milestone 5 server.
+
 ## [1.3.0] - 2026-12-12 - Milestone 5: Waiting List and Preventive Maintenance
 
 ### Added

@@ -36,6 +36,13 @@ Student Course Hub is built as a decoupled monorepo system containing a Spring B
 2. `AuthService` validates password using BCrypt and generates a signed JWT bearer token via `JwtUtil`.
 3. Client stores token in `localStorage` and includes it in `Authorization: Bearer <token>` HTTP headers.
 4. `JwtFilter` intercepts incoming requests, verifies token signatures, and sets `SecurityContextHolder` authentication.
+5. **Milestone 6 (BUG-05):** before trusting a token, `JwtFilter` loads the account (`UsersRepository.findById`) and requires that it still exists, is enabled, and has the same e-mail and role as the token. Otherwise it answers **401** with "Your session is no longer valid. Please sign in again." `/api/auth/**` is skipped so signing in always works. The website's Axios interceptor turns a 401 into sign-out plus a notice on the Sign In page (ADR-006).
+
+```
+Browser ──Bearer token──> JwtFilter ──signature/expiry ok?──> account exists, enabled, same role? ──yes──> controller
+                                 │ no                                     │ no
+                                 └──────────── 401 "session no longer valid" ┘ ──> website signs out, shows notice
+```
 
 ## Domain Model & Data Schema
 

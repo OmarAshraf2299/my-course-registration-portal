@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SmartCourseHub - Milestone 6 - Test Report</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+  :root { --navy: #1f3a5f; --blue: #2f6fae; --pale: #eaf2fa; --line: #d6dee8; --ink: #1d2733; --muted: #5b6878; --ok: #1f7a4d; --warn: #9a6a00; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Georgia, serif; color: var(--ink); font-size: 9.2pt; line-height: 1.36; margin: 0; }
+  .page { page-break-after: always; position: relative; min-height: 0; height: 265mm; overflow: hidden; padding-bottom: 8mm; }
+  .page:last-child { page-break-after: auto; }
+  .running { font-size: 7.5pt; letter-spacing: .08em; color: var(--blue); text-align: right; font-weight: 700; margin-bottom: 4mm; }
+  .footer { position: absolute; bottom: 0; right: 0; font-size: 8pt; color: var(--muted); }
+  .kicker { font-size: 8pt; letter-spacing: .1em; color: var(--blue); font-weight: 700; text-transform: uppercase; }
+  h1 { font-family: Georgia, serif; color: var(--navy); font-size: 18pt; margin: 0.5mm 0 0.5mm; }
+  h2 { font-family: Georgia, serif; color: var(--navy); font-size: 11.5pt; margin: 3.2mm 0 1.3mm; }
+  .sub { color: var(--muted); margin: 0 0 3mm; }
+  p { margin: 1.5mm 0 2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 2mm; font-size: 8.3pt; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 1.4mm 2.2mm; font-size: 7.2pt; letter-spacing: .04em; text-transform: uppercase; }
+  td { padding: 1.15mm 2.2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f8fc; }
+  .stats { display: flex; gap: 3mm; background: var(--pale); padding: 2.6mm; margin: 2mm 0; }
+  .stat { flex: 1; text-align: center; }
+  .stat b { display: block; font-family: Georgia, serif; font-size: 17pt; color: var(--navy); }
+  .stat span { font-size: 8.2pt; color: var(--muted); }
+  .note { background: var(--pale); border-left: 3px solid var(--blue); padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; }
+  .warnnote { background: #fff6e0; border-left: 3px solid var(--warn); padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; }
+  .pair { display: flex; gap: 5mm; justify-content: center; margin: 2mm 0; }
+  figure { margin: 0; text-align: center; }
+  figure .cap { font-size: 8pt; font-weight: 700; color: var(--blue); margin-bottom: 1.5mm; text-transform: uppercase; letter-spacing: .04em; }
+  img { border: 1px solid var(--line); display: block; margin: 0 auto; }
+  .crop { overflow: hidden; border: 1px solid var(--line); }
+  .crop img { border: 0; }
+  figcaption { font-size: 7.8pt; color: var(--muted); margin-top: 1.5mm; text-align: left; }
+  .tag { display: inline-block; padding: .3mm 2mm; border-radius: 3mm; font-size: 8pt; font-weight: 700; }
+  .t-ad { background: #dcebfa; color: var(--navy); } .t-pf { background: #def3e8; color: var(--ok); } .t-pv { background: #fdecd3; color: #8a4b00; } .t-wl { background: #e6e0fa; color: #4b2a9a; } .t-bug { background: #fde2e2; color: #9b1c1c; }
+  pre { font-family: Consolas, monospace; font-size: 6.7pt; background: #f4f6f9; border: 1px solid var(--line); padding: 2mm 2.5mm; margin: 1.5mm 0; white-space: pre-wrap; line-height: 1.3; }
+  .cols { display: flex; gap: 4mm; } .cols > div { flex: 1; min-width: 0; }
+  .flow { display:flex; align-items:center; gap:2mm; justify-content:center; margin: 2mm 0; font-size: 8.4pt; } .flow span.b { border:1.5px solid var(--blue); border-radius: 2mm; padding: 1.2mm 2.5mm; background:#fff; } .flow span.a { color: var(--muted); }
+  .ok { color: var(--ok); font-weight: 700; }
+  code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f1f4f8; padding: 0 1mm; }
+  .team { font-size: 9.5pt; margin: 2mm 0 3mm; } .team b { color: var(--navy); letter-spacing: .05em; font-size: 8pt; }
+  .three { display: flex; gap: 4mm; justify-content: center; }
+  .small { font-size: 8.5pt; }
+  table.cases { font-size: 7.6pt; } table.cases td { padding: 1mm 1.6mm; } .shots { display:flex; flex-wrap:wrap; gap:4mm; justify-content:center; } .shots figure { width: 86mm; }
+</style>
+</head><body>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Software Maintenance | Milestone 6 | Test Report</div><h1>Regression Test Report - release v1.0.0</h1>
+  <p class="sub">SmartCourseHub | Final quality assurance before handover</p>
+  <div class="team"><b>TEAM MEMBERS</b> &nbsp; Omar Ashraf &middot; Amr Wael &middot; Miral Adel &middot; Eman Ayman &middot; Moamen Mohamed</div>
+  <div class="stats">
+    <div class="stat"><b>36 / 36</b><span>Documented regression cases</span></div>
+    <div class="stat"><b>63 / 63</b><span>Backend tests (9 classes)</span></div>
+    <div class="stat"><b>45 / 45</b><span>Website tests (10 suites)</span></div>
+    <div class="stat"><b>0</b><span>Open defects</span></div>
+  </div>
+  <h2>Scope</h2>
+  <p>The guide asks for a documented regression suite covering <b>login, search, registration, withdrawal, waiting list and administrator
+  workflows</b>. We added enrollment, the security fixes from Milestones 3-6 and phone/tablet layout, because they are the parts most
+  likely to break when the code around them changes. Each case below has an ID, the expected result, the actual result seen in this run,
+  and Passed/Failed.</p>
+  <h2>Test environment</h2>
+  <table>
+    <tr><th style="width:26%">Item</th><th>Value</th></tr>
+    <tr><td>Code under test</td><td>Branch <code>milestone6-final-qa-and-handover</code> (release <code>v1.0.0</code>)</td></tr>
+    <tr><td>Run</td><td>2026-12-13 16:28 UTC, Windows 11, Java 21 runtime, Node 25</td></tr>
+    <tr><td>Backend</td><td>Production JAR, profile <code>local</code> (in-memory H2, MySQL mode), fresh database, port 8091</td></tr>
+    <tr><td>Website</td><td>Production build served on port 3100</td></tr>
+    <tr><td>Browser</td><td>Google Chrome (headless), 1440 x 900; 390 x 844 phone and 768 x 1024 tablet for RT-35/36</td></tr>
+    <tr><td>Accounts</td><td>Seeded local admin and instructors; new synthetic students per run (random passwords, never stored)</td></tr>
+    <tr><td>Test data</td><td>open section CSE-101 Section A - TBD (#1); full section CSE-102 Section A - TBD (#2, capacity 1, filled); course CSE-103 sections #3 and #12</td></tr>
+    <tr><td>Tool</td><td><code>tools/m6-regression-suite.mjs</code>; results in <code>test-results/regression-results.json</code> and <code>.md</code></td></tr>
+  </table>
+  <h2>Results by area</h2>
+  <table><tr><th>Area</th><th>Cases</th><th>Passed</th><th>Failed</th></tr>
+  <tr><td>Login</td><td>6</td><td class="ok">6</td><td>0</td></tr><tr><td>Registration</td><td>4</td><td class="ok">4</td><td>0</td></tr><tr><td>Search</td><td>4</td><td class="ok">4</td><td>0</td></tr><tr><td>Enrollment</td><td>2</td><td class="ok">2</td><td>0</td></tr><tr><td>Withdrawal</td><td>2</td><td class="ok">2</td><td>0</td></tr><tr><td>Waiting list</td><td>5</td><td class="ok">5</td><td>0</td></tr><tr><td>Administrator</td><td>6</td><td class="ok">6</td><td>0</td></tr><tr><td>Security</td><td>5</td><td class="ok">5</td><td>0</td></tr><tr><td>Compatibility</td><td>2</td><td class="ok">2</td><td>0</td></tr>
+  <tr><td><b>Total</b></td><td><b>36</b></td><td class="ok">36</td><td><b>0</b></td></tr></table>
+  <div class="footer">Milestone 6 | Test Report | 1</div></section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Regression cases 1 / 2</div><h1>Login, registration, search, enrollment, withdrawal</h1><table class="cases"><tr><th style="width:7%">ID</th><th style="width:11%">Area</th><th style="width:21%">Test case</th><th style="width:22%">Expected</th><th>Actual</th><th style="width:8%">Status</th></tr><tr><td><b>RT-01</b></td><td>Login</td><td>Student signs in with valid credentials</td><td>Student dashboard opens (/student)</td><td>landed on /student, welcome shows &ldquo;Amira!&rdquo;</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-02</b></td><td>Login</td><td>Wrong password is refused</td><td>Stays on /login with &ldquo;Invalid email or password&rdquo;</td><td>still on /login, message &ldquo;Invalid email or password&rdquo;</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-03</b></td><td>Login</td><td>Administrator signs in</td><td>Admin dashboard (/admin) with &ldquo;Dashboard Overview&rdquo;</td><td>landed on /admin</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-04</b></td><td>Login</td><td>Instructor signs in</td><td>Instructor dashboard (/instructor)</td><td>landed on /instructor as Ms.Ayesha Seher</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-05</b></td><td>Login</td><td>Sign out, then open a protected page</td><td>Sent to /login</td><td>signed out; /student/courses redirected to /login</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-06</b></td><td>Login</td><td>Student opens an admin page</td><td>Redirected to the student dashboard</td><td>/admin/users -&gt; /student</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-07</b></td><td>Registration</td><td>Register a new student through the form</td><td>Account created, student dashboard opens</td><td>registered and landed on /student; API login works</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-08</b></td><td>Registration</td><td>Passwords do not match</td><td>Form shows &ldquo;Passwords do not match&rdquo;; no account</td><td>message shown, account not created</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-09</b></td><td>Registration</td><td>Register an e-mail that already exists</td><td>400 &ldquo;Email already registered&rdquo;</td><td>400 &ldquo;Email already registered&rdquo;</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-10</b></td><td>Registration</td><td>Public sign-up asks for the ADMIN role (M3 BUG-01)</td><td>400, no admin created</td><td>400 &ldquo;Public registration only permits the STUDENT role&rdquo;</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-11</b></td><td>Search</td><td>Search by course code</td><td>Only sections of that course are listed</td><td>4 row(s), all CSE-101</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-12</b></td><td>Search</td><td>Search by instructor name</td><td>Sections taught by that instructor are listed</td><td>&ldquo;Ms.Ayesha Seher&rdquo; found CSE-101</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-13</b></td><td>Search</td><td>Semester filter + "open seats only" (M4 MR-05)</td><td>Full section disappears when the switch is on</td><td>CSE-102: 2 sections -&gt; 1; the full Section A is hidden</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-14</b></td><td>Search</td><td>Search with no match</td><td>Helpful &ldquo;No courses match&rdquo; message</td><td>message shown</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-15</b></td><td>Enrollment</td><td>Enroll in an open section through Browse</td><td>Success message; seats go down by 1</td><td>&ldquo;Successfully enrolled&rdquo;; seats 30 -&gt; 29</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-16</b></td><td>Enrollment</td><td>Enroll in a second section of the same course</td><td>400 &ldquo;You are already enrolled in a section for this course.&rdquo;</td><td>400 &ldquo;You are already enrolled in a section for this course.&rdquo;</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-17</b></td><td>Withdrawal</td><td>Withdraw from My Courses (Drop -&gt; Confirm Drop)</td><td>Course leaves My Courses; seat returned</td><td>dropped; seats 29 -&gt; 30</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-18</b></td><td>Withdrawal</td><td>Re-enroll after withdrawing</td><td>200; the dropped row is re-used</td><td>200; one enrollment row, status ENROLLED</td><td class="ok" style="">Passed</td></tr></table>
+  <div class="footer">Milestone 6 | Test Report | 2</div></section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Regression cases 2 / 2</div><h1>Waiting list, administrator, security, compatibility</h1><table class="cases"><tr><th style="width:7%">ID</th><th style="width:11%">Area</th><th style="width:21%">Test case</th><th style="width:22%">Expected</th><th>Actual</th><th style="width:8%">Status</th></tr><tr><td><b>RT-19</b></td><td>Waiting list</td><td>Join the waiting list of a full section (Browse)</td><td>Badge &ldquo;On waiting list - position 1 of 1&rdquo;</td><td>position 1 of 1 shown</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-20</b></td><td>Waiting list</td><td>Join the same waiting list twice</td><td>400 &ldquo;You are already on the waiting list for this section.&rdquo;</td><td>400 &ldquo;You are already on the waiting list for this section.&rdquo;</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-21</b></td><td>Waiting list</td><td>A student drops the full section</td><td>First in line is enrolled automatically; capacity kept</td><td>promoted; section 1/1</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-22</b></td><td>Waiting list</td><td>Leave a waiting list</td><td>Entry closed (&ldquo;You left the waiting list.&rdquo;)</td><td>200; entry CANCELLED, &ldquo;You left the waiting list.&rdquo;</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-23</b></td><td>Waiting list</td><td>Withdraw when nobody is waiting</td><td>Seat is simply freed</td><td>section 0/1, waiting 0</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-24</b></td><td>Administrator</td><td>Create a course through Course Management</td><td>Course appears in the list</td><td>M6-1B6B listed</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-25</b></td><td>Administrator</td><td>Delete that course</td><td>Course no longer listed</td><td>M6-1B6B deleted</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-26</b></td><td>Administrator</td><td>Reduce capacity below the enrolled count</td><td>400 &ldquo;Cannot reduce capacity below current enrollment count: N&rdquo;</td><td>2 enrolled, capacity 1 requested: 400 &ldquo;Cannot reduce capacity below current enrollment count: 2&rdquo;</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-27</b></td><td>Administrator</td><td>Open the waiting-list viewer of a section</td><td>Students listed in queue order</td><td>1. Eli Student, 2. Fay Student</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-28</b></td><td>Administrator</td><td>Disable a student on User Management</td><td>Status badge changes to Inactive</td><td>Gus Student shows Inactive</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-29</b></td><td>Security</td><td>Disabled student's open session (M6 BUG-05)</td><td>Next action signs them out with &ldquo;Your session is no longer valid...&rdquo;</td><td>redirected to /login with the notice; API answers 401</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-30</b></td><td>Security</td><td>Disabled student tries to sign in</td><td>&ldquo;Account is deactivated. Please contact administrator.&rdquo;</td><td>refused with the deactivated message</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-31</b></td><td>Administrator</td><td>Enable the student again</td><td>Student can sign in again</td><td>enabled; signed in to /student</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-32</b></td><td>Security</td><td>Browser holds an old/broken login (the "Could not load" case)</td><td>Signed out with a notice instead of an error page</td><td>redirected to /login with the notice</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-33</b></td><td>Security</td><td>Student token on an admin endpoint (M5 BUG-04)</td><td>403</td><td>403 (blocked by the URL rule for /api/admin/**)</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-34</b></td><td>Security</td><td>No token on a student endpoint</td><td>403</td><td>403</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-35</b></td><td>Compatibility</td><td>Phone width 390 px: Browse page (M4)</td><td>No sideways scrolling; sections shown as cards</td><td>page width 390px of 390px</td><td class="ok" style="">Passed</td></tr>
+<tr><td><b>RT-36</b></td><td>Compatibility</td><td>Tablet width 768 px: My Courses</td><td>No sideways scrolling</td><td>page width 768px of 768px</td><td class="ok" style="">Passed</td></tr></table>
+  <div class="footer">Milestone 6 | Test Report | 3</div></section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Defects and limitations</div><h1>Unresolved defects, limitations and BUG-05 evidence</h1>
+  <h2>Unresolved defects</h2>
+  <p>None. Every case passed and no defect found during Milestone 6 is still open. Earlier runs during development failed twice, both because of
+  the test itself, not the application, and were fixed in the script: RT-26 asked for capacity 0, which the minimum-capacity rule rejects before
+  the enrolled-count rule (the test now uses 2 students and capacity 1), and the seed data has no single-section course, so rows are now picked
+  by course code plus section name.</p>
+  <h2>Limitations of this test run</h2>
+  <ul class="small">
+    <li>Run on H2 (profile <code>local</code>), not MySQL. MySQL behaviour was verified manually in IntelliJ (sign-up, enroll, drop) and by the Milestone 3 live checks.</li>
+    <li>Phone and tablet sizes are browser emulation, not real devices; screen readers not tested.</li>
+    <li>Java 17 runtime not available; Java 21 runs the Java 17 build.</li>
+  </ul>
+  <h2>BUG-05 before / after (same script, Milestone 5 server vs Milestone 6 server)</h2>
+  <table><tr><th>Step</th><th style="width:16%">Before (M5)</th><th style="width:30%">After (M6)</th></tr>
+  <tr><td>Student signs in, reads My Courses</td><td>200</td><td>200</td></tr>
+  <tr><td>Admin disables the account</td><td>200</td><td>200</td></tr>
+  <tr><td>Same old login: read My Courses</td><td style="color:#9b1c1c;font-weight:700">200</td><td class="ok">401 "Your session is no longer valid..."</td></tr>
+  <tr><td>Same old login: enroll in section 1</td><td style="color:#9b1c1c;font-weight:700">200 "Enrollment successful"</td><td class="ok">401</td></tr>
+  <tr><td>Broken login token</td><td>403, no message</td><td class="ok">401 with the message</td></tr>
+  <tr><td>Fresh sign-in of the disabled account</td><td>400 "Account is deactivated"</td><td>400 "Account is deactivated"</td></tr></table>
+  <p class="small">Source: <code>test-results/bug05-before-after.md</code>, produced by <code>tools/bug05-before-after.mjs</code>.</p>
+  <div class="footer">Milestone 6 | Test Report | 4</div></section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Automated suites</div><h1>Backend and website tests</h1>
+  <div class="cols"><div>
+  <h2>Backend - <code>mvnw test</code> (63 tests)</h2>
+  <table><tr><th>Class</th><th>Tests</th><th>Failed</th></tr>
+  <tr><td><code>AttendanceRegressionTest</code></td><td>12</td><td>0</td></tr><tr><td><code>AuthSecurityRegressionTest</code></td><td>12</td><td>0</td></tr><tr><td><code>EnrollmentCharacterizationTest</code></td><td>8</td><td>0</td></tr><tr><td><code>LocalProfileCompatibilityTest</code></td><td>1</td><td>0</td></tr><tr><td><code>SessionValidityRegressionTest</code></td><td>6</td><td>0</td></tr><tr><td><code>SmartCourseHubApplicationTests</code></td><td>1</td><td>0</td></tr><tr><td><code>WaitlistConcurrencyAndRollbackTest</code></td><td>3</td><td>0</td></tr><tr><td><code>WaitlistFeatureTest</code></td><td>14</td><td>0</td></tr><tr><td><code>WeeklySessionRegressionTest</code></td><td>6</td><td>0</td></tr>
+  <tr><td><b>Total</b></td><td><b>63</b></td><td><b>0</b></td></tr></table>
+  </div><div>
+  <h2>Website - <code>npm test</code> (45 tests)</h2>
+  <table><tr><th>Suite</th><th>Result</th></tr>
+  <tr><td><code>App.test.js</code></td><td class="ok">PASS</td></tr><tr><td><code>pages/LoginPage.test.js</code></td><td class="ok">PASS</td></tr><tr><td><code>pages/admin/CoursesPage.test.js</code></td><td class="ok">PASS</td></tr><tr><td><code>pages/admin/SectionsPage.test.js</code></td><td class="ok">PASS</td></tr><tr><td><code>pages/admin/UsersPage.test.js</code></td><td class="ok">PASS</td></tr><tr><td><code>pages/instructor/AssignmentsPage.test.js</code></td><td class="ok">PASS</td></tr><tr><td><code>pages/instructor/SectionDetailPage.test.js</code></td><td class="ok">PASS</td></tr><tr><td><code>pages/student/AcademicProgressPage.test.js</code></td><td class="ok">PASS</td></tr><tr><td><code>pages/student/AvailableCoursesPage.test.js</code></td><td class="ok">PASS</td></tr><tr><td><code>pages/student/MyWaitingListPage.test.js</code></td><td class="ok">PASS</td></tr></table>
+  </div></div>
+
+  <div class="footer">Milestone 6 | Test Report | 5</div></section>
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Appendix</div><h1>Screenshots from the regression run</h1><p class="sub">All screenshots of the run are in <code>screenshots/</code>; a selection:</p>
+  <div class="shots"><figure><div class="cap">RT-02 wrong password</div><div class="crop" style="width:86mm;height:47mm"><img src="../screenshots/RT-02-wrong-password.png" style="width:86mm"></div></figure><figure><div class="cap">RT-13 semester + open seats</div><div class="crop" style="width:86mm;height:47mm"><img src="../screenshots/RT-13-open-seats-filter.png" style="width:86mm"></div></figure><figure><div class="cap">RT-17 withdraw: confirm drop</div><div class="crop" style="width:86mm;height:47mm"><img src="../screenshots/RT-17a-confirm-drop.png" style="width:86mm"></div></figure><figure><div class="cap">RT-21 promoted from waiting list</div><div class="crop" style="width:86mm;height:47mm"><img src="../screenshots/RT-21-promoted.png" style="width:86mm"></div></figure><figure><div class="cap">RT-24 admin creates a course</div><div class="crop" style="width:86mm;height:47mm"><img src="../screenshots/RT-24-course-created.png" style="width:86mm"></div></figure><figure><div class="cap">RT-28 admin disables a student</div><div class="crop" style="width:86mm;height:47mm"><img src="../screenshots/RT-28-student-disabled.png" style="width:86mm"></div></figure><figure><div class="cap">RT-29 disabled student signed out</div><div class="crop" style="width:86mm;height:47mm"><img src="../screenshots/RT-29-session-ended-notice.png" style="width:86mm"></div></figure><figure><div class="cap">RT-30 disabled student cannot sign in</div><div class="crop" style="width:86mm;height:47mm"><img src="../screenshots/RT-30-deactivated-login.png" style="width:86mm"></div></figure></div>
+  <div class="footer">Milestone 6 | Test Report | 6</div></section>
+</body></html>

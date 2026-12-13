@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmartCourseHub - Milestone 6 - Final Report</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+  :root { --navy: #1f3a5f; --blue: #2f6fae; --pale: #eaf2fa; --line: #d6dee8; --ink: #1d2733; --muted: #5b6878; --ok: #1f7a4d; --warn: #9a6a00; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Georgia, serif; color: var(--ink); font-size: 9.2pt; line-height: 1.36; margin: 0; }
+  .page { page-break-after: always; position: relative; min-height: 0; height: 265mm; overflow: hidden; padding-bottom: 8mm; }
+  .page:last-child { page-break-after: auto; }
+  .running { font-size: 7.5pt; letter-spacing: .08em; color: var(--blue); text-align: right; font-weight: 700; margin-bottom: 4mm; }
+  .footer { position: absolute; bottom: 0; right: 0; font-size: 8pt; color: var(--muted); }
+  .kicker { font-size: 8pt; letter-spacing: .1em; color: var(--blue); font-weight: 700; text-transform: uppercase; }
+  h1 { font-family: Georgia, serif; color: var(--navy); font-size: 18pt; margin: 0.5mm 0 0.5mm; }
+  h2 { font-family: Georgia, serif; color: var(--navy); font-size: 11.5pt; margin: 3.2mm 0 1.3mm; }
+  .sub { color: var(--muted); margin: 0 0 3mm; }
+  p { margin: 1.5mm 0 2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 2mm; font-size: 8.3pt; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 1.4mm 2.2mm; font-size: 7.2pt; letter-spacing: .04em; text-transform: uppercase; }
+  td { padding: 1.15mm 2.2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f8fc; }
+  .stats { display: flex; gap: 3mm; background: var(--pale); padding: 2.6mm; margin: 2mm 0; }
+  .stat { flex: 1; text-align: center; }
+  .stat b { display: block; font-family: Georgia, serif; font-size: 17pt; color: var(--navy); }
+  .stat span { font-size: 8.2pt; color: var(--muted); }
+  .note { background: var(--pale); border-left: 3px solid var(--blue); padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; }
+  .warnnote { background: #fff6e0; border-left: 3px solid var(--warn); padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9pt; }
+  .pair { display: flex; gap: 5mm; justify-content: center; margin: 2mm 0; }
+  figure { margin: 0; text-align: center; }
+  figure .cap { font-size: 8pt; font-weight: 700; color: var(--blue); margin-bottom: 1.5mm; text-transform: uppercase; letter-spacing: .04em; }
+  img { border: 1px solid var(--line); display: block; margin: 0 auto; }
+  .crop { overflow: hidden; border: 1px solid var(--line); }
+  .crop img { border: 0; }
+  figcaption { font-size: 7.8pt; color: var(--muted); margin-top: 1.5mm; text-align: left; }
+  .tag { display: inline-block; padding: .3mm 2mm; border-radius: 3mm; font-size: 8pt; font-weight: 700; }
+  .t-ad { background: #dcebfa; color: var(--navy); } .t-pf { background: #def3e8; color: var(--ok); } .t-pv { background: #fdecd3; color: #8a4b00; } .t-wl { background: #e6e0fa; color: #4b2a9a; } .t-bug { background: #fde2e2; color: #9b1c1c; }
+  pre { font-family: Consolas, monospace; font-size: 6.7pt; background: #f4f6f9; border: 1px solid var(--line); padding: 2mm 2.5mm; margin: 1.5mm 0; white-space: pre-wrap; line-height: 1.3; }
+  .cols { display: flex; gap: 4mm; } .cols > div { flex: 1; min-width: 0; }
+  .flow { display:flex; align-items:center; gap:2mm; justify-content:center; margin: 2mm 0; font-size: 8.4pt; } .flow span.b { border:1.5px solid var(--blue); border-radius: 2mm; padding: 1.2mm 2.5mm; background:#fff; } .flow span.a { color: var(--muted); }
+  .ok { color: var(--ok); font-weight: 700; }
+  code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f1f4f8; padding: 0 1mm; }
+  .team { font-size: 9.5pt; margin: 2mm 0 3mm; } .team b { color: var(--navy); letter-spacing: .05em; font-size: 8pt; }
+  .three { display: flex; gap: 4mm; justify-content: center; }
+  .small { font-size: 8.5pt; }
+</style>
+</head>
+<body>
+<!-- ============================================================ 1 -->
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">Software Maintenance | Milestone 6 | Final Report | Due end of Week 12</div>
+  <h1>Final Report - Quality Assurance and Handover</h1>
+  <p class="sub">SmartCourseHub course registration system | Maintenance from inherited baseline to release <code>v1.0.0</code></p>
+  <div class="team"><b>TEAM MEMBERS</b> &nbsp; Omar Ashraf &middot; Amr Wael &middot; Miral Adel &middot; Eman Ayman &middot; Moamen Mohamed</div>
+
+  <h2>Executive summary</h2>
+  <p>Over six milestones we took over SmartCourseHub, measured its baseline, logged seven maintenance requests and closed all of them:
+  three confirmed defects (<b>corrective</b>), a phone/tablet layout and a way to run without MySQL (<b>adaptive</b>), better course search
+  and seat guidance (<b>perfective</b>), one home for the enrollment rules (<b>preventive</b>) and the required <b>waiting list</b>.
+  Testing found two more defects (BUG-04, BUG-05) and two documentation errors, all fixed. Milestone 6 verified the whole system with
+  a documented 36-case regression suite in a real browser, fixed the last open security defect (a disabled account kept working with its
+  old login), and finalised the handover documentation.</p>
+
+  <div class="stats">
+    <div class="stat"><b>11 / 11</b><span>Logged requests and found defects closed</span></div>
+    <div class="stat"><b>36 / 36</b><span>Documented regression cases passed</span></div>
+    <div class="stat"><b>63 / 63</b><span>Backend tests (baseline: 1)</span></div>
+    <div class="stat"><b>45 / 45</b><span>Website tests (baseline: 20)</span></div>
+  </div>
+
+  <h2>Milestone 6 requirements and where they are met</h2>
+  <table>
+    <tr><th style="width:44%">Guide requirement</th><th>Where</th></tr>
+    <tr><td>Documented regression suite: login, search, registration, withdrawal, waiting list, admin workflows</td><td>Page 8; <i>Test Report</i> (all 36 cases); <code>tools/m6-regression-suite.mjs</code></td></tr>
+    <tr><td>Test cases with expected / actual results, pass/fail, unresolved defects</td><td><i>Test Report</i> pages 2-4; unresolved items on page 8 here</td></tr>
+    <tr><td>Final setup instructions, architecture, maintenance history, user guide</td><td>Page 9; <code>docs/setup.md</code>, <code>architecture.md</code>, <code>maintenance-history.md</code>, <code>usage.md</code>, <code>testing.md</code></td></tr>
+    <tr><td>Final report: baseline, issues, changes, impact, testing, lessons, contributions</td><td>Pages 2, 3, 4-6, 7, 8, 9, 10</td></tr>
+    <tr><td>10-15 minute presentation with live before/after demonstration</td><td><code>presentation/SmartCourseHub_Final_Presentation.pptx</code> + demo script</td></tr>
+    <tr><td>Final repository and release tag</td><td>Branch <code>milestone6-final-qa-and-handover</code>, tag <code>v1.0.0</code> (page 10)</td></tr>
+  </table>
+
+  <h2>Milestones at a glance</h2>
+  <table>
+    <tr><th style="width:17%">Milestone</th><th style="width:19%">Type</th><th>Result</th></tr>
+    <tr><td>1 Baseline</td><td>Understanding</td><td>Setup, features and screens of the inherited system recorded</td></tr>
+    <tr><td>2 Assessment</td><td>Planning</td><td>Request log: BUG-01..03, MR-04..07 with severity, priority and impact</td></tr>
+    <tr><td>3 Corrective</td><td><span class="tag t-bug">Corrective</span></td><td>BUG-01..03 fixed, regression tests, live MySQL evidence</td></tr>
+    <tr><td>4 Adapt / perfect</td><td><span class="tag t-ad">Adaptive</span> <span class="tag t-pf">Perfective</span></td><td>Responsive pages, H2 <code>local</code> profile; search, filters, seat guide, course details</td></tr>
+    <tr><td>5 Feature</td><td><span class="tag t-wl">Feature</span> <span class="tag t-pv">Preventive</span></td><td>Waiting list with automatic promotion; <code>EnrollmentPolicy</code> refactoring; BUG-04</td></tr>
+    <tr><td>6 QA / handover</td><td><span class="tag t-bug">Corrective</span> QA</td><td>Regression suite 36/36; BUG-05, DOC-01/02 fixed; final docs; release <code>v1.0.0</code></td></tr>
+  </table>
+  <div class="footer">Milestone 6 | Final Report | 1</div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">1 | Baseline</div>
+  <h1>The system we inherited</h1>
+  <p class="sub">SmartCourseHub lets students find and register for course sections, instructors run their sections, and administrators manage the catalogue.</p>
+
+  <div class="cols">
+    <div>
+      <h2>Technology</h2>
+      <table>
+        <tr><th style="width:36%">Part</th><th>Baseline</th></tr>
+        <tr><td>Website</td><td>React 19 single-page app, React Router, Axios, Bootstrap (<code>/client</code>)</td></tr>
+        <tr><td>Backend</td><td>Spring Boot 3.4.1 REST API, Java 17 bytecode, Maven (<code>/server</code>)</td></tr>
+        <tr><td>Security</td><td>Spring Security, stateless JWT login, roles ADMIN / INSTRUCTOR / STUDENT</td></tr>
+        <tr><td>Data</td><td>Spring Data JPA / Hibernate on MySQL 8 (<code>smartcoursehub_db</code>); catalogue seeded from CSV (136 sections)</td></tr>
+        <tr><td>Tests</td><td>1 backend test (application starts), 20 website component tests</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Users and features</h2>
+      <table>
+        <tr><th style="width:30%">User</th><th>Main tasks</th></tr>
+        <tr><td>Student</td><td>Browse and search sections, enroll, drop, grades, academic progress</td></tr>
+        <tr><td>Instructor</td><td>Section roster, weekly sessions, attendance, assignments and grading</td></tr>
+        <tr><td>Administrator</td><td>Users (create, enable/disable), courses, sections and capacity</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>Architecture (final, with the maintained parts marked)</h2>
+<pre style="font-size:7.4pt">  Browser ── React website (/client) ──────────────────────────────────────────────────────────────────────
+             pages: Login* Register  Student: Browse* MyCourses* WaitingList(new M5) Grades Progress
+                    Admin: Users  Courses  Sections* (waiting-list viewer)   Instructor: Sections  Attendance
+             axiosClient*: adds "Authorization: Bearer &lt;JWT&gt;"; on 401 signs out and tells the user why (M6)
+                     │ HTTP / JSON
+  Spring Boot API ── JwtFilter* (M6: account must still exist, be enabled, same role) → SecurityConfig (URL roles)
+             controllers: Auth*  Users  Courses  Sections*  Enrollments  Waitlist(new)  Attendance*  Assignments
+             services:    AuthService*  EnrollmentsService*  WaitlistService(new)  SectionsService*  AttendanceService*
+                          EnrollmentPolicy (new M5: one home for capacity / eligibility rules, section row lock)
+             repositories (JPA) ── MySQL 8  (or H2 with profile "local", M4)
+  * = changed during maintenance        tables: users courses sections enrollments waitlist_entries(new) attendance ...</pre>
+
+  <h2>Problems at the start</h2>
+  <table>
+    <tr><th style="width:24%">Area</th><th>State at baseline</th></tr>
+    <tr><td>Security</td><td>Anyone could create an ADMIN account through the public sign-up form (BUG-01)</td></tr>
+    <tr><td>Data integrity</td><td>Weekly sessions and attendance rows could be duplicated by repeating an action (BUG-02, BUG-03)</td></tr>
+    <tr><td>Environments</td><td>Tables overflowed on phones; the backend only started with a MySQL server and password</td></tr>
+    <tr><td>Usability</td><td>One unlabeled search box; no semester or open-seat filter; 3 seats left looked like 30</td></tr>
+    <tr><td>Maintainability</td><td>Capacity and "already enrolled" checks copied in several methods; status strings repeated 14 times</td></tr>
+    <tr><td>Missing feature</td><td>No waiting list: a full section simply showed "Full"</td></tr>
+    <tr><td>Verification</td><td>Almost no automated tests for business rules; setup guide not checked against the code</td></tr>
+  </table>
+  <div class="footer">Milestone 6 | Final Report | 2</div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">2 | Issues</div>
+  <h1>Every issue, how it was found and what happened to it</h1>
+  <p class="sub">IDs continue the Milestone 2 request log. Items marked "found" were discovered by our own testing in later milestones.</p>
+  <table>
+    <tr><th style="width:8.5%">ID</th><th style="width:12%">Type</th><th>Problem</th><th style="width:17%">How found</th><th style="width:11%">Sev. / prio.</th><th style="width:15%">Final status</th></tr>
+    <tr><td>BUG-01</td><td><span class="tag t-bug">Corrective</span></td><td>Public registration accepted role ADMIN; the new admin could call admin APIs</td><td>M2 HTTP + database check</td><td>Critical / P0</td><td class="ok">Closed M3</td></tr>
+    <tr><td>BUG-02</td><td><span class="tag t-bug">Corrective</span></td><td>Generating weekly sessions twice created 0 → 2 → 4 rows</td><td>M2 database check</td><td>Medium / P1</td><td class="ok">Closed M3</td></tr>
+    <tr><td>BUG-03</td><td><span class="tag t-bug">Corrective</span></td><td>Marking attendance twice stored two rows; summary counted two classes</td><td>M2 database check</td><td>High / P1</td><td class="ok">Closed M3</td></tr>
+    <tr><td>MR-04</td><td><span class="tag t-ad">Adaptive</span></td><td>Desktop-only tables; crowded menu; MySQL required to start; Java 17 target on JDK 21</td><td>M2 source review, M4 measurement</td><td>Medium / P2</td><td class="ok">Closed M4/M5</td></tr>
+    <tr><td>MR-05</td><td><span class="tag t-pf">Perfective</span></td><td>Hard to find a suitable section; no seat guidance</td><td>M2 source review</td><td>Low / P3</td><td class="ok">Closed M4</td></tr>
+    <tr><td>MR-06</td><td><span class="tag t-pv">Preventive</span></td><td>Capacity / eligibility checks repeated in several places</td><td>M2 source review</td><td>Medium / P2</td><td class="ok">Closed M5</td></tr>
+    <tr><td>MR-07</td><td><span class="tag t-wl">Feature</span></td><td>No waiting list for full sections</td><td>Project guide</td><td>Medium / P2</td><td class="ok">Closed M5</td></tr>
+    <tr><td>BUG-04</td><td><span class="tag t-bug">Corrective</span></td><td>Admin token on a student-only action answered 400 instead of 403</td><td>Found, M5 access-control tests</td><td>Low / P3</td><td class="ok">Closed M5</td></tr>
+    <tr><td>BUG-05</td><td><span class="tag t-bug">Corrective</span></td><td>A disabled, deleted or re-roled account kept working with its old login for up to 24 h (a disabled student could still enroll). A broken login showed "Could not load ..." instead of signing out</td><td>Found, M5 edge-case test; confirmed in M6 against the M5 server</td><td>High / P1</td><td class="ok">Closed M6</td></tr>
+    <tr><td>DOC-01</td><td>Documentation</td><td>Setup guide said to create a <code>.env</code> file; the backend never reads it</td><td>Found, M6 setup walk-through</td><td>Medium / P2</td><td class="ok">Closed M6</td></tr>
+    <tr><td>DOC-02</td><td>Documentation</td><td>Guide pointed to <code>/actuator/health</code> (403 without login); API doc listed a wrong enable/disable endpoint and instructor sign-up</td><td>Found, M6 doc review</td><td>Low / P3</td><td class="ok">Closed M6</td></tr>
+  </table>
+
+  <h2>Root causes of the defects</h2>
+  <table>
+    <tr><th style="width:9%">ID</th><th>Root cause</th><th>Fix</th></tr>
+    <tr><td>BUG-01</td><td><code>AuthService.register</code> trusted the role sent by the anonymous caller</td><td>Public sign-up accepts only STUDENT; staff accounts are created by an admin</td></tr>
+    <tr><td>BUG-02</td><td>Session generation always inserted; no lock or uniqueness check</td><td>Lock the section, reuse existing session for the same date and time</td></tr>
+    <tr><td>BUG-03</td><td>Attendance always inserted a new row; summaries counted raw rows</td><td>Locked upsert per student and session; summaries count distinct sessions</td></tr>
+    <tr><td>BUG-04</td><td><code>@PreAuthorize</code> denial caught by the generic <code>RuntimeException</code> handler</td><td>Dedicated <code>AccessDeniedException</code> handler returns 403</td></tr>
+    <tr><td>BUG-05</td><td><code>JwtFilter</code> trusted any correctly signed, unexpired token and never looked at the account; failures were swallowed</td><td>Check account on every request, answer 401; website signs out with a reason (ADR-006)</td></tr>
+  </table>
+  <div class="footer">Milestone 6 | Final Report | 3</div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">3 | Changes - Milestones 3 and 4</div>
+  <h1>Corrective, adaptive and perfective changes</h1>
+  <h2>Milestone 3 - corrective (BUG-01..03)</h2>
+  <table>
+    <tr><th style="width:9%">ID</th><th>Before</th><th>After</th><th style="width:22%">Evidence</th></tr>
+    <tr><td>BUG-01</td><td>Sign-up with role ADMIN: 200, enabled admin stored, admin API reachable</td><td>400 "Public registration only permits the STUDENT role", nothing stored</td><td>12 tests; 25 live MySQL checks; RT-10 in M6</td></tr>
+    <tr><td>BUG-02</td><td>Same week generated twice: 0 → 2 → 4 session rows</td><td>0 → 2 → 2 (existing rows reused)</td><td>6 tests; 16 live checks</td></tr>
+    <tr><td>BUG-03</td><td>Same mark twice: 0 → 1 → 2 rows, summary "2 classes"</td><td>0 → 1 → 1, status updated in place</td><td>12 tests; 31 live checks</td></tr>
+  </table>
+
+  <h2>Milestone 4 - adaptive (MR-04): phones and tablets</h2>
+  <div class="pair">
+    <figure style="width:52mm"><div class="cap">Before - 390 px</div><div class="crop" style="width:52mm;height:84mm"><img src="img/m4-before-390-browse.png" style="width:52mm"></div><figcaption>Table squeezed: columns cut off, Enroll out of reach, menu button empty.</figcaption></figure>
+    <figure style="width:52mm"><div class="cap">After - 390 px</div><div class="crop" style="width:52mm;height:84mm"><img src="img/m4-after-390-browse.png" style="width:52mm"></div><figcaption>Readable cards with every field and the Enroll button; labeled search; ☰ menu.</figcaption></figure>
+    <div style="width:62mm; font-size:8.4pt">
+      <p style="margin-top:6mm"><b>Also adaptive (M4-AD-03):</b> a <code>local</code> profile runs the backend on an in-memory H2 database, so the system
+      starts for demos and grading without MySQL. It was used for every test run in Milestones 4-6.</p>
+      <p><b>M5-AD-01:</b> the allowed website address (CORS) became a setting, so a test copy can run beside the normal one.</p>
+      <p><b>Measured:</b> no sideways scrolling at 360, 390, 768, 1024 and 1440 px (re-checked in M6, RT-35/36).</p>
+    </div>
+  </div>
+
+  <h2>Milestone 4 - perfective (MR-05): finding the right section</h2>
+  <div class="pair">
+    <figure style="width:86mm"><div class="cap">Before</div><div class="crop" style="width:86mm;height:44mm"><img src="img/m4-before-1440-browse.png" style="width:86mm"></div><figcaption>One unlabeled search box; every available section shown in the same green.</figcaption></figure>
+    <figure style="width:86mm"><div class="cap">After</div><div class="crop" style="width:86mm;height:44mm"><img src="img/m4-after-1440-filters.png" style="width:86mm"></div><figcaption>Labeled search, semester filter, "only open seats" switch, open / almost full / full seat guide.</figcaption></figure>
+  </div>
+  <div class="footer">Milestone 6 | Final Report | 4</div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">3 | Changes - Milestone 5</div>
+  <h1>Waiting list and preventive refactoring</h1>
+  <h2>MR-07 - waiting list (required feature)</h2>
+  <div class="pair">
+    <figure style="width:86mm"><div class="cap">Before - full section</div><div class="crop" style="width:86mm;height:60mm"><img src="img/m5-before-full-section.png" style="width:86mm"></div><figcaption>A full section only showed a "Full" badge. Students had to keep checking.</figcaption></figure>
+    <figure style="width:86mm"><div class="cap">After - joined the waiting list</div><div class="crop" style="width:86mm;height:60mm"><img src="img/m5-after-joined.png" style="width:86mm"></div><figcaption>Join Waiting List; the student sees "position 1 of 1" and can leave at any time.</figcaption></figure>
+  </div>
+  <table>
+    <tr><th style="width:30%">Rule</th><th>Behaviour</th></tr>
+    <tr><td>Join</td><td>Only when the section is full; never twice for the same section; not when already in the course</td></tr>
+    <tr><td>Seat opens (drop or more capacity)</td><td>The first <b>eligible</b> student in line is enrolled automatically in the same transaction (ADR-004)</td></tr>
+    <tr><td>Not eligible any more</td><td>Entry marked Skipped with the reason; the next student is served</td></tr>
+    <tr><td>Safety</td><td>Section row locked for every seat change: 20 parallel requests for 2 seats give exactly 2 enrollments</td></tr>
+  </table>
+
+  <h2>MR-06 - preventive refactoring</h2>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>Measure</th><th>Before</th><th>After</th></tr>
+        <tr><td><code>enroll()</code> length</td><td>45 lines</td><td class="ok">18 lines</td></tr>
+        <tr><td><code>if</code> branches in <code>enroll()</code></td><td>6</td><td class="ok">1</td></tr>
+        <tr><td>Copies of the capacity check</td><td>3</td><td class="ok">1</td></tr>
+        <tr><td>Status string literals</td><td>14</td><td class="ok">2 constants</td></tr>
+        <tr><td>Characterization tests</td><td>8 / 8</td><td class="ok">8 / 8</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="note"><b>How behaviour was preserved:</b> eight characterization tests were written against the old code first, pinning every message,
+      status code and edge case. The same tests passed after the change, together with the full suite. A future rule (for example prerequisites)
+      now changes one class, <code>EnrollmentPolicy</code>, and applies to direct enrollment and waiting-list promotion alike.</div>
+    </div>
+  </div>
+  <div class="footer">Milestone 6 | Final Report | 5</div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">3 | Changes - Milestone 6</div>
+  <h1>BUG-05: a disabled account kept its access</h1>
+  <p class="sub">Found as an edge case in Milestone 5, fixed in Milestone 6. Same script, same steps, old and new server.</p>
+  <div class="cols">
+    <div>
+      <h2>Before - Milestone 5 server</h2>
+      <table>
+        <tr><th>Step</th><th style="width:15%">HTTP</th></tr>
+        <tr><td>Student signs in, reads My Courses</td><td>200</td></tr>
+        <tr><td>Admin disables the account</td><td>200</td></tr>
+        <tr><td>Old login: read My Courses</td><td><b style="color:#9b1c1c">200</b></td></tr>
+        <tr><td>Old login: <b>enroll in a section</b></td><td><b style="color:#9b1c1c">200</b></td></tr>
+        <tr><td>Broken login</td><td>403 (no message)</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>After - Milestone 6 server</h2>
+      <table>
+        <tr><th>Step</th><th style="width:15%">HTTP</th></tr>
+        <tr><td>Student signs in, reads My Courses</td><td>200</td></tr>
+        <tr><td>Admin disables the account</td><td>200</td></tr>
+        <tr><td>Old login: read My Courses</td><td class="ok">401</td></tr>
+        <tr><td>Old login: enroll in a section</td><td class="ok">401</td></tr>
+        <tr><td>Broken login</td><td class="ok">401 + clear message</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="pair">
+    <figure style="width:86mm"><div class="cap">Before - stale login in the browser</div><div class="crop" style="width:86mm;height:58mm"><img src="../screenshots/BEFORE-m5-stale-login.png" style="width:128mm;max-width:none;margin:-2mm 0 0 -2mm"></div><figcaption>The student still looks signed in, but every page fails: "Could not load course sections".</figcaption></figure>
+    <figure style="width:86mm"><div class="cap">After - signed out with a reason</div><div class="crop" style="width:86mm;height:58mm"><img src="../screenshots/AFTER-m6-stale-login.png" style="width:150mm;max-width:none;margin:-10mm 0 0 -64mm"></div><figcaption>Signed out at the next click, and Sign In explains: "Your session is no longer valid. Please sign in again."</figcaption></figure>
+  </div>
+  <h2>What changed</h2>
+  <table>
+    <tr><th style="width:28%">Where</th><th>Change</th></tr>
+    <tr><td><code>JwtFilter</code> (backend)</td><td>After checking signature and expiry, loads the account by id; it must exist, be enabled and have the same e-mail and role as the token. Otherwise 401 with one message. <code>/api/auth/**</code> is skipped so signing in always works.</td></tr>
+    <tr><td><code>axiosClient</code>, <code>LoginPage</code> (website)</td><td>On 401: sign out, keep the server's reason, show it once on Sign In.</td></tr>
+    <tr><td>Tests</td><td><code>SessionValidityRegressionTest</code> (6): disabled, re-enabled, role changed, deleted, garbage / other-secret / expired token, login with stale header. <code>LoginPage.test.js</code> (2). Regression RT-28..RT-32.</td></tr>
+  </table>
+  <div class="footer">Milestone 6 | Final Report | 6</div>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">4 | Impact analysis</div>
+  <h1>What each change touched, the risk, and how we controlled it</h1>
+  <table>
+    <tr><th style="width:8%">Change</th><th style="width:23%">Modules affected</th><th style="width:16%">Who is affected</th><th>Risk</th><th style="width:25%">Control / regression evidence</th></tr>
+    <tr><td>BUG-01</td><td><code>AuthService</code></td><td>Everyone signing up</td><td>Blocking legitimate staff accounts</td><td>Admin-created staff still allowed; 12 tests; RT-07, RT-10</td></tr>
+    <tr><td>BUG-02/03</td><td><code>AttendanceService</code>, session / attendance repositories</td><td>Instructors, students' attendance</td><td>Locks slow or deadlock; old duplicate rows</td><td>Lock per section/session only; old rows kept, summaries count distinct; 18 tests</td></tr>
+    <tr><td>MR-04</td><td>Navbar, Browse, My Courses, new card component; <code>application-local.properties</code>, <code>pom.xml</code></td><td>All website users; developers</td><td>Desktop layout regressions; H2 behaving differently from MySQL</td><td>Screenshots at 5 widths; MySQL stays the default; <code>LocalProfileCompatibilityTest</code></td></tr>
+    <tr><td>MR-05</td><td><code>AvailableCoursesPage</code>, Course Details, <code>SectionsDTO</code> (+2 fields)</td><td>Students</td><td>Filters hiding valid sections; API change</td><td>Additive DTO fields only; Clear Search resets all; RT-11..14</td></tr>
+    <tr><td>MR-06</td><td><code>EnrollmentPolicy</code> (new), <code>EnrollmentsService</code>, <code>SectionsService</code></td><td>Students enrolling, admins editing capacity</td><td>Changing behaviour while restructuring</td><td>8 characterization tests before + after; identical messages</td></tr>
+    <tr><td>MR-07</td><td>New entity, repository, service, controller; <code>SectionsController</code>; 3 website pages; new table</td><td>Students, admins, database</td><td>Overbooking, double promotion, half-done transactions</td><td>Row lock, one transaction; 20-thread race and rollback tests; 14 feature tests; RT-19..23, RT-27</td></tr>
+    <tr><td>BUG-04</td><td><code>GlobalExceptionHandler</code></td><td>API callers</td><td>Other errors changing code</td><td>Only <code>AccessDeniedException</code> mapped; full suite</td></tr>
+    <tr><td>BUG-05</td><td><code>JwtFilter</code>, <code>axiosClient</code>, <code>LoginPage</code></td><td><b>Every</b> signed-in request</td><td>Highest reach: wrongly signing out valid users; one database lookup per request</td><td>Login endpoints excluded; primary-key lookup; 6 + 2 new tests; all 63 + 45 tests and 36 regression cases pass</td></tr>
+  </table>
+
+  <h2>Size of the changes (<code>server/src</code> and <code>client/src</code>, tests included)</h2>
+  <table>
+    <tr><th>Milestone</th><th>Files changed</th><th>Lines added</th><th>Lines removed</th><th>Tests added</th></tr>
+    <tr><td>3 Corrective</td><td>8</td><td>593</td><td>37</td><td>3 classes, 29 tests</td></tr>
+    <tr><td>4 Adaptive / perfective</td><td>13</td><td>659</td><td>80</td><td>2 backend + 13 website tests</td></tr>
+    <tr><td>5 Feature / preventive</td><td>31</td><td>1 754</td><td>61</td><td>25 backend + 10 website tests</td></tr>
+    <tr><td>6 QA / handover</td><td>6</td><td>250</td><td>23</td><td>6 backend + 2 website tests; 36-case suite</td></tr>
+  </table>
+  <p class="small">Counted with <code>git diff --shortstat</code> on <code>server/src</code> and <code>client/src</code> between the milestone commits.</p>
+  <div class="footer">Milestone 6 | Final Report | 7</div>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">5 | Testing</div>
+  <h1>Final quality assurance</h1>
+  <p class="sub">All runs on 13 Dec 2026 against branch <code>milestone6-final-qa-and-handover</code>. Full details in the separate <i>Test Report</i>.</p>
+  <div class="stats">
+    <div class="stat"><b>36 / 36</b><span>Regression cases (headless Chrome + API)</span></div>
+    <div class="stat"><b>63 / 63</b><span>Backend tests, 9 classes</span></div>
+    <div class="stat"><b>45 / 45</b><span>Website tests, 10 suites</span></div>
+    <div class="stat"><b>0</b><span>Open defects</span></div>
+  </div>
+  <h2>Regression suite by area (guide list in bold)</h2>
+  <table>
+    <tr><th style="width:24%">Area</th><th style="width:10%">Cases</th><th>What is covered</th><th style="width:10%">Result</th></tr>
+    <tr><td><b>Login</b></td><td>6</td><td>Student, admin, instructor sign-in; wrong password; sign-out; student kept out of admin pages</td><td class="ok">6 / 6</td></tr>
+    <tr><td><b>Registration</b></td><td>4</td><td>Form sign-up; password mismatch; duplicate e-mail; ADMIN role refused (BUG-01)</td><td class="ok">4 / 4</td></tr>
+    <tr><td><b>Search</b></td><td>4</td><td>By code, by instructor; semester + open-seats filter; no-match message</td><td class="ok">4 / 4</td></tr>
+    <tr><td>Enrollment</td><td>2</td><td>Enroll (seats -1); second section of same course refused</td><td class="ok">2 / 2</td></tr>
+    <tr><td><b>Withdrawal</b></td><td>2</td><td>Drop with confirmation (seat returned); re-enroll re-uses the row</td><td class="ok">2 / 2</td></tr>
+    <tr><td><b>Waiting list</b></td><td>5</td><td>Join (position), duplicate refused, automatic promotion, leave, empty queue</td><td class="ok">5 / 5</td></tr>
+    <tr><td><b>Administrator</b></td><td>7</td><td>Create and delete course; capacity below enrolled refused; queue viewer; disable / enable a student</td><td class="ok">7 / 7</td></tr>
+    <tr><td>Security</td><td>4</td><td>Disabled user signed out (BUG-05); cannot sign in; stale login; wrong role / no token</td><td class="ok">4 / 4</td></tr>
+    <tr><td>Compatibility</td><td>2</td><td>390 px phone and 768 px tablet: no sideways scrolling</td><td class="ok">2 / 2</td></tr>
+  </table>
+  <h2>Unresolved defects and limitations</h2>
+  <p>No known defect is open. These limitations remain and are documented in <code>docs/maintenance-history.md</code>:</p>
+  <table>
+    <tr><th style="width:5%">#</th><th>Limitation</th><th style="width:12%">Impact</th><th style="width:33%">Next step</th></tr>
+    <tr><td>L-1</td><td>Java 17 runtime never tested (Java 21 runs the Java 17 build)</td><td>Low</td><td>Run both suites once on JDK 17</td></tr>
+    <tr><td>L-2</td><td>Waiting-list locking load-tested on H2, not MySQL</td><td>Low</td><td>Repeat the 20-thread test on MySQL</td></tr>
+    <tr><td>L-3</td><td>No e-mail on promotion; no "accept within N hours"</td><td>Low</td><td>Add notifications if requested</td></tr>
+    <tr><td>L-4</td><td>Seeded passwords <code>admin123</code> / <code>password123</code> are fixed</td><td>High if shared</td><td>Change on first deployment</td></tr>
+    <tr><td>L-5</td><td>Real phones and screen readers not tested (emulation only)</td><td>Low</td><td>Manual device check</td></tr>
+    <tr><td>L-6</td><td>Duplicate rows created before M3 are kept</td><td>Low</td><td>Optional clean-up script</td></tr>
+  </table>
+  <div class="footer">Milestone 6 | Final Report | 8</div>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">6 | Lessons learned and handover</div>
+  <h1>What we learned</h1>
+  <table>
+    <tr><th style="width:27%">Lesson</th><th>What happened</th><th style="width:28%">What we would do again / differently</th></tr>
+    <tr><td>Reproduce before fixing</td><td>In M2/M3 each defect was first shown with real HTTP and database results (e.g. 0 → 2 → 4 rows). The same checks then proved the fixes.</td><td>Keep "before" evidence for every defect; it makes the fix and the report easy.</td></tr>
+    <tr><td>Pin behaviour before refactoring</td><td>Characterization tests written on the old code (M5) let us cut <code>enroll()</code> from 45 to 18 lines without changing a single message.</td><td>Write them first, every time code is restructured.</td></tr>
+    <tr><td>Security hides in assumptions</td><td>"Stateless login" meant a disabled student could still enroll for 24 h (BUG-05). Only an edge-case test showed it.</td><td>Test what happens after an admin action, not only the action itself.</td></tr>
+    <tr><td>Environment work pays back</td><td>The H2 <code>local</code> profile (M4) let every later milestone test without touching anyone's MySQL data.</td><td>Make the system easy to start early in a maintenance project.</td></tr>
+    <tr><td>Documentation drifts</td><td>Following our own setup guide step by step in M6 found two errors (<code>.env</code>, health check).</td><td>Re-run the setup guide from scratch before each release.</td></tr>
+    <tr><td>Automate the browser checks</td><td>19 checks in M4 grew into a 36-case suite that re-runs in about two minutes with screenshots.</td><td>Start the regression suite in the first corrective milestone.</td></tr>
+    <tr><td>Keep IDs traceable</td><td>BUG/MR IDs from M2 appear in commits, tests, logs and reports, so every change can be traced to its request.</td><td>Keep one log and continue it; never restart numbering.</td></tr>
+  </table>
+
+  <h2>Handover package</h2>
+  <table>
+    <tr><th style="width:34%">Document</th><th>Contents</th></tr>
+    <tr><td><code>docs/setup.md</code></td><td>Requirements, environment variables, MySQL / IntelliJ / no-MySQL runs, build, upgrade, troubleshooting</td></tr>
+    <tr><td><code>docs/architecture.md</code>, <code>decisions.md</code></td><td>Components, security flow incl. the M6 account check, waiting-list design; ADR-001..006</td></tr>
+    <tr><td><code>docs/maintenance-history.md</code></td><td>Baseline, M1-M6 timeline, every request with final status, limitations, test growth</td></tr>
+    <tr><td><code>docs/usage.md</code></td><td>User guide for administrators, instructors and students</td></tr>
+    <tr><td><code>docs/testing.md</code>, <code>api.md</code></td><td>How to run all three test layers; API endpoints and error codes</td></tr>
+    <tr><td><code>CHANGELOG.md</code>, <code>README.md</code></td><td>Version history to 1.4.0 (release <code>v1.0.0</code>); overview and quick start</td></tr>
+    <tr><td><code>Milestone6_Final_Evidence/</code></td><td>Test report, regression results, screenshots, before/after evidence, scripts, slides</td></tr>
+  </table>
+  <div class="footer">Milestone 6 | Final Report | 9</div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="page"><div class="running">SMARTCOURSEHUB / SOFTWARE MAINTENANCE</div>
+  <div class="kicker">7 | Contribution summary and repository</div>
+  <h1>Team contributions</h1>
+  <div class="warnnote"><b>To be completed by the team before submission.</b> The guide asks for each member's contribution. Fill in what each person
+  actually did, with the commits, files, tests or documents that show it.</div>
+  <table>
+    <tr><th style="width:17%">Member</th><th style="width:15%">Milestones</th><th>Main contributions</th><th style="width:27%">Evidence (commits, files, documents)</th></tr>
+    <tr><td style="height:17mm">Omar Ashraf</td><td></td><td></td><td></td></tr>
+    <tr><td style="height:17mm">Amr Wael</td><td></td><td></td><td></td></tr>
+    <tr><td style="height:17mm">Miral Adel</td><td></td><td></td><td></td></tr>
+    <tr><td style="height:17mm">Eman Ayman</td><td></td><td></td><td></td></tr>
+    <tr><td style="height:17mm">Moamen Mohamed</td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Repository at the submitted revision</h2>
+  <table>
+    <tr><th style="width:24%">Item</th><th>Value</th></tr>
+    <tr><td>Repository</td><td>github.com/OmarAshraf2299/my-course-registration-portal</td></tr>
+    <tr><td>Release</td><td>Tag <code>v1.0.0</code> on branch <code>milestone6-final-qa-and-handover</code> (built on <code>milestone5</code>)</td></tr>
+    <tr><td>Earlier milestones</td><td>Tags <code>milestone4</code>, <code>milestone5</code>; Milestone 3 commits <code>a3896ac</code>, <code>b65aba9</code>, <code>699739a</code></td></tr>
+    <tr><td>Milestone 6 commits</td><td><code>2a23f76</code> BUG-05 backend &middot; <code>44c49e6</code> BUG-05 website &middot; <code>6a0b89f</code> documentation &middot; final commit: evidence, reports, slides (tagged <code>v1.0.0</code>)</td></tr>
+    <tr><td>Run it</td><td>See <code>docs/setup.md</code>; quickest: profile <code>local</code> + <code>JWT_SECRET</code>, then <code>npm start</code></td></tr>
+  </table>
+
+  <h2>Submission checklist</h2>
+  <table>
+    <tr><th>Guide item</th><th style="width:48%">Delivered as</th></tr>
+    <tr><td>Final working repository / archive and release tag</td><td class="ok">Branch + tag <code>v1.0.0</code>; evidence ZIP</td></tr>
+    <tr><td>Final report</td><td class="ok">This document</td></tr>
+    <tr><td>Test report</td><td class="ok"><code>SmartCourseHub_Milestone6_Test_Report.pdf</code></td></tr>
+    <tr><td>Updated documentation</td><td class="ok"><code>docs/</code>, README, CHANGELOG</td></tr>
+    <tr><td>Contribution summary</td><td style="color:var(--warn);font-weight:700">Table above - team to fill in</td></tr>
+    <tr><td>Presentation slides and live demonstration</td><td class="ok">Slides + demo script in <code>presentation/</code></td></tr>
+  </table>
+  <div class="footer">Milestone 6 | Final Report | 10</div>
+</section>
+</body>
+</html>

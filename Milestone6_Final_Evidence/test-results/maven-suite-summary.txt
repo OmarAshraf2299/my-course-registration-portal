@@ -1,0 +1,13 @@
+Backend suite (mvn -o test), commit 44c49e6, 2026-12-13T16:32Z
+
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.94 s -- in io.khadijah.smartcoursehub.AttendanceRegressionTest
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.945 s -- in io.khadijah.smartcoursehub.AuthSecurityRegressionTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.976 s -- in io.khadijah.smartcoursehub.EnrollmentCharacterizationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.465 s -- in io.khadijah.smartcoursehub.LocalProfileCompatibilityTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.937 s -- in io.khadijah.smartcoursehub.SessionValidityRegressionTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.295 s -- in io.khadijah.smartcoursehub.SmartCourseHubApplicationTests
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.690 s -- in io.khadijah.smartcoursehub.WaitlistConcurrencyAndRollbackTest
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.06 s -- in io.khadijah.smartcoursehub.WaitlistFeatureTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.183 s -- in io.khadijah.smartcoursehub.WeeklySessionRegressionTest
+Tests run: 63, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS

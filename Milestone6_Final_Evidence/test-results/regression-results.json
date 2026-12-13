@@ -1,0 +1,306 @@
+{
+  "ranAt": "2026-12-13T16:28:22.043Z",
+  "app": "http://localhost:3100",
+  "api": "http://localhost:8091",
+  "passed": 36,
+  "failed": 0,
+  "total": 36,
+  "results": [
+    {
+      "id": "SETUP",
+      "area": "Setup",
+      "name": "Test data",
+      "expected": "-",
+      "status": "Recorded",
+      "actual": "open section CSE-101 Section A - TBD (#1); full section CSE-102 Section A - TBD (#2, capacity 1, filled); course CSE-103 sections #3 and #12"
+    },
+    {
+      "id": "RT-01",
+      "area": "Login",
+      "name": "Student signs in with valid credentials",
+      "expected": "Student dashboard opens (/student)",
+      "status": "Passed",
+      "actual": "landed on /student, welcome shows \"Amira!\""
+    },
+    {
+      "id": "RT-02",
+      "area": "Login",
+      "name": "Wrong password is refused",
+      "expected": "Stays on /login with \"Invalid email or password\"",
+      "status": "Passed",
+      "actual": "still on /login, message \"Invalid email or password\""
+    },
+    {
+      "id": "RT-03",
+      "area": "Login",
+      "name": "Administrator signs in",
+      "expected": "Admin dashboard (/admin) with \"Dashboard Overview\"",
+      "status": "Passed",
+      "actual": "landed on /admin"
+    },
+    {
+      "id": "RT-04",
+      "area": "Login",
+      "name": "Instructor signs in",
+      "expected": "Instructor dashboard (/instructor)",
+      "status": "Passed",
+      "actual": "landed on /instructor as Ms.Ayesha Seher"
+    },
+    {
+      "id": "RT-05",
+      "area": "Login",
+      "name": "Sign out, then open a protected page",
+      "expected": "Sent to /login",
+      "status": "Passed",
+      "actual": "signed out; /student/courses redirected to /login"
+    },
+    {
+      "id": "RT-06",
+      "area": "Login",
+      "name": "Student opens an admin page",
+      "expected": "Redirected to the student dashboard",
+      "status": "Passed",
+      "actual": "/admin/users -> /student"
+    },
+    {
+      "id": "RT-07",
+      "area": "Registration",
+      "name": "Register a new student through the form",
+      "expected": "Account created, student dashboard opens",
+      "status": "Passed",
+      "actual": "registered and landed on /student; API login works"
+    },
+    {
+      "id": "RT-08",
+      "area": "Registration",
+      "name": "Passwords do not match",
+      "expected": "Form shows \"Passwords do not match\"; no account",
+      "status": "Passed",
+      "actual": "message shown, account not created"
+    },
+    {
+      "id": "RT-09",
+      "area": "Registration",
+      "name": "Register an e-mail that already exists",
+      "expected": "400 \"Email already registered\"",
+      "status": "Passed",
+      "actual": "400 \"Email already registered\""
+    },
+    {
+      "id": "RT-10",
+      "area": "Registration",
+      "name": "Public sign-up asks for the ADMIN role (M3 BUG-01)",
+      "expected": "400, no admin created",
+      "status": "Passed",
+      "actual": "400 \"Public registration only permits the STUDENT role\""
+    },
+    {
+      "id": "RT-11",
+      "area": "Search",
+      "name": "Search by course code",
+      "expected": "Only sections of that course are listed",
+      "status": "Passed",
+      "actual": "4 row(s), all CSE-101"
+    },
+    {
+      "id": "RT-12",
+      "area": "Search",
+      "name": "Search by instructor name",
+      "expected": "Sections taught by that instructor are listed",
+      "status": "Passed",
+      "actual": "\"Ms.Ayesha Seher\" found CSE-101"
+    },
+    {
+      "id": "RT-13",
+      "area": "Search",
+      "name": "Semester filter + \"open seats only\" (M4 MR-05)",
+      "expected": "Full section disappears when the switch is on",
+      "status": "Passed",
+      "actual": "CSE-102: 2 sections -> 1; the full Section A is hidden"
+    },
+    {
+      "id": "RT-14",
+      "area": "Search",
+      "name": "Search with no match",
+      "expected": "Helpful \"No courses match\" message",
+      "status": "Passed",
+      "actual": "message shown"
+    },
+    {
+      "id": "RT-15",
+      "area": "Enrollment",
+      "name": "Enroll in an open section through Browse",
+      "expected": "Success message; seats go down by 1",
+      "status": "Passed",
+      "actual": "\"Successfully enrolled\"; seats 30 -> 29"
+    },
+    {
+      "id": "RT-16",
+      "area": "Enrollment",
+      "name": "Enroll in a second section of the same course",
+      "expected": "400 \"You are already enrolled in a section for this course.\"",
+      "status": "Passed",
+      "actual": "400 \"You are already enrolled in a section for this course.\""
+    },
+    {
+      "id": "RT-17",
+      "area": "Withdrawal",
+      "name": "Withdraw from My Courses (Drop -> Confirm Drop)",
+      "expected": "Course leaves My Courses; seat returned",
+      "status": "Passed",
+      "actual": "dropped; seats 29 -> 30"
+    },
+    {
+      "id": "RT-18",
+      "area": "Withdrawal",
+      "name": "Re-enroll after withdrawing",
+      "expected": "200; the dropped row is re-used",
+      "status": "Passed",
+      "actual": "200; one enrollment row, status ENROLLED"
+    },
+    {
+      "id": "RT-19",
+      "area": "Waiting list",
+      "name": "Join the waiting list of a full section (Browse)",
+      "expected": "Badge \"On waiting list - position 1 of 1\"",
+      "status": "Passed",
+      "actual": "position 1 of 1 shown"
+    },
+    {
+      "id": "RT-20",
+      "area": "Waiting list",
+      "name": "Join the same waiting list twice",
+      "expected": "400 \"You are already on the waiting list for this section.\"",
+      "status": "Passed",
+      "actual": "400 \"You are already on the waiting list for this section.\""
+    },
+    {
+      "id": "RT-21",
+      "area": "Waiting list",
+      "name": "A student drops the full section",
+      "expected": "First in line is enrolled automatically; capacity kept",
+      "status": "Passed",
+      "actual": "promoted; section 1/1"
+    },
+    {
+      "id": "RT-22",
+      "area": "Waiting list",
+      "name": "Leave a waiting list",
+      "expected": "Entry closed (\"You left the waiting list.\")",
+      "status": "Passed",
+      "actual": "200; entry CANCELLED, \"You left the waiting list.\""
+    },
+    {
+      "id": "RT-23",
+      "area": "Waiting list",
+      "name": "Withdraw when nobody is waiting",
+      "expected": "Seat is simply freed",
+      "status": "Passed",
+      "actual": "section 0/1, waiting 0"
+    },
+    {
+      "id": "RT-24",
+      "area": "Administrator",
+      "name": "Create a course through Course Management",
+      "expected": "Course appears in the list",
+      "status": "Passed",
+      "actual": "M6-1B6B listed"
+    },
+    {
+      "id": "RT-25",
+      "area": "Administrator",
+      "name": "Delete that course",
+      "expected": "Course no longer listed",
+      "status": "Passed",
+      "actual": "M6-1B6B deleted"
+    },
+    {
+      "id": "RT-26",
+      "area": "Administrator",
+      "name": "Reduce capacity below the enrolled count",
+      "expected": "400 \"Cannot reduce capacity below current enrollment count: N\"",
+      "status": "Passed",
+      "actual": "2 enrolled, capacity 1 requested: 400 \"Cannot reduce capacity below current enrollment count: 2\""
+    },
+    {
+      "id": "RT-27",
+      "area": "Administrator",
+      "name": "Open the waiting-list viewer of a section",
+      "expected": "Students listed in queue order",
+      "status": "Passed",
+      "actual": "1. Eli Student, 2. Fay Student"
+    },
+    {
+      "id": "RT-28",
+      "area": "Administrator",
+      "name": "Disable a student on User Management",
+      "expected": "Status badge changes to Inactive",
+      "status": "Passed",
+      "actual": "Gus Student shows Inactive"
+    },
+    {
+      "id": "RT-29",
+      "area": "Security",
+      "name": "Disabled student's open session (M6 BUG-05)",
+      "expected": "Next action signs them out with \"Your session is no longer valid...\"",
+      "status": "Passed",
+      "actual": "redirected to /login with the notice; API answers 401"
+    },
+    {
+      "id": "RT-30",
+      "area": "Security",
+      "name": "Disabled student tries to sign in",
+      "expected": "\"Account is deactivated. Please contact administrator.\"",
+      "status": "Passed",
+      "actual": "refused with the deactivated message"
+    },
+    {
+      "id": "RT-31",
+      "area": "Administrator",
+      "name": "Enable the student again",
+      "expected": "Student can sign in again",
+      "status": "Passed",
+      "actual": "enabled; signed in to /student"
+    },
+    {
+      "id": "RT-32",
+      "area": "Security",
+      "name": "Browser holds an old/broken login (the \"Could not load\" case)",
+      "expected": "Signed out with a notice instead of an error page",
+      "status": "Passed",
+      "actual": "redirected to /login with the notice"
+    },
+    {
+      "id": "RT-33",
+      "area": "Security",
+      "name": "Student token on an admin endpoint (M5 BUG-04)",
+      "expected": "403",
+      "status": "Passed",
+      "actual": "403 (blocked by the URL rule for /api/admin/**)"
+    },
+    {
+      "id": "RT-34",
+      "area": "Security",
+      "name": "No token on a student endpoint",
+      "expected": "403",
+      "status": "Passed",
+      "actual": "403"
+    },
+    {
+      "id": "RT-35",
+      "area": "Compatibility",
+      "name": "Phone width 390 px: Browse page (M4)",
+      "expected": "No sideways scrolling; sections shown as cards",
+      "status": "Passed",
+      "actual": "page width 390px of 390px"
+    },
+    {
+      "id": "RT-36",
+      "area": "Compatibility",
+      "name": "Tablet width 768 px: My Courses",
+      "expected": "No sideways scrolling",
+      "status": "Passed",
+      "actual": "page width 768px of 768px"
+    }
+  ]
+}

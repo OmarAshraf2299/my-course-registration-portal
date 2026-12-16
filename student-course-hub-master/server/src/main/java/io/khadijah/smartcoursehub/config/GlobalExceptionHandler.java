@@ -32,6 +32,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.error(ex.getMessage()));
     }
 
+    @ExceptionHandler(io.khadijah.smartcoursehub.service.PaymentDeclinedException.class)
+    public ResponseEntity<ApiResponse<Void>> handleDeclined(RuntimeException ex) {
+        return ResponseEntity.status(HttpStatus.PAYMENT_REQUIRED).body(ApiResponse.error(ex.getMessage()));
+    }
+
+    @ExceptionHandler(io.khadijah.smartcoursehub.service.CourseClosedException.class)
+    public ResponseEntity<ApiResponse<Void>> handleCourseClosed(RuntimeException ex) {
+        return ResponseEntity.status(HttpStatus.PAYMENT_REQUIRED).body(ApiResponse.error(ex.getMessage()));
+    }
+
     @ExceptionHandler(IllegalStateException.class)
     public ResponseEntity<ApiResponse<Void>> handleIllegalState(IllegalStateException ex) {
         return ResponseEntity.badRequest().body(ApiResponse.error(ex.getMessage()));

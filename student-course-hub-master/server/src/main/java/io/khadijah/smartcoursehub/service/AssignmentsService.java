@@ -48,6 +48,9 @@ public class AssignmentsService {
     @Autowired
     private UsersRepository usersRepository;
 
+    @Autowired
+    private NotificationService notificationService;
+
     public Long save(Long instructorId, AssignmentsVO vO) {
         checkSectionOwnership(instructorId, vO.getSectionId());
         Assignments bean = new Assignments();
@@ -110,9 +113,22 @@ public class AssignmentsService {
                         newSub.setSubmittedAt(new Date());
                         return newSub;
                     });
+            Integer previous = submission.getObtainedMarks();
             submission.setObtainedMarks(record.getObtainedMarks());
             submissionsRepository.save(submission);
+            if (record.getObtainedMarks() != null && !record.getObtainedMarks().equals(previous)) {
+                notifyGrade(record.getStudentId(), assignment, record.getObtainedMarks());
+            }
         }
+    }
+
+    /** Only a new or changed mark notifies the student; it is sent after the grades are saved. */
+    private void notifyGrade(Long studentId, Assignments assignment, Integer obtained) {
+        String code = sectionsRepository.findById(assignment.getSectionId())
+                .flatMap(s -> coursesRepository.findById(s.getCourseId())).map(c -> c.getCode()).orElse("Course");
+        notificationService.notifyAfterCommit(studentId, io.khadijah.smartcoursehub.entity.NotificationType.GRADE_POSTED,
+                "New grade posted", code + " – " + assignment.getTitle() + ": " + obtained + "/" + assignment.getTotalMarks(),
+                "/student/grades");
     }
 
     public List<AssignmentsDTO> getByStudentId(Long studentId) {

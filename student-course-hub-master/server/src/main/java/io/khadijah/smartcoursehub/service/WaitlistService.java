@@ -44,10 +44,13 @@ public class WaitlistService {
     private final CoursesRepository coursesRepository;
     private final UsersRepository usersRepository;
     private final EnrollmentPolicy policy;
+    private final NotificationService notifications;
 
     public WaitlistService(WaitlistRepository waitlistRepository, EnrollmentsRepository enrollmentsRepository,
                            SectionsRepository sectionsRepository, CoursesRepository coursesRepository,
-                           UsersRepository usersRepository, EnrollmentPolicy policy) {
+                           UsersRepository usersRepository, EnrollmentPolicy policy,
+                           NotificationService notifications) {
+        this.notifications = notifications;
         this.waitlistRepository = waitlistRepository;
         this.enrollmentsRepository = enrollmentsRepository;
         this.sectionsRepository = sectionsRepository;
@@ -115,9 +118,18 @@ public class WaitlistService {
             closeOtherEntriesForCourse(entry.getStudentId(), section.getCourseId(), entry.getId(),
                     "You were enrolled in another section of this course.");
             promoted.add(entry);
+            notifyPromoted(entry.getStudentId(), section);
             free--;
         }
         return promoted;
+    }
+
+    /** Queued until the promotion commits; a rolled-back promotion notifies nobody. */
+    private void notifyPromoted(Long studentId, Sections section) {
+        String code = coursesRepository.findById(section.getCourseId()).map(c -> c.getCode()).orElse("your course");
+        notifications.notifyAfterCommit(studentId, io.khadijah.smartcoursehub.entity.NotificationType.WAITLIST_PROMOTED,
+                "Enrolled from the waiting list",
+                "A seat opened in " + code + " and you were enrolled automatically.", "/student/enrollments");
     }
 
     /** When a student enrolls in a course directly, their queue places for that course are released. */

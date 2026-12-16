@@ -129,9 +129,12 @@ public class AssignmentsService {
     private void notifyGrade(Long studentId, Assignments assignment, Integer obtained) {
         String code = sectionsRepository.findById(assignment.getSectionId())
                 .flatMap(s -> coursesRepository.findById(s.getCourseId())).map(c -> c.getCode()).orElse("Course");
+        // A course closed for non-payment hides its grades, so the notification must not reveal the mark.
+        boolean closed = accessGuard.isClosed(studentId, assignment.getSectionId());
         notificationService.notifyAfterCommit(studentId, io.khadijah.smartcoursehub.entity.NotificationType.GRADE_POSTED,
-                "New grade posted", code + " – " + assignment.getTitle() + ": " + obtained + "/" + assignment.getTotalMarks(),
-                "/student/grades");
+                "New grade posted", code + " – " + assignment.getTitle() + ": "
+                        + (closed ? "a new grade is ready. Pay your fees to see it." : obtained + "/" + assignment.getTotalMarks()),
+                closed ? "/student/payments" : "/student/grades");
     }
 
     public List<AssignmentsDTO> getByStudentId(Long studentId) {

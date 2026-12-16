@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
  * Starts UNPAID with 2 free lectures; the course closes when they run out unpaid.
  */
 @Entity
+@org.hibernate.annotations.DynamicUpdate
 @Getter
 @Setter
 @SuperBuilder

@@ -100,6 +100,9 @@ const SectionDetailPage = () => {
 
             setSuccess('Attendance marked successfully');
             setShowAttendanceModal(false);
+            // Saving can close a course for unpaid students; reload so the next sheet locks them.
+            const studentsRes = await instructorAPI.getSectionStudents(sectionId);
+            setStudents(studentsRes.data.data || []);
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to mark attendance');
         }

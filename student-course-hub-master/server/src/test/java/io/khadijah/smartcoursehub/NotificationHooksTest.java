@@ -3,6 +3,7 @@ package io.khadijah.smartcoursehub;
 import io.khadijah.smartcoursehub.entity.*;
 import io.khadijah.smartcoursehub.repository.AssignmentsRepository;
 import io.khadijah.smartcoursehub.repository.NotificationRepository;
+import io.khadijah.smartcoursehub.repository.TuitionChargeRepository;
 import io.khadijah.smartcoursehub.service.WaitlistService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
@@ -22,6 +23,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class NotificationHooksTest extends FeatureTestBase {
     @Autowired NotificationRepository notifications;
     @Autowired AssignmentsRepository assignments;
+    @Autowired TuitionChargeRepository charges;
     @MockitoSpyBean WaitlistService waitlistService;
 
     @AfterEach
@@ -84,6 +86,25 @@ class NotificationHooksTest extends FeatureTestBase {
         doGet("/api/notifications", a).andExpect(jsonPath("$.data.items[0].title").value("New grade posted"))
                 .andExpect(jsonPath("$.data.items[0].message").value(c.getCode() + " – Homework 1: 9/10"))
                 .andExpect(jsonPath("$.data.items[0].link").value("/student/grades"));
+    }
+
+    @Test @DisplayName("a grade in a course closed for non-payment is announced without the mark")
+    void closedCourseGradeNotificationHidesMark() throws Exception {
+        Users instructor = user("nh-ins", "INSTRUCTOR");
+        Courses c = course("NH4", 3);
+        Sections s = section(c, instructor, 5);
+        Users a = user("nh-a", "STUDENT");
+        enroll(a, s);
+        charges.findByStudentIdOrderByCreatedAtAscIdAsc(a.getId())
+                .forEach(ch -> { ch.setFreeLecturesRemaining(0); ch.setAccess(CourseAccess.CLOSED); charges.save(ch); });
+        Assignments hw = assignments.save(Assignments.builder().sectionId(s.getId()).title("Homework 1").totalMarks(10).build());
+
+        grade(instructor, hw, a.getId(), 8, null, null);
+
+        doGet("/api/notifications", a).andExpect(jsonPath("$.data.items[0].title").value("New grade posted"))
+                .andExpect(jsonPath("$.data.items[0].message")
+                        .value(c.getCode() + " – Homework 1: a new grade is ready. Pay your fees to see it."))
+                .andExpect(jsonPath("$.data.items[0].link").value("/student/payments"));
     }
 
     private void grade(Users instructor, Assignments hw, Long s1, Integer m1, Long s2, Integer m2) throws Exception {

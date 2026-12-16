@@ -14,6 +14,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -33,6 +36,7 @@ class GracePeriodTest extends FeatureTestBase {
     @Autowired GraceService grace;
     @Autowired AttendanceService attendanceService;
     @Autowired PaymentService paymentService;
+    @Autowired PlatformTransactionManager txManager;
 
     Users instructor, student;
     Courses course;
@@ -131,6 +135,28 @@ class GracePeriodTest extends FeatureTestBase {
         assertThat(charge().getPaymentState()).isEqualTo(PaymentState.PAID);
         assertThat(charge().getAccess()).isEqualTo(CourseAccess.OPEN);
         assertThat(count(NotificationType.COURSE_CLOSED)).isZero();
+    }
+
+    @Test @DisplayName("a refresh holding an old copy of the charge cannot undo a payment committed meanwhile")
+    void refreshWithStaleCopyDoesNotUndoPayment() {
+        session(LocalDateTime.now().minusDays(3));
+        Long id = charge().getId();
+        TransactionTemplate outer = new TransactionTemplate(txManager);
+        TransactionTemplate other = new TransactionTemplate(txManager);
+        other.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+        outer.executeWithoutResult(t -> {
+            charges.findBySectionIdAndStatus(section.getId(), ChargeStatus.ACTIVE); // old copy: UNPAID
+            other.executeWithoutResult(u -> {
+                TuitionCharge c = charges.findById(id).orElseThrow();
+                c.setPaymentState(PaymentState.PAID);
+                c.setPaidAt(LocalDateTime.now());
+                charges.save(c);
+            });
+            grace.refreshSection(section.getId());
+        });
+        assertThat(charge().getPaymentState()).isEqualTo(PaymentState.PAID);
+        assertThat(charge().getPaidAt()).isNotNull();
+        assertThat(count(NotificationType.GRACE_WARNING)).isZero();
     }
 
     @Test @DisplayName("paying reopens a closed course")

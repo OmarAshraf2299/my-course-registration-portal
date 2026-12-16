@@ -75,12 +75,21 @@ public class BillingService {
 
     @Transactional
     public void voidChargeFor(Long enrollmentId) {
-        charges.findByEnrollmentIdAndStatus(enrollmentId, ChargeStatus.ACTIVE).forEach(this::voidCharge);
+        List<TuitionCharge> voided = charges.findByEnrollmentIdAndStatus(enrollmentId, ChargeStatus.ACTIVE);
+        voided.forEach(this::voidCharge);
+        settleEach(voided);
     }
 
     @Transactional
     public void voidChargesForSection(Long sectionId) {
-        charges.findBySectionIdAndStatus(sectionId, ChargeStatus.ACTIVE).forEach(this::voidCharge);
+        List<TuitionCharge> voided = charges.findBySectionIdAndStatus(sectionId, ChargeStatus.ACTIVE);
+        voided.forEach(this::voidCharge);
+        settleEach(voided);
+    }
+
+    /** Money paid for a voided charge becomes credit, which may now cover the student's other charges. */
+    private void settleEach(List<TuitionCharge> voided) {
+        voided.stream().map(TuitionCharge::getStudentId).distinct().forEach(this::settle);
     }
 
     private void voidCharge(TuitionCharge c) {
@@ -117,6 +126,7 @@ public class BillingService {
 
     @Transactional
     public StatementDTO statement(Long studentId) {
+        settle(studentId);
         grace.refreshStudent(studentId);
         BigDecimal raw = balance(studentId);
         List<TuitionCharge> list = charges.findByStudentIdOrderByCreatedAtAscIdAsc(studentId);

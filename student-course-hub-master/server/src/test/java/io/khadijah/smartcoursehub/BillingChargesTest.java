@@ -146,6 +146,30 @@ class BillingChargesTest extends FeatureTestBase {
         });
     }
 
+    @Test @DisplayName("dropping a paid course whose credit covers the rest settles the remaining charges")
+    void dropLeavingNothingOwedSettlesRemainingCharges() throws Exception {
+        Users s = user("bc-s", "STUDENT");
+        payments.save(Payment.builder().studentId(s.getId()).amount(new BigDecimal("4500.00")).currency("EGP")
+                .status(PaymentStatus.SUCCEEDED).cardBrand("Visa").cardLast4("4242").cardholderName("Test")
+                .createdAt(LocalDateTime.now()).build());
+        long paidEnrollment = enroll(s, section);
+        Sections other = section(course("BC2", 3), instructor, 5);
+        enroll(s, other);
+        assertThat(chargesOf(s)).filteredOn(c -> c.getSectionId().equals(other.getId())).singleElement()
+                .satisfies(c -> assertThat(c.getPaymentState()).isEqualTo(PaymentState.UNPAID));
+        charges.findByStudentIdOrderByCreatedAtAscIdAsc(s.getId()).stream()
+                .filter(c -> c.getSectionId().equals(other.getId()))
+                .forEach(c -> { c.setFreeLecturesRemaining(0); c.setAccess(CourseAccess.CLOSED); charges.save(c); });
+
+        doPost("/api/student/enrollments/" + paidEnrollment + "/drop", s, null).andExpect(status().isOk());
+
+        assertThat(chargesOf(s)).filteredOn(c -> c.getStatus() == ChargeStatus.ACTIVE).singleElement().satisfies(c -> {
+            assertThat(c.getSectionId()).isEqualTo(other.getId());
+            assertThat(c.getPaymentState()).isEqualTo(PaymentState.PAID);
+            assertThat(c.getAccess()).isEqualTo(CourseAccess.OPEN);
+        });
+    }
+
     @Test @DisplayName("the backfill charges existing enrollments once and never duplicates")
     void backfillRunsOnceWithoutDuplicates() {
         Users s = user("bc-s", "STUDENT");

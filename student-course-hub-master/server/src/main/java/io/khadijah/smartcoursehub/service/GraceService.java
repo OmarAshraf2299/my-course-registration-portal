@@ -5,6 +5,9 @@ import io.khadijah.smartcoursehub.repository.AttendanceRepository;
 import io.khadijah.smartcoursehub.repository.ClassSessionRepository;
 import io.khadijah.smartcoursehub.repository.CoursesRepository;
 import io.khadijah.smartcoursehub.repository.TuitionChargeRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,6 +32,9 @@ public class GraceService {
     private final AttendanceRepository attendance;
     private final CoursesRepository courses;
     private final NotificationService notifications;
+
+    @PersistenceContext
+    private EntityManager em;
 
     public GraceService(TuitionChargeRepository charges, ClassSessionRepository sessions, AttendanceRepository attendance,
                         CoursesRepository courses, NotificationService notifications) {
@@ -74,7 +80,10 @@ public class GraceService {
     }
 
     private void refresh(Long chargeId, HeldSessions held) {
-        TuitionCharge c = charges.findByIdForUpdate(chargeId).orElse(null);
+        // Lock the row and re-read it: a copy loaded earlier in this transaction may be out of date
+        // (for example a payment committed meanwhile), and saving it would undo that change.
+        TuitionCharge c = charges.findById(chargeId).orElse(null);
+        if (c != null) em.refresh(c, LockModeType.PESSIMISTIC_WRITE);
         if (c == null || c.getStatus() != ChargeStatus.ACTIVE || c.getPaymentState() != PaymentState.UNPAID) return;
         LocalDateTime now = LocalDateTime.now();
         long count = held.all().stream().filter(s -> {

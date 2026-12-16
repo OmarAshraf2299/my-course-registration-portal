@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **2-lecture grace period** and closed-course enforcement (HTTP 402 *"This course is closed until you pay"*). Existing enrollments are back-filled as Unpaid with 2 free lectures on first start.
 
 ### Verified
-- Backend 131/131, website 89/89, production build OK, live walkthrough on the local (H2) profile with 21 screenshots.
+- Backend 134/134, website 90/90, production build OK, live walkthrough on the local (H2) profile with 21 screenshots.
 
 ## [1.4.0] - 2026-12-13 - Milestone 6: Final Quality Assurance and Handover (release tag `v1.0.0`)
 

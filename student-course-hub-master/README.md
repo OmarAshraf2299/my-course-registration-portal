@@ -45,6 +45,11 @@ Key motivations:
 - **Section Allocation:** Schedule term sections, set student capacity limits, and assign rooms.
 - **Waiting-List Viewer (Milestone 5):** see who is waiting for each section, in promotion order; raising a section's capacity enrolls waiting students automatically.
 
+- **Editable site content:** the Sign In and Create Account welcome text (heading, subtitle, feature lines, stat tiles) is stored in the database and edited on *Content → Site Content* with a live preview.
+- **Announcements:** add, edit and delete announcements for everyone, students or instructors, with an optional end date; they appear on the dashboards and in the bell.
+- **Insights:** full sections, longest waiting lists, almost-full sections and fill per course, live from current data.
+- **Payments:** rate per credit hour, money collected and outstanding, every student's balance and per-course state (Paid / Unpaid / 🔒 Closed), recent payments and receipts.
+
 ### 👩‍🏫 Instructor Portal
 - **Roster & Section Views:** Inspect enrolled student lists per section.
 - **Session Attendance:** Mark attendance status (`PRESENT`, `ABSENT`, `LATE`, `EXCUSED`).
@@ -56,6 +61,10 @@ Key motivations:
 - **Phone & Tablet Friendly (Milestone 4):** course pages switch to readable cards below 1200 px and navigation collapses into a menu.
 - **Waiting List (Milestone 5):** join the waiting list of a full section, see your position, leave at any time; when a seat opens (a drop or more capacity) the first eligible student is enrolled automatically and sees a clear status. Duplicate joins are refused and capacity can never be exceeded.
 - **My Academic Schedule:** Manage active enrollments and drop courses within add/drop periods.
+- **Notifications 🔔:** a bell in the top bar (checked every 60 seconds) for waiting-list promotions, new or changed grades, announcements, payment receipts and free-lecture warnings.
+- **Course Reviews:** students enrolled in a course rate it 1–5 stars with an optional comment (one review per course, editable); the average shows on Browse and in Course Details. Admins can remove reviews.
+- **Tuition Payments (demo):** fees are charged **per credit hour** (default 1,500 EGP, set by an admin). *My Payments* shows the statement, payment history and printable receipts; checkout looks like a real card form but **no real money moves** — only the test cards below are accepted, and only the card brand and last 4 digits are stored.
+- **2-lecture grace period:** every unpaid course gives 2 free lectures. Every lecture held counts (attended or not). After the 1st the student is warned (*"CSE-101: 1 free lecture remaining…"*); after the 2nd the course is **closed** (🔒 its assignments, grades and attendance are hidden and the instructor cannot mark the student present) until the student pays. Paying reopens every closed course at once.
 - **Academic Progress & GPA:** Automatic calculation of term GPA, total credits earned, and degree progress.
 
 ---
@@ -154,6 +163,20 @@ Upon startup, the system seeds a default system administrator account and loads 
 
 - **Admin Login:** `admin@smartcoursehub.com` / `admin123`
 - **Seeded Instructors:** Loaded automatically with default password `password123`
+- **Create Account** makes student accounts only; instructor and administrator accounts are created by an administrator.
+
+### Demo payment test cards
+No real money is ever charged. Any expiry date in the future and any 3-digit CVC work.
+
+| Card number | Result |
+|---|---|
+| `4242 4242 4242 4242` | Payment succeeds |
+| `4000 0000 0000 0002` | Declined: "Your card was declined" |
+| `4000 0000 0000 9995` | Declined: "Insufficient funds" |
+
+Any other card number is refused before it is sent. The free-lecture counter is refreshed every 5 minutes (`BILLING_GRACE_REFRESH_MS`), straight away when attendance is saved, and whenever a student opens *My Payments*.
+
+Screenshots of the full walkthrough are in [`docs/screenshots/dynamic-site/`](docs/screenshots/dynamic-site/).
 
 ---
 

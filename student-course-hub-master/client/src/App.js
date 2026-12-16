@@ -16,6 +16,8 @@ import SectionsPage from './pages/admin/SectionsPage';
 import SiteContentPage from './pages/admin/SiteContentPage';
 import AnnouncementsPage from './pages/admin/AnnouncementsPage';
 import InsightsPage from './pages/admin/InsightsPage';
+import MyPaymentsPage from './pages/student/MyPaymentsPage';
+import ReceiptPage from './pages/student/ReceiptPage';
 
 // Instructor Pages
 import InstructorDashboard from './pages/instructor/InstructorDashboard';
@@ -148,6 +150,8 @@ function App() {
               </ProtectedRoute>
             } 
           />
+          <Route path="/student/payments" element={<ProtectedRoute allowedRoles={['STUDENT']}><MyPaymentsPage /></ProtectedRoute>} />
+          <Route path="/student/payments/receipts/:receiptNumber" element={<ProtectedRoute allowedRoles={['STUDENT']}><ReceiptPage /></ProtectedRoute>} />
           <Route 
             path="/student/waitlist" 
             element={

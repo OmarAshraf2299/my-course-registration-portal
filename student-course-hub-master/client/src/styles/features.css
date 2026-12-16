@@ -62,3 +62,44 @@
 .review-form { margin-top: 0.75rem; padding: 0.75rem; background: #f9fafb; border-radius: 10px; }
 .review-list { list-style: none; padding: 0; margin: 0.75rem 0 0; }
 .review-list li { padding: 0.6rem 0; border-top: 1px solid #f3f4f6; }
+
+/* Payments */
+.balance-card.due { border: 1px solid var(--accent-200); background: var(--accent-50); }
+.balance-card.clear { border: 1px solid var(--primary-200); background: var(--primary-50); }
+.balance-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #6b7280; font-weight: 600; }
+.balance-amount { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem); font-weight: 800; line-height: 1.15; }
+.balance-credit { color: var(--primary-600); font-weight: 600; }
+.charge-void td { opacity: 0.55; }
+.payment-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+
+/* Checkout */
+.demo-banner { font-size: 0.9rem; }
+.card-preview { border-radius: 14px; padding: 1.1rem 1.25rem; margin-bottom: 1.25rem; color: #fff; min-height: 150px;
+  display: flex; flex-direction: column; justify-content: space-between; letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #374151 0%, #111827 100%); box-shadow: 0 10px 24px rgba(17, 24, 39, 0.25); }
+.card-preview.brand-visa { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+.card-preview.brand-mastercard { background: linear-gradient(135deg, #7c2d12 0%, #f97316 100%); }
+.card-preview-top { display: flex; justify-content: space-between; align-items: center; }
+.card-chip { width: 38px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #fde68a, #d97706); }
+.card-brand { font-weight: 800; font-style: italic; font-size: 1.1rem; }
+.card-preview-number { font-family: 'Courier New', monospace; font-size: clamp(1rem, 0.85rem + 0.8vw, 1.3rem); margin: 0.9rem 0; }
+.card-preview-bottom { display: flex; justify-content: space-between; font-size: 0.8rem; text-transform: uppercase; }
+.checkout-state { text-align: center; padding: 1.5rem 0.5rem; }
+.checkout-icon { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 0.75rem; display: flex; align-items: center;
+  justify-content: center; font-size: 1.6rem; font-weight: 700; color: #fff; }
+.checkout-icon.success { background: var(--primary-500); }
+.checkout-icon.declined { background: #dc2626; }
+.test-cards summary { cursor: pointer; color: var(--primary-600); font-weight: 600; }
+
+/* Receipt */
+.receipt-card { max-width: 760px; margin: 0 auto; }
+.receipt-brand { font-size: 1.4rem; font-weight: 800; color: var(--primary-600); }
+.receipt-total { font-size: 1.2rem; font-weight: 700; border-top: 2px solid #111827; padding-top: 0.75rem; }
+@media print {
+  .navbar-modern, .no-print { display: none !important; }
+  .receipt-card { border: 0; box-shadow: none; }
+  body { background: #fff; }
+}
+
+/* Instructor attendance: course closed for non-payment */
+.locked-student { color: #b91c1c; font-weight: 600; font-size: 0.875rem; }

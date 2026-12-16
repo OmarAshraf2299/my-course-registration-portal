@@ -108,4 +108,14 @@ describe('SectionDetailPage', () => {
         });
         expect(await screen.findByText('Attendance marked successfully')).toBeInTheDocument();
     });
+
+    test('lockedStudentExcludedFromSave', async () => {
+        instructorAPI.getSectionStudents.mockResolvedValue({ data: { data: [
+            mockStudents[0], { ...mockStudents[1], access: 'CLOSED', paymentState: 'UNPAID' }] } });
+        await openModal();
+        expect(screen.getByText('🔒 Unpaid')).toBeInTheDocument();
+        expect(statusSelects()).toHaveLength(1);
+        fireEvent.click(screen.getByText('Save Attendance'));
+        await waitFor(() => expect(instructorAPI.markAttendance).toHaveBeenCalledWith(7, [{ studentId: 101, status: 'PRESENT' }]));
+    });
 });

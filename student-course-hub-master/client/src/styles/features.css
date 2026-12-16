@@ -46,3 +46,19 @@
 .insight-stat-icon { font-size: 1.25rem; }
 .insight-stat-value { font-size: 1.75rem; font-weight: 700; line-height: 1.2; margin-top: 0.25rem; }
 .insight-stat-label { color: #6b7280; font-size: 0.85rem; }
+
+/* Star ratings and reviews */
+.star-rating { display: inline-flex; gap: 2px; border: 0; padding: 0; margin: 0; vertical-align: middle; }
+.star-rating label { cursor: pointer; position: relative; font-size: 1.6rem; line-height: 1; color: #d1d5db; }
+.star-rating label.on, .star-rating .on { color: #f59e0b; }
+.star-rating input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.star-rating label:has(input:focus-visible) { outline: 2px solid var(--primary-500); outline-offset: 2px; border-radius: 4px; }
+.star-rating.read-only span { color: #d1d5db; }
+.star-rating.read-only span.on { color: #f59e0b; }
+.star-rating-sm { font-size: 0.85rem; }
+.rating-summary { white-space: nowrap; }
+.rating-summary .rating-star { color: #f59e0b; }
+.course-reviews { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #eef0f3; }
+.review-form { margin-top: 0.75rem; padding: 0.75rem; background: #f9fafb; border-radius: 10px; }
+.review-list { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+.review-list li { padding: 0.6rem 0; border-top: 1px solid #f3f4f6; }

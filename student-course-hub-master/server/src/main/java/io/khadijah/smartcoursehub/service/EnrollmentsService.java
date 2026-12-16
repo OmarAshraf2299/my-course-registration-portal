@@ -20,6 +20,9 @@ import java.util.stream.Collectors;
 public class EnrollmentsService {
 
     @Autowired
+    private BillingService billingService;
+
+    @Autowired
     private EnrollmentsRepository enrollmentsRepository;
 
     @Autowired
@@ -59,6 +62,7 @@ public class EnrollmentsService {
 
         enrollment.setStatus(EnrollmentStatus.ENROLLED);
         enrollment = enrollmentsRepository.save(enrollment);
+        billingService.createChargeFor(enrollment);
 
         // M5 / MR-07: a direct enrollment releases the student's queue places for this course
         waitlistService.releaseEntriesAfterDirectEnrollment(studentId, section.getCourseId());
@@ -85,6 +89,7 @@ public class EnrollmentsService {
         }
         enrollment.setStatus(EnrollmentStatus.DROPPED);
         enrollmentsRepository.save(enrollment);
+        billingService.voidChargeFor(enrollment.getId());
 
         // M5 / MR-07: the freed seat goes to the first eligible waiting student (WL-06).
         // Same transaction: if promotion fails, the drop is rolled back too (WL-12).

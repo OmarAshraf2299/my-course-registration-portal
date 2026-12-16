@@ -26,6 +26,9 @@ public class SectionsService {
     private ReviewService reviewService;
 
     @Autowired
+    private BillingService billingService;
+
+    @Autowired
     private SectionsRepository sectionsRepository;
 
     @Autowired
@@ -71,6 +74,7 @@ public class SectionsService {
     public void delete(Long id) {
         Sections section = requireOne(id);
         waitlistService.deleteForSection(id);
+        billingService.voidChargesForSection(id);
         sectionsRepository.delete(section);
     }
 

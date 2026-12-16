@@ -45,12 +45,14 @@ public class WaitlistService {
     private final UsersRepository usersRepository;
     private final EnrollmentPolicy policy;
     private final NotificationService notifications;
+    private final BillingService billing;
 
     public WaitlistService(WaitlistRepository waitlistRepository, EnrollmentsRepository enrollmentsRepository,
                            SectionsRepository sectionsRepository, CoursesRepository coursesRepository,
                            UsersRepository usersRepository, EnrollmentPolicy policy,
-                           NotificationService notifications) {
+                           NotificationService notifications, BillingService billing) {
         this.notifications = notifications;
+        this.billing = billing;
         this.waitlistRepository = waitlistRepository;
         this.enrollmentsRepository = enrollmentsRepository;
         this.sectionsRepository = sectionsRepository;
@@ -174,7 +176,7 @@ public class WaitlistService {
         Enrollments enrollment = enrollmentsRepository.findByStudentIdAndSectionId(studentId, sectionId)
                 .orElseGet(() -> Enrollments.builder().studentId(studentId).sectionId(sectionId).build());
         enrollment.setStatus(EnrollmentStatus.ENROLLED);
-        enrollmentsRepository.save(enrollment);
+        billing.createChargeFor(enrollmentsRepository.save(enrollment));
     }
 
     private void closeOtherEntriesForCourse(Long studentId, Long courseId, Long keepId, String note) {

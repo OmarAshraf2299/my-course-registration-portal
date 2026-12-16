@@ -19,6 +19,9 @@ import java.util.stream.Collectors;
 public class UsersService {
 
     @Autowired
+    private BillingService billingService;
+
+    @Autowired
     private UsersRepository usersRepository;
 
     @Autowired
@@ -52,6 +55,9 @@ public class UsersService {
     @Transactional
     public void delete(Long id) {
         Users user = requireOne(id);
+        if (billingService.hasBillingRecords(id)) {
+            throw new IllegalStateException("This student has billing records; disable the account instead");
+        }
         usersRepository.delete(user);
     }
 

@@ -193,3 +193,9 @@
 @media (max-width: 400px) { .dashboard-container .quick-actions { grid-template-columns: 1fr; } }
 .dashboard-container .course-code, .dashboard-container .attendance-code { white-space: nowrap; }
 @media (max-width: 575.98px) { .dashboard-container .course-room { display: none; } }
+
+/* My Courses table: the page-level overflow-wrap:anywhere broke words mid-letter ("Dr/op", "TB/D") */
+.student-enrollment-table th, .student-enrollment-table td { overflow-wrap: normal; word-break: normal; vertical-align: middle; }
+.student-enrollment-table th, .student-enrollment-table td:nth-child(4), .student-enrollment-table td:nth-child(5),
+.student-enrollment-table td:last-child { white-space: nowrap; }
+.student-enrollment-table .payment-badges { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }

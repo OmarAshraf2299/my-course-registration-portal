@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Container, Row, Col, Card, Table, ProgressBar, Alert } from 'react-bootstrap';
+import { Container, Row, Col, Card, Table, ProgressBar, Alert, Button } from 'react-bootstrap';
 import { insightsAPI } from '../../api/axiosClient';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
@@ -37,9 +37,13 @@ const SectionTable = ({ title, caption, rows, empty, showWaiting = true }) => (
 );
 
 /** Admin view of demand: full sections, waiting lists and how full each course is. */
+/** The course-fill table shows this many courses (fullest first) until the admin asks for all. */
+const FILL_TOP = 10;
+
 const InsightsPage = () => {
     const [data, setData] = useState(null);
     const [error, setError] = useState('');
+    const [showAllFill, setShowAllFill] = useState(false);
 
     useEffect(() => {
         insightsAPI.get().then((res) => setData(res.data.data))
@@ -86,7 +90,7 @@ const InsightsPage = () => {
                                 <Table responsive size="sm" className="mb-0 align-middle" aria-label="Course fill">
                                     <thead><tr><th>Course</th><th style={{ width: '45%' }}>Fill</th><th className="text-end">Seats</th></tr></thead>
                                     <tbody>
-                                        {data.courseFill.map((c) => {
+                                        {(showAllFill ? data.courseFill : data.courseFill.slice(0, FILL_TOP)).map((c) => {
                                             const pct = Math.round(c.fillPercent);
                                             return (
                                                 <tr key={c.courseId}>
@@ -105,6 +109,11 @@ const InsightsPage = () => {
                                         })}
                                     </tbody>
                                 </Table>
+                            )}
+                            {(data.courseFill || []).length > FILL_TOP && (
+                                <Button variant="link" size="sm" className="px-0 mt-2" onClick={() => setShowAllFill((v) => !v)}>
+                                    {showAllFill ? `Show top ${FILL_TOP}` : `Show all ${data.courseFill.length} courses`}
+                                </Button>
                             )}
                         </Card.Body>
                     </Card>

@@ -5,7 +5,8 @@ import { adminBillingAPI } from '../../api/axiosClient';
 
 jest.mock('../../api/axiosClient', () => ({ adminBillingAPI: { overview: jest.fn(), updateSettings: jest.fn() } }));
 
-const overview = (o) => ({ ratePerCreditHour: 1500, currency: 'EGP', currencyLocked: true, collected: 9000,
+// Shape of GET /api/admin/billing (AdminBillingDTO): the rate field is `rate`.
+const overview = (o) => ({ rate: 1500, currency: 'EGP', currencyLocked: true, collected: 9000,
     outstanding: 4500, students: [{ studentId: 3, name: 'Sara Hassan', email: 's@x.test', creditHours: 6,
         charged: 9000, paid: 4500, balance: 4500, courses: [
             { courseCode: 'CSE-101', paymentState: 'PAID', freeLecturesRemaining: 2, access: 'OPEN' },
@@ -36,9 +37,11 @@ describe('PaymentsAdminPage', () => {
     test('savesRate', async () => {
         adminBillingAPI.overview.mockResolvedValue({ data: { data: overview() } });
         adminBillingAPI.updateSettings.mockResolvedValue({ data: { message: 'Billing settings saved',
-            data: overview({ ratePerCreditHour: 1600 }) } });
+            data: overview({ rate: 1600 }) } });
         render(<PaymentsAdminPage />);
-        fireEvent.change(await screen.findByLabelText('Rate per credit hour'), { target: { value: '1600' } });
+        const rate = await screen.findByLabelText('Rate per credit hour');
+        expect(rate).toHaveValue(1500);
+        fireEvent.change(rate, { target: { value: '1600' } });
         fireEvent.click(screen.getByRole('button', { name: /save settings/i }));
         await waitFor(() => expect(adminBillingAPI.updateSettings).toHaveBeenCalledWith({ ratePerCreditHour: 1600, currency: 'EGP' }));
         expect(await screen.findByText('Billing settings saved')).toBeInTheDocument();

@@ -20,7 +20,7 @@ const PaymentsAdminPage = () => {
     const [saving, setSaving] = useState(false);
     const [receipt, setReceipt] = useState(null);
 
-    const apply = (d) => { setData(d); setForm({ rate: String(d.ratePerCreditHour), currency: d.currency }); };
+    const apply = (d) => { setData(d); setForm({ rate: String(d.rate), currency: d.currency }); };
     const load = useCallback(() => adminBillingAPI.overview().then((res) => apply(res.data.data))
         .catch((err) => setMessage({ variant: 'danger', text: err.response?.data?.message || 'Could not load billing.' })), []);
     useEffect(() => { load(); }, [load]);

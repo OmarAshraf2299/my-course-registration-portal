@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within, fireEvent } from '@testing-library/react';
 import InsightsPage from './InsightsPage';
 import { insightsAPI } from '../../api/axiosClient';
 
@@ -39,5 +39,19 @@ describe('InsightsPage', () => {
         expect(screen.getByText('Nobody is on a waiting list.')).toBeInTheDocument();
         expect(screen.getByText('No courses with sections yet.')).toBeInTheDocument();
         expect(screen.getByText('No section is almost full.')).toBeInTheDocument();
+    });
+
+    test('courseFillShowsTopTenThenAll', async () => {
+        const courseFill = Array.from({ length: 12 }, (_, i) => ({ courseId: i + 1, courseCode: `C-${i + 1}`,
+            courseTitle: `Course ${i + 1}`, capacity: 60, enrolled: 12 - i, fillPercent: 20 }));
+        insightsAPI.get.mockResolvedValue({ data: { data: { ...data, courseFill } } });
+        render(<InsightsPage />);
+        const table = await screen.findByRole('table', { name: /course fill/i });
+        expect(within(table).getAllByRole('progressbar')).toHaveLength(10);
+        expect(within(table).queryByText('C-11')).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Show all 12 courses' }));
+        expect(within(table).getAllByRole('progressbar')).toHaveLength(12);
+        fireEvent.click(screen.getByRole('button', { name: 'Show top 10' }));
+        expect(within(table).getAllByRole('progressbar')).toHaveLength(10);
     });
 });

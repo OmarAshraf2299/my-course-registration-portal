@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Navbar as BootstrapNavbar, Nav, Container, Dropdown, NavDropdown } from 'react-bootstrap';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import NotificationBell from './NotificationBell';
 
 const Navbar = () => {
     const { user, logout, isAdmin, isInstructor, isStudent } = useAuth();
@@ -242,6 +243,7 @@ const Navbar = () => {
 
                             {/* Right Side - User Menu */}
                             <Nav className="navbar-actions">
+                                <NotificationBell />
                                 <Dropdown align="end" className="user-dropdown">
                                     <Dropdown.Toggle className="user-menu-toggle" variant="light" aria-label="Account menu">
                                         <span className="user-avatar" aria-hidden="true">

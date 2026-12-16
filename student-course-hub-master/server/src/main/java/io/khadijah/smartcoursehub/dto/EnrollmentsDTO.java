@@ -18,4 +18,8 @@ public class EnrollmentsDTO implements Serializable {
     private String schedule;
     private String room;
     private String status;
+    /** Billing: UNPAID/PAID, OPEN/CLOSED and free lectures left; null when there is no active charge. */
+    private String paymentState;
+    private String access;
+    private Integer freeLecturesRemaining;
 }

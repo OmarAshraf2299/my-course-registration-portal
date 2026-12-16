@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-16 - Dynamic site, notifications, insights, reviews and tuition payments
+
+### Fixed
+- Create Account offered *Instructor* and *Administrator*, which the server has refused since Milestone 3; it now creates student accounts only and says so.
+- Student dashboard: stat, attendance and quick-action icons rendered at full width (their CSS classes had no rules).
+- Top bar: menu labels wrapped onto two lines and long emails pushed the menu; My Courses table broke words mid-letter ("Dr/op").
+
+### Added
+- **Editable content:** welcome-panel text stored in `site_settings` and edited on the admin *Site Content* page; **announcements** with add/edit/delete, audience and end date (`/api/admin/announcements`, `/api/announcements`).
+- **Notifications** (`/api/notifications`): waiting-list promotion, grade posted or changed, announcement, payment received, free-lecture warning and course closed. Bell with unread count and *Mark all as read*.
+- **Admin Insights** (`/api/admin/insights`): totals, full sections, longest waiting lists, almost-full sections, fill per course (top 10, *Show all*).
+- **Course reviews** (`/api/courses/{id}/reviews`, `/api/student/courses/{id}/review`, `DELETE /api/admin/reviews/{id}`).
+- **Tuition payments (simulated):** per-credit-hour charges created on enroll/promotion and voided on drop (paid money becomes credit); checkout with test cards only; receipts `RCPT-YYYY-NNNNNN`; admin *Payments* page with rate and currency settings (`/api/student/billing`, `/api/admin/billing`).
+- **2-lecture grace period** and closed-course enforcement (HTTP 402 *"This course is closed until you pay"*). Existing enrollments are back-filled as Unpaid with 2 free lectures on first start.
+
+### Verified
+- Backend 134/134, website 90/90, production build OK, live walkthrough on the local (H2) profile with 21 screenshots.
+
 ## [1.4.0] - 2026-12-13 - Milestone 6: Final Quality Assurance and Handover (release tag `v1.0.0`)
 
 ### Fixed

@@ -1,10 +1,11 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import CoursesPage from './CoursesPage';
-import { coursesAPI } from '../../api/axiosClient';
+import { coursesAPI, reviewsAPI } from '../../api/axiosClient';
 
 // Mock the API module
 jest.mock('../../api/axiosClient', () => ({
+    reviewsAPI: { list: jest.fn(), adminDelete: jest.fn() },
     coursesAPI: {
         getAll: jest.fn(),
         create: jest.fn(),
@@ -60,5 +61,22 @@ describe('CoursesPage', () => {
         // MATH201 should be visible, CS101 should not
         expect(screen.getByText('MATH201')).toBeInTheDocument();
         expect(screen.queryByText('CS101')).not.toBeInTheDocument();
+    });
+
+    test('adminDeletesReview', async () => {
+        coursesAPI.getAll.mockResolvedValue({ data: { data: mockCourses } });
+        reviewsAPI.list.mockResolvedValueOnce({ data: { data: { averageRating: 2, reviewCount: 1, reviews: [
+            { id: 44, studentName: 'Troll', rating: 2, comment: 'Rude words', createdAt: '2026-12-01T10:00:00' }] } } })
+            .mockResolvedValueOnce({ data: { data: { averageRating: null, reviewCount: 0, reviews: [] } } });
+        reviewsAPI.adminDelete.mockResolvedValue({ data: { message: 'Review removed' } });
+        jest.spyOn(window, 'confirm').mockReturnValue(true);
+        render(<CoursesPage />);
+        const buttons = await screen.findAllByRole('button', { name: /reviews for/i });
+        fireEvent.click(buttons[0]);
+        expect(await screen.findByText('Rude words')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: /remove review by troll/i }));
+        await waitFor(() => expect(reviewsAPI.adminDelete).toHaveBeenCalledWith(44));
+        expect(await screen.findByText('No reviews yet')).toBeInTheDocument();
+        window.confirm.mockRestore();
     });
 });

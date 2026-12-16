@@ -31,6 +31,9 @@ import java.util.stream.Collectors;
 public class AssignmentsService {
 
     @Autowired
+    private CourseAccessGuard accessGuard;
+
+    @Autowired
     private AssignmentsRepository assignmentsRepository;
 
     @Autowired
@@ -47,6 +50,9 @@ public class AssignmentsService {
 
     @Autowired
     private UsersRepository usersRepository;
+
+    @Autowired
+    private NotificationService notificationService;
 
     public Long save(Long instructorId, AssignmentsVO vO) {
         checkSectionOwnership(instructorId, vO.getSectionId());
@@ -110,15 +116,33 @@ public class AssignmentsService {
                         newSub.setSubmittedAt(new Date());
                         return newSub;
                     });
+            Integer previous = submission.getObtainedMarks();
             submission.setObtainedMarks(record.getObtainedMarks());
             submissionsRepository.save(submission);
+            if (record.getObtainedMarks() != null && !record.getObtainedMarks().equals(previous)) {
+                notifyGrade(record.getStudentId(), assignment, record.getObtainedMarks());
+            }
         }
     }
 
+    /** Only a new or changed mark notifies the student; it is sent after the grades are saved. */
+    private void notifyGrade(Long studentId, Assignments assignment, Integer obtained) {
+        String code = sectionsRepository.findById(assignment.getSectionId())
+                .flatMap(s -> coursesRepository.findById(s.getCourseId())).map(c -> c.getCode()).orElse("Course");
+        // A course closed for non-payment hides its grades, so the notification must not reveal the mark.
+        boolean closed = accessGuard.isClosed(studentId, assignment.getSectionId());
+        notificationService.notifyAfterCommit(studentId, io.khadijah.smartcoursehub.entity.NotificationType.GRADE_POSTED,
+                "New grade posted", code + " – " + assignment.getTitle() + ": "
+                        + (closed ? "a new grade is ready. Pay your fees to see it." : obtained + "/" + assignment.getTotalMarks()),
+                closed ? "/student/payments" : "/student/grades");
+    }
+
     public List<AssignmentsDTO> getByStudentId(Long studentId) {
+        java.util.Set<Long> closed = accessGuard.closedSectionIds(studentId);
         List<Long> sectionIds = enrollmentsRepository.findByStudentIdAndStatus(studentId, EnrollmentStatus.ENROLLED)
                 .stream()
                 .map(Enrollments::getSectionId)
+                .filter(id -> !closed.contains(id))
                 .collect(Collectors.toList());
 
         return assignmentsRepository.findBySectionIdIn(sectionIds)
@@ -128,8 +152,11 @@ public class AssignmentsService {
     }
 
     public List<SubmissionsDTO> getStudentGrades(Long studentId) {
+        java.util.Set<Long> closed = accessGuard.closedSectionIds(studentId);
         return submissionsRepository.findByStudentId(studentId)
                 .stream()
+                .filter(s -> closed.isEmpty() || assignmentsRepository.findById(s.getAssignmentId())
+                        .map(a -> !closed.contains(a.getSectionId())).orElse(true))
                 .map(this::toSubmissionsDTO)
                 .collect(Collectors.toList());
     }

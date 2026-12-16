@@ -29,6 +29,8 @@ describe('AvailableCoursesPage', () => {
             instructorName: 'Dr. Smith', 
             semester: 'Spring 2026',
             availableSeats: 5,
+            averageRating: 4.5,
+            reviewCount: 2,
             schedule: 'Mon 10:00',
             room: '101'
         },
@@ -309,5 +311,13 @@ describe('AvailableCoursesPage', () => {
         render(<AvailableCoursesPage />);
         expect(await screen.findByText('CS101')).toBeInTheDocument();
         expect(screen.queryByText('Could not load course sections. Please try again.')).not.toBeInTheDocument();
+    });
+
+    test('browseShowsAverage', async () => {
+        studentAPI.getAvailableSections.mockResolvedValue({ data: { data: mockSections } });
+        studentAPI.getEnrollments.mockResolvedValue({ data: { data: [] } });
+        render(<AvailableCoursesPage />);
+        expect(await screen.findByLabelText('Rated 4.5 out of 5 from 2 reviews')).toBeInTheDocument();
+        expect(screen.getByText('No reviews yet')).toBeInTheDocument();
     });
 });

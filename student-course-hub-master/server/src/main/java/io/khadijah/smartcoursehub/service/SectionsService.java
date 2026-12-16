@@ -23,6 +23,12 @@ import java.util.stream.Collectors;
 public class SectionsService {
 
     @Autowired
+    private ReviewService reviewService;
+
+    @Autowired
+    private BillingService billingService;
+
+    @Autowired
     private SectionsRepository sectionsRepository;
 
     @Autowired
@@ -68,6 +74,7 @@ public class SectionsService {
     public void delete(Long id) {
         Sections section = requireOne(id);
         waitlistService.deleteForSection(id);
+        billingService.voidChargesForSection(id);
         sectionsRepository.delete(section);
     }
 
@@ -125,9 +132,21 @@ public class SectionsService {
     }
 
     public List<SectionsDTO> getAll() {
-        return sectionsRepository.findAll().stream()
+        return withRatings(sectionsRepository.findAll().stream()
                 .map(this::toDTO)
-                .collect(Collectors.toList());
+                .collect(Collectors.toList()));
+    }
+
+    /** Feature D: adds each course's average rating and review count, using one grouped query. */
+    private List<SectionsDTO> withRatings(List<SectionsDTO> list) {
+        java.util.Map<Long, double[]> summary = reviewService.summaryFor(
+                list.stream().map(SectionsDTO::getCourseId).collect(Collectors.toSet()));
+        for (SectionsDTO dto : list) {
+            double[] s = summary.get(dto.getCourseId());
+            dto.setAverageRating(s == null ? null : s[0]);
+            dto.setReviewCount(s == null ? 0L : (long) s[1]);
+        }
+        return list;
     }
 
     public List<SectionsDTO> getByCourseId(Long courseId) {

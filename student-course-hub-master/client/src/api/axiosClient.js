@@ -125,4 +125,52 @@ export const studentAPI = {
     getAcademicProgressBySemester: (semester) => axiosClient.get(`/api/student/academic-progress/semester/${semester}`),
 };
 
+// Public site content (no sign-in needed)
+export const publicAPI = {
+    getSiteContent: () => axiosClient.get('/api/public/site-content'),
+};
+
+// Admin: editable sign-in / sign-up text
+export const contentAPI = {
+    get: () => axiosClient.get('/api/admin/site-content'),
+    update: (values) => axiosClient.put('/api/admin/site-content', values),
+};
+
+export const announcementsAPI = {
+    getActive: () => axiosClient.get('/api/announcements'),
+    getAll: () => axiosClient.get('/api/admin/announcements'),
+    create: (body) => axiosClient.post('/api/admin/announcements', body),
+    update: (id, body) => axiosClient.put(`/api/admin/announcements/${id}`, body),
+    delete: (id) => axiosClient.delete(`/api/admin/announcements/${id}`),
+};
+
+export const notificationsAPI = {
+    list: (limit = 10) => axiosClient.get('/api/notifications', { params: { limit } }),
+    markRead: (id) => axiosClient.post(`/api/notifications/${id}/read`),
+    markAllRead: () => axiosClient.post('/api/notifications/read-all'),
+};
+
+export const reviewsAPI = {
+    list: (courseId) => axiosClient.get(`/api/courses/${courseId}/reviews`),
+    save: (courseId, body) => axiosClient.post(`/api/student/courses/${courseId}/review`, body),
+    remove: (courseId) => axiosClient.delete(`/api/student/courses/${courseId}/review`),
+    adminDelete: (id) => axiosClient.delete(`/api/admin/reviews/${id}`),
+};
+
+export const insightsAPI = {
+    get: () => axiosClient.get('/api/admin/insights'),
+};
+
+// Demo payments: no real money is charged
+export const billingAPI = {
+    statement: () => axiosClient.get('/api/student/billing'),
+    pay: (body) => axiosClient.post('/api/student/billing/pay', body),
+    receipt: (receiptNumber) => axiosClient.get(`/api/student/billing/receipts/${encodeURIComponent(receiptNumber)}`),
+};
+
+export const adminBillingAPI = {
+    overview: () => axiosClient.get('/api/admin/billing'),
+    updateSettings: (body) => axiosClient.put('/api/admin/billing/settings', body),
+};
+
 export default axiosClient;

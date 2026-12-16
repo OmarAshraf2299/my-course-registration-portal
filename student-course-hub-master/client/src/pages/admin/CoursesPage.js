@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Container, Table, Button, Modal, Form, Alert, Card } from 'react-bootstrap';
 import { coursesAPI } from '../../api/axiosClient';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import AdminReviewsModal from '../../components/AdminReviewsModal';
 
 const CoursesPage = () => {
     const [courses, setCourses] = useState([]);
@@ -10,6 +11,7 @@ const CoursesPage = () => {
     const [showModal, setShowModal] = useState(false);
     const [editingCourse, setEditingCourse] = useState(null);
     const [searchQuery, setSearchQuery] = useState('');
+    const [reviewsCourse, setReviewsCourse] = useState(null);
     const [formData, setFormData] = useState({
         code: '',
         title: '',
@@ -137,7 +139,16 @@ const CoursesPage = () => {
                                             {course.creditHours} CH
                                         </span>
                                     </td>
-                                    <td className="text-end pe-4">
+                                    <td className="text-end pe-4 text-nowrap">
+                                        <Button
+                                            variant="outline-secondary"
+                                            size="sm"
+                                            className="me-2"
+                                            aria-label={`Reviews for ${course.code}`}
+                                            onClick={() => setReviewsCourse(course)}
+                                        >
+                                            Reviews
+                                        </Button>
                                         <Button
                                             variant="outline-primary"
                                             size="sm"
@@ -223,6 +234,7 @@ const CoursesPage = () => {
                     </Modal.Footer>
                 </Form>
             </Modal>
+            <AdminReviewsModal course={reviewsCourse} onHide={() => setReviewsCourse(null)} />
         </Container>
     );
 };

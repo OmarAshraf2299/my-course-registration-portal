@@ -58,6 +58,9 @@ const SectionDetailPage = () => {
         }
     };
 
+    // A student whose course is closed for non-payment cannot be marked; the server refuses it too.
+    const isLocked = (student) => student.access === 'CLOSED';
+
     const openAttendanceModal = async (session) => {
         setSelectedSession(session);
         try {
@@ -66,7 +69,7 @@ const SectionDetailPage = () => {
             
             const newRecords = {};
             // Default: All present if no record, or load existing
-            students.forEach(s => {
+            students.filter(s => !isLocked(s)).forEach(s => {
                 const record = existingRecords.find(r => r.studentId === s.studentId);
                 newRecords[s.studentId] = record ? record.status : 'PRESENT';
             });
@@ -80,7 +83,7 @@ const SectionDetailPage = () => {
 
     const handleMarkAll = (status) => {
         const newRecords = {};
-        students.forEach(s => {
+        students.filter(s => !isLocked(s)).forEach(s => {
             newRecords[s.studentId] = status;
         });
         setAttendanceRecords(newRecords);
@@ -97,6 +100,9 @@ const SectionDetailPage = () => {
 
             setSuccess('Attendance marked successfully');
             setShowAttendanceModal(false);
+            // Saving can close a course for unpaid students; reload so the next sheet locks them.
+            const studentsRes = await instructorAPI.getSectionStudents(sectionId);
+            setStudents(studentsRes.data.data || []);
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to mark attendance');
         }
@@ -243,6 +249,9 @@ const SectionDetailPage = () => {
                                 <tr key={student.studentId}>
                                     <td>{student.studentName}</td>
                                     <td>
+                                        {isLocked(student) ? (
+                                            <span className="locked-student" title="Course closed until the student pays">🔒 Unpaid</span>
+                                        ) : (
                                         <Form.Select 
                                             value={attendanceRecords[student.studentId]}
                                             onChange={(e) => setAttendanceRecords({
@@ -255,6 +264,7 @@ const SectionDetailPage = () => {
                                             <option value="LATE">Late</option>
                                             <option value="LEAVE">Leave</option>
                                         </Form.Select>
+                                        )}
                                     </td>
                                 </tr>
                             ))}

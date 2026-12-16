@@ -4,6 +4,8 @@ import { studentAPI } from '../../api/axiosClient';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import StudentSectionCard from '../../components/StudentSectionCard';
 import useCompactSectionLayout from '../../components/useCompactSectionLayout';
+import { Link } from 'react-router-dom';
+import { freeLecturesText } from './MyPaymentsPage';
 
 const MyEnrollmentsPage = () => {
     const compact = useCompactSectionLayout();
@@ -45,10 +47,28 @@ const MyEnrollmentsPage = () => {
         }
     };
 
+    // Tuition: Paid, Unpaid with the free lectures left, or closed until payment.
+    const renderPayment = enrollment => {
+        if (enrollment.status !== 'ENROLLED' || !enrollment.paymentState) return null;
+        if (enrollment.access === 'CLOSED') {
+            return (
+                <span className="payment-badges">
+                    <Badge bg="danger">🔒 Payment required</Badge>
+                    <Link to="/student/payments" className="btn btn-sm btn-primary">Pay</Link>
+                </span>
+            );
+        }
+        if (enrollment.paymentState === 'PAID') return <Badge bg="success">Paid</Badge>;
+        return <Badge bg="warning" text="dark">Unpaid – {freeLecturesText(enrollment.freeLecturesRemaining)}</Badge>;
+    };
+
     const renderStatus = enrollment => (
-        <Badge bg={enrollment.status === 'ENROLLED' ? 'success' : 'secondary'}>
-            {enrollment.status}
-        </Badge>
+        <span className="payment-badges">
+            <Badge bg={enrollment.status === 'ENROLLED' ? 'success' : 'secondary'}>
+                {enrollment.status}
+            </Badge>
+            {renderPayment(enrollment)}
+        </span>
     );
     const renderDrop = enrollment => enrollment.status === 'ENROLLED' && (
         <Button variant="outline-danger" onClick={() => handleShowDrop(enrollment)}>Drop</Button>

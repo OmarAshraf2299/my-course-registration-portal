@@ -5,6 +5,7 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 import StudentSectionCard from '../../components/StudentSectionCard';
 import useCompactSectionLayout from '../../components/useCompactSectionLayout';
 import CourseDetailsModal from './CourseDetailsModal';
+import { RatingSummary } from '../../components/StarRating';
 
 export const LOW_SEAT_THRESHOLD = 5;
 
@@ -52,6 +53,15 @@ const AvailableCoursesPage = () => {
     useEffect(() => {
         fetchData();
     }, []);
+
+    const renderRating = section => (
+        <div className="mt-1"><RatingSummary average={section.averageRating} count={section.reviewCount} /></div>
+    );
+
+    // Students may review a course while enrolled in any of its sections.
+    const enrolledCourseIds = new Set(enrollments
+        .map(e => sections.find(s => s.id === e.sectionId)?.courseId)
+        .filter(id => id != null));
 
     const isEnrolled = (sectionId) => {
         return enrollments.some(e => e.sectionId === sectionId);
@@ -220,7 +230,7 @@ const AvailableCoursesPage = () => {
                 {filteredSections.map(section => (
                     <StudentSectionCard
                         key={section.id}
-                        heading={<>{renderCourseCode(section)}<span className="d-block">{section.courseTitle}</span></>}
+                        heading={<>{renderCourseCode(section)}<span className="d-block">{section.courseTitle}</span>{renderRating(section)}</>}
                         fields={[
                             ['Instructor', section.instructorName || 'TBD'],
                             ['Semester', section.semester || 'TBD'],
@@ -254,6 +264,7 @@ const AvailableCoursesPage = () => {
                                     <td className="ps-4">
                                         {renderCourseCode(section)}
                                         <div className="small text-muted">{section.courseTitle}</div>
+                                        {renderRating(section)}
                                     </td>
                                     <td className="fw-medium">{section.instructorName}</td>
                                     <td>{section.semester}</td>
@@ -278,6 +289,8 @@ const AvailableCoursesPage = () => {
                 show={showDetails}
                 onHide={() => setShowDetails(false)}
                 onExited={() => setSelectedSection(null)}
+                canReview={!!selectedSection && enrolledCourseIds.has(selectedSection.courseId)}
+                onReviewsChanged={fetchData}
             />
         </Container>
     );

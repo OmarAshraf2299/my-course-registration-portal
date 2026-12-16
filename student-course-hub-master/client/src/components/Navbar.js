@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Navbar as BootstrapNavbar, Nav, Container, Dropdown } from 'react-bootstrap';
+import { Navbar as BootstrapNavbar, Nav, Container, Dropdown, NavDropdown } from 'react-bootstrap';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import NotificationBell from './NotificationBell';
 
 const Navbar = () => {
     const { user, logout, isAdmin, isInstructor, isStudent } = useAuth();
@@ -117,6 +118,40 @@ const Navbar = () => {
                                             </svg>
                                             <span>Sections</span>
                                         </Nav.Link>
+                                        <Nav.Link
+                                            as={Link}
+                                            to="/admin/payments"
+                                            className={`nav-link-modern ${location.pathname.startsWith('/admin/payments') ? 'active' : ''}`}
+                                            onClick={() => setExpanded(false)}
+                                        >
+                                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="nav-icon">
+                                                <path d="M20 4H4C2.89 4 2.01 4.89 2.01 6L2 18C2 19.11 2.89 20 4 20H20C21.11 20 22 19.11 22 18V6C22 4.89 21.11 4 20 4ZM20 18H4V12H20V18ZM20 8H4V6H20V8Z" fill="currentColor"/>
+                                            </svg>
+                                            <span>Payments</span>
+                                        </Nav.Link>
+                                        <Nav.Link
+                                            as={Link}
+                                            to="/admin/insights"
+                                            className={`nav-link-modern ${location.pathname.startsWith('/admin/insights') ? 'active' : ''}`}
+                                            onClick={() => setExpanded(false)}
+                                        >
+                                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="nav-icon">
+                                                <path d="M16 6L18.29 8.29L13.41 13.17L9.41 9.17L2 16.59L3.41 18L9.41 12L13.41 16L19.71 9.71L22 12V6H16Z" fill="currentColor"/>
+                                            </svg>
+                                            <span>Insights</span>
+                                        </Nav.Link>
+                                        <NavDropdown
+                                            title={<span>Content</span>}
+                                            id="admin-content-menu"
+                                            className={`nav-link-modern nav-dropdown-modern ${['/admin/site-content', '/admin/announcements'].some((p) => location.pathname.startsWith(p)) ? 'active' : ''}`}
+                                        >
+                                            <NavDropdown.Item as={Link} to="/admin/announcements" onClick={() => setExpanded(false)}>
+                                                Announcements
+                                            </NavDropdown.Item>
+                                            <NavDropdown.Item as={Link} to="/admin/site-content" onClick={() => setExpanded(false)}>
+                                                Site Content
+                                            </NavDropdown.Item>
+                                        </NavDropdown>
                                     </>
                                 )}
                                 {isInstructor && (
@@ -215,6 +250,17 @@ const Navbar = () => {
                                         </Nav.Link>
                                         <Nav.Link
                                             as={Link}
+                                            to="/student/payments"
+                                            className={`nav-link-modern ${location.pathname.startsWith('/student/payments') ? 'active' : ''}`}
+                                            onClick={() => setExpanded(false)}
+                                        >
+                                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="nav-icon">
+                                                <path d="M20 4H4C2.89 4 2.01 4.89 2.01 6L2 18C2 19.11 2.89 20 4 20H20C21.11 20 22 19.11 22 18V6C22 4.89 21.11 4 20 4ZM20 18H4V12H20V18ZM20 8H4V6H20V8Z" fill="currentColor"/>
+                                            </svg>
+                                            <span>Payments</span>
+                                        </Nav.Link>
+                                        <Nav.Link
+                                            as={Link}
                                             to="/student/progress"
                                             className={`nav-link-modern ${location.pathname.includes('/student/progress') ? 'active' : ''}`}
                                             onClick={() => setExpanded(false)}
@@ -230,6 +276,7 @@ const Navbar = () => {
 
                             {/* Right Side - User Menu */}
                             <Nav className="navbar-actions">
+                                <NotificationBell />
                                 <Dropdown align="end" className="user-dropdown">
                                     <Dropdown.Toggle className="user-menu-toggle" variant="light" aria-label="Account menu">
                                         <span className="user-avatar" aria-hidden="true">

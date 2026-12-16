@@ -1,5 +1,7 @@
 package io.khadijah.smartcoursehub.service;
 
+import io.khadijah.smartcoursehub.entity.ChargeStatus;
+
 import io.khadijah.smartcoursehub.dto.EnrollmentsDTO;
 import io.khadijah.smartcoursehub.entity.EnrollmentStatus;
 import io.khadijah.smartcoursehub.entity.Enrollments;
@@ -18,6 +20,12 @@ import java.util.stream.Collectors;
 
 @Service
 public class EnrollmentsService {
+
+    @Autowired
+    private BillingService billingService;
+
+    @Autowired
+    private io.khadijah.smartcoursehub.repository.TuitionChargeRepository tuitionChargeRepository;
 
     @Autowired
     private EnrollmentsRepository enrollmentsRepository;
@@ -59,6 +67,7 @@ public class EnrollmentsService {
 
         enrollment.setStatus(EnrollmentStatus.ENROLLED);
         enrollment = enrollmentsRepository.save(enrollment);
+        billingService.createChargeFor(enrollment);
 
         // M5 / MR-07: a direct enrollment releases the student's queue places for this course
         waitlistService.releaseEntriesAfterDirectEnrollment(studentId, section.getCourseId());
@@ -85,6 +94,7 @@ public class EnrollmentsService {
         }
         enrollment.setStatus(EnrollmentStatus.DROPPED);
         enrollmentsRepository.save(enrollment);
+        billingService.voidChargeFor(enrollment.getId());
 
         // M5 / MR-07: the freed seat goes to the first eligible waiting student (WL-06).
         // Same transaction: if promotion fails, the drop is rolled back too (WL-12).
@@ -129,6 +139,12 @@ public class EnrollmentsService {
         dto.setStudentId(enrollment.getStudentId());
         dto.setSectionId(enrollment.getSectionId());
         dto.setStatus(enrollment.getStatus());
+        tuitionChargeRepository.findByEnrollmentIdAndStatus(enrollment.getId(), ChargeStatus.ACTIVE).stream()
+                .findFirst().ifPresent(c -> {
+                    dto.setPaymentState(c.getPaymentState().name());
+                    dto.setAccess(c.getAccess().name());
+                    dto.setFreeLecturesRemaining(c.getFreeLecturesRemaining());
+                });
 
         // Fetch student name
         usersRepository.findById(enrollment.getStudentId()).ifPresent(student -> {

@@ -24,6 +24,10 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long>, J
 
     boolean existsBySessionIdAndStudentId(Long sessionId, Long studentId);
 
+    /** Lectures of a section that already have saved attendance (they count as held). */
+    @Query("SELECT DISTINCT a.session.id FROM Attendance a WHERE a.session.section.id = :sectionId")
+    java.util.Set<Long> findSessionIdsWithAttendance(@Param("sectionId") Long sectionId);
+
     Optional<Attendance> findBySessionIdAndStudentId(Long sessionId, Long studentId);
 
     List<Attendance> findAllBySessionIdAndStudentId(Long sessionId, Long studentId);

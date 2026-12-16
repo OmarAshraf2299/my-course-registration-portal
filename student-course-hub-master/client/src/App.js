@@ -13,6 +13,12 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import UsersPage from './pages/admin/UsersPage';
 import CoursesPage from './pages/admin/CoursesPage';
 import SectionsPage from './pages/admin/SectionsPage';
+import SiteContentPage from './pages/admin/SiteContentPage';
+import AnnouncementsPage from './pages/admin/AnnouncementsPage';
+import InsightsPage from './pages/admin/InsightsPage';
+import PaymentsAdminPage from './pages/admin/PaymentsAdminPage';
+import MyPaymentsPage from './pages/student/MyPaymentsPage';
+import ReceiptPage from './pages/student/ReceiptPage';
 
 // Instructor Pages
 import InstructorDashboard from './pages/instructor/InstructorDashboard';
@@ -50,6 +56,10 @@ function App() {
               </ProtectedRoute>
             } 
           />
+          <Route path="/admin/site-content" element={<ProtectedRoute allowedRoles={['ADMIN']}><SiteContentPage /></ProtectedRoute>} />
+          <Route path="/admin/payments" element={<ProtectedRoute allowedRoles={['ADMIN']}><PaymentsAdminPage /></ProtectedRoute>} />
+          <Route path="/admin/insights" element={<ProtectedRoute allowedRoles={['ADMIN']}><InsightsPage /></ProtectedRoute>} />
+          <Route path="/admin/announcements" element={<ProtectedRoute allowedRoles={['ADMIN']}><AnnouncementsPage /></ProtectedRoute>} />
           <Route 
             path="/admin/users" 
             element={
@@ -142,6 +152,8 @@ function App() {
               </ProtectedRoute>
             } 
           />
+          <Route path="/student/payments" element={<ProtectedRoute allowedRoles={['STUDENT']}><MyPaymentsPage /></ProtectedRoute>} />
+          <Route path="/student/payments/receipts/:receiptNumber" element={<ProtectedRoute allowedRoles={['STUDENT']}><ReceiptPage /></ProtectedRoute>} />
           <Route 
             path="/student/waitlist" 
             element={

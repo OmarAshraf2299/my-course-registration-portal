@@ -32,9 +32,12 @@ public class BillingService {
     private final SectionsRepository sections;
     private final CoursesRepository courses;
     private final SiteContentService settings;
+    private final GraceService grace;
 
     public BillingService(TuitionChargeRepository charges, PaymentRepository payments, EnrollmentsRepository enrollments,
-                          SectionsRepository sections, CoursesRepository courses, SiteContentService settings) {
+                          SectionsRepository sections, CoursesRepository courses, SiteContentService settings,
+                          GraceService grace) {
+        this.grace = grace;
         this.charges = charges;
         this.payments = payments;
         this.enrollments = enrollments;
@@ -114,6 +117,7 @@ public class BillingService {
 
     @Transactional
     public StatementDTO statement(Long studentId) {
+        grace.refreshStudent(studentId);
         BigDecimal raw = balance(studentId);
         List<TuitionCharge> list = charges.findByStudentIdOrderByCreatedAtAscIdAsc(studentId);
         List<ChargeDTO> chargeDTOs = toDTOs(list);

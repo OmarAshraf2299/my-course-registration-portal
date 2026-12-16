@@ -29,6 +29,9 @@ import java.util.stream.Collectors;
 public class AttendanceService {
 
     @Autowired
+    private GraceService graceService;
+
+    @Autowired
     private AttendanceRepository attendanceRepository;
 
     @Autowired
@@ -132,6 +135,9 @@ public class AttendanceService {
                 attendanceRepository.saveAll(existing);
             }
         }
+        // A lecture with saved attendance counts as held for the 2-lecture grace period.
+        attendanceRepository.flush();
+        graceService.refreshSection(session.getSection().getId());
     }
 
 

@@ -28,6 +28,10 @@ public interface TuitionChargeRepository extends JpaRepository<TuitionCharge, Lo
 
     boolean existsByStudentId(Long studentId);
 
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT c FROM TuitionCharge c WHERE c.id = :id")
+    java.util.Optional<TuitionCharge> findByIdForUpdate(@Param("id") Long id);
+
     long count();
 
     @Query("SELECT COALESCE(SUM(c.amount), 0) FROM TuitionCharge c WHERE c.studentId = :studentId AND c.status = 'ACTIVE'")

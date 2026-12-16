@@ -2,16 +2,17 @@ import React, { useState } from 'react';
 import { Form, Button, Alert, InputGroup } from 'react-bootstrap';
 import { Link, useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import useSiteContent, { splitStat } from '../hooks/useSiteContent';
 
 const RegisterPage = () => {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    const [role, setRole] = useState('STUDENT');
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const { content } = useSiteContent();
     const { register, user } = useAuth();
     const navigate = useNavigate();
 
@@ -30,7 +31,7 @@ const RegisterPage = () => {
         }
 
         setLoading(true);
-        const result = await register(name, email, password, role);
+        const result = await register(name, email, password, 'STUDENT');
         setLoading(false);
 
         if (result.success) {
@@ -49,11 +50,6 @@ const RegisterPage = () => {
         return <Navigate to="/student" />;
     }
 
-    const roleOptions = [
-        { value: 'STUDENT', label: 'Student', icon: '🎓', desc: 'Enroll in courses and track progress' },
-        { value: 'INSTRUCTOR', label: 'Instructor', icon: '👨‍🏫', desc: 'Create and manage courses' },
-        { value: 'ADMIN', label: 'Administrator', icon: '⚙️', desc: 'Full system access' }
-    ];
 
     return (
         <div className="auth-page">
@@ -71,23 +67,20 @@ const RegisterPage = () => {
                     </div>
 
                     <div className="auth-branding-text">
-                        <h1>Start Your Journey</h1>
-                        <p>Join thousands of students and instructors on their path to success.</p>
+                        <h1>{content['register.heading']}</h1>
+                        <p>{content['register.subtitle']}</p>
                     </div>
 
                     <div className="auth-stats">
-                        <div className="auth-stat">
-                            <div className="auth-stat-number">10K+</div>
-                            <div className="auth-stat-label">Students</div>
-                        </div>
-                        <div className="auth-stat">
-                            <div className="auth-stat-number">500+</div>
-                            <div className="auth-stat-label">Courses</div>
-                        </div>
-                        <div className="auth-stat">
-                            <div className="auth-stat-number">98%</div>
-                            <div className="auth-stat-label">Satisfaction</div>
-                        </div>
+                        {['register.feature1', 'register.feature2', 'register.feature3'].map((key) => {
+                            const stat = splitStat(content[key]);
+                            return (
+                                <div className="auth-stat" key={key}>
+                                    <div className="auth-stat-number">{stat.value}</div>
+                                    <div className="auth-stat-label">{stat.label}</div>
+                                </div>
+                            );
+                        })}
                     </div>
 
                     {/* Decorative Elements */}
@@ -117,7 +110,7 @@ const RegisterPage = () => {
                     )}
 
                     <Form onSubmit={handleSubmit} className="auth-form">
-                        <Form.Group className="auth-input-group">
+                        <Form.Group className="auth-input-group" controlId="regName">
                             <Form.Label>Full Name</Form.Label>
                             <InputGroup>
                                 <InputGroup.Text className="auth-input-icon">
@@ -136,7 +129,7 @@ const RegisterPage = () => {
                             </InputGroup>
                         </Form.Group>
 
-                        <Form.Group className="auth-input-group">
+                        <Form.Group className="auth-input-group" controlId="regEmail">
                             <Form.Label>Email Address</Form.Label>
                             <InputGroup>
                                 <InputGroup.Text className="auth-input-icon">
@@ -156,7 +149,7 @@ const RegisterPage = () => {
                         </Form.Group>
 
                         <div className="auth-input-row">
-                            <Form.Group className="auth-input-group">
+                            <Form.Group className="auth-input-group" controlId="regPassword">
                                 <Form.Label>Password</Form.Label>
                                 <InputGroup>
                                     <InputGroup.Text className="auth-input-icon">
@@ -175,7 +168,7 @@ const RegisterPage = () => {
                                 </InputGroup>
                             </Form.Group>
 
-                            <Form.Group className="auth-input-group">
+                            <Form.Group className="auth-input-group" controlId="regConfirm">
                                 <Form.Label>Confirm Password</Form.Label>
                                 <InputGroup>
                                     <InputGroup.Text className="auth-input-icon">
@@ -205,21 +198,9 @@ const RegisterPage = () => {
                             />
                         </div>
 
-                        <Form.Group className="auth-input-group">
-                            <Form.Label>I am a...</Form.Label>
-                            <div className="auth-role-selector">
-                                {roleOptions.map((option) => (
-                                    <div
-                                        key={option.value}
-                                        className={`auth-role-option ${role === option.value ? 'active' : ''}`}
-                                        onClick={() => setRole(option.value)}
-                                    >
-                                        <span className="auth-role-icon">{option.icon}</span>
-                                        <span className="auth-role-label">{option.label}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </Form.Group>
+                        <p className="auth-staff-note">
+                            Creating a student account. Instructor and administrator accounts are created by an administrator.
+                        </p>
 
                         <Button
                             variant="primary"

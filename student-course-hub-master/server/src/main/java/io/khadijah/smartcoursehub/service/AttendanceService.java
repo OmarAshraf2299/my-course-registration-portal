@@ -29,6 +29,9 @@ import java.util.stream.Collectors;
 public class AttendanceService {
 
     @Autowired
+    private CourseAccessGuard accessGuard;
+
+    @Autowired
     private GraceService graceService;
 
     @Autowired
@@ -112,6 +115,10 @@ public class AttendanceService {
                     EnrollmentStatus.ENROLLED)) {
                 throw new IllegalStateException("Student is not enrolled in this section");
             }
+            if (accessGuard.isClosed(record.getStudentId(), session.getSection().getId())) {
+                String name = usersRepository.findById(record.getStudentId()).map(u -> u.getName()).orElse("Student");
+                throw new IllegalStateException(name + ": " + CourseClosedException.MESSAGE);
+            }
 
             AttendanceStatus status;
             try {
@@ -152,12 +159,15 @@ public class AttendanceService {
     }
 
     public List<AttendanceDTO> getStudentAttendance(Long studentId) {
+        java.util.Set<Long> closed = accessGuard.closedSectionIds(studentId);
         return attendanceRepository.findByStudentId(studentId).stream()
+                .filter(a -> !closed.contains(a.getSession().getSection().getId()))
                 .map(this::toDTO)
                 .collect(Collectors.toList());
     }
     
     public List<AttendanceDTO> getStudentAttendanceForSection(Long studentId, Long sectionId) {
+        accessGuard.requireOpen(studentId, sectionId);
         return attendanceRepository.findByStudentIdAndSession_SectionId(studentId, sectionId).stream()
                 .map(this::toDTO)
                 .collect(Collectors.toList());
@@ -167,8 +177,10 @@ public class AttendanceService {
     public List<AttendanceSummaryDTO> getStudentAttendanceSummary(Long studentId) {
         List<AttendanceSummaryDTO> summaries = new ArrayList<>();
         
+        java.util.Set<Long> closed = accessGuard.closedSectionIds(studentId);
         enrollmentsRepository.findByStudentIdAndStatus(studentId, EnrollmentStatus.ENROLLED).forEach(enrollment -> {
             Long sectionId = enrollment.getSectionId();
+            if (closed.contains(sectionId)) return;
             // Count recorded sessions, not rows left by the old insert-only writer.
             Map<Long, AttendanceStatus> statusBySession = new HashMap<>();
             attendanceRepository.findByStudentIdAndSession_SectionId(studentId, sectionId).forEach(attendance -> {

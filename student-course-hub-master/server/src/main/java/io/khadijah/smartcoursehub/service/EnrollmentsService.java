@@ -1,5 +1,7 @@
 package io.khadijah.smartcoursehub.service;
 
+import io.khadijah.smartcoursehub.entity.ChargeStatus;
+
 import io.khadijah.smartcoursehub.dto.EnrollmentsDTO;
 import io.khadijah.smartcoursehub.entity.EnrollmentStatus;
 import io.khadijah.smartcoursehub.entity.Enrollments;
@@ -21,6 +23,9 @@ public class EnrollmentsService {
 
     @Autowired
     private BillingService billingService;
+
+    @Autowired
+    private io.khadijah.smartcoursehub.repository.TuitionChargeRepository tuitionChargeRepository;
 
     @Autowired
     private EnrollmentsRepository enrollmentsRepository;
@@ -134,6 +139,12 @@ public class EnrollmentsService {
         dto.setStudentId(enrollment.getStudentId());
         dto.setSectionId(enrollment.getSectionId());
         dto.setStatus(enrollment.getStatus());
+        tuitionChargeRepository.findByEnrollmentIdAndStatus(enrollment.getId(), ChargeStatus.ACTIVE).stream()
+                .findFirst().ifPresent(c -> {
+                    dto.setPaymentState(c.getPaymentState().name());
+                    dto.setAccess(c.getAccess().name());
+                    dto.setFreeLecturesRemaining(c.getFreeLecturesRemaining());
+                });
 
         // Fetch student name
         usersRepository.findById(enrollment.getStudentId()).ifPresent(student -> {

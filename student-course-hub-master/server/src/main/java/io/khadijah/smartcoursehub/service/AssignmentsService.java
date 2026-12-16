@@ -31,6 +31,9 @@ import java.util.stream.Collectors;
 public class AssignmentsService {
 
     @Autowired
+    private CourseAccessGuard accessGuard;
+
+    @Autowired
     private AssignmentsRepository assignmentsRepository;
 
     @Autowired
@@ -132,9 +135,11 @@ public class AssignmentsService {
     }
 
     public List<AssignmentsDTO> getByStudentId(Long studentId) {
+        java.util.Set<Long> closed = accessGuard.closedSectionIds(studentId);
         List<Long> sectionIds = enrollmentsRepository.findByStudentIdAndStatus(studentId, EnrollmentStatus.ENROLLED)
                 .stream()
                 .map(Enrollments::getSectionId)
+                .filter(id -> !closed.contains(id))
                 .collect(Collectors.toList());
 
         return assignmentsRepository.findBySectionIdIn(sectionIds)
@@ -144,8 +149,11 @@ public class AssignmentsService {
     }
 
     public List<SubmissionsDTO> getStudentGrades(Long studentId) {
+        java.util.Set<Long> closed = accessGuard.closedSectionIds(studentId);
         return submissionsRepository.findByStudentId(studentId)
                 .stream()
+                .filter(s -> closed.isEmpty() || assignmentsRepository.findById(s.getAssignmentId())
+                        .map(a -> !closed.contains(a.getSectionId())).orElse(true))
                 .map(this::toSubmissionsDTO)
                 .collect(Collectors.toList());
     }

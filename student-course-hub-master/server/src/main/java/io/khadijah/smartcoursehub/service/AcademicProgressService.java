@@ -28,6 +28,9 @@ import java.util.stream.Collectors;
 public class AcademicProgressService {
 
     @Autowired
+    private CourseAccessGuard accessGuard;
+
+    @Autowired
     private UsersRepository usersRepository;
 
     @Autowired
@@ -58,8 +61,10 @@ public class AcademicProgressService {
         int totalCredits = 0;
 
         List<Enrollments> enrollments = enrollmentsRepository.findByStudentIdAndStatus(studentId, EnrollmentStatus.ENROLLED);
+        java.util.Set<Long> closed = accessGuard.closedSectionIds(studentId);
 
         for (Enrollments enrollment : enrollments) {
+            if (closed.contains(enrollment.getSectionId())) continue;
             CourseGradeDTO courseGrade = calculateCourseGrade(studentId, enrollment.getSectionId());
             if (courseGrade != null) {
                 courseGrades.add(courseGrade);
@@ -89,7 +94,9 @@ public class AcademicProgressService {
 
         List<Enrollments> enrollments = enrollmentsRepository.findByStudentIdAndStatus(studentId, EnrollmentStatus.ENROLLED);
 
+        java.util.Set<Long> closedSections = accessGuard.closedSectionIds(studentId);
         for (Enrollments enrollment : enrollments) {
+            if (closedSections.contains(enrollment.getSectionId())) continue;
             Sections section = sectionsRepository.findById(enrollment.getSectionId()).orElse(null);
             if (section != null && section.getSemester().equals(semester)) {
                 CourseGradeDTO courseGrade = calculateCourseGrade(studentId, enrollment.getSectionId());

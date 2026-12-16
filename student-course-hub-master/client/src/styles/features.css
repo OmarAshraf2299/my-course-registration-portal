@@ -40,3 +40,9 @@
 .notification-message { font-size: 0.875rem; color: #4b5563; }
 .notification-time { font-size: 0.75rem; color: #9ca3af; }
 .navbar-modern .navbar-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+/* Insights stat cards */
+.insight-stat .card-body { padding: 1rem 1.1rem; }
+.insight-stat-icon { font-size: 1.25rem; }
+.insight-stat-value { font-size: 1.75rem; font-weight: 700; line-height: 1.2; margin-top: 0.25rem; }
+.insight-stat-label { color: #6b7280; font-size: 0.85rem; }

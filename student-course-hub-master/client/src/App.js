@@ -16,6 +16,7 @@ import SectionsPage from './pages/admin/SectionsPage';
 import SiteContentPage from './pages/admin/SiteContentPage';
 import AnnouncementsPage from './pages/admin/AnnouncementsPage';
 import InsightsPage from './pages/admin/InsightsPage';
+import PaymentsAdminPage from './pages/admin/PaymentsAdminPage';
 import MyPaymentsPage from './pages/student/MyPaymentsPage';
 import ReceiptPage from './pages/student/ReceiptPage';
 
@@ -56,6 +57,7 @@ function App() {
             } 
           />
           <Route path="/admin/site-content" element={<ProtectedRoute allowedRoles={['ADMIN']}><SiteContentPage /></ProtectedRoute>} />
+          <Route path="/admin/payments" element={<ProtectedRoute allowedRoles={['ADMIN']}><PaymentsAdminPage /></ProtectedRoute>} />
           <Route path="/admin/insights" element={<ProtectedRoute allowedRoles={['ADMIN']}><InsightsPage /></ProtectedRoute>} />
           <Route path="/admin/announcements" element={<ProtectedRoute allowedRoles={['ADMIN']}><AnnouncementsPage /></ProtectedRoute>} />
           <Route 

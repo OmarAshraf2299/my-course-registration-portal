@@ -103,3 +103,93 @@
 
 /* Instructor attendance: course closed for non-payment */
 .locked-student { color: #b91c1c; font-weight: 600; font-size: 0.875rem; }
+
+/* ---------- Polish: student dashboard ----------
+   The dashboard markup uses .stat-card-*, .welcome-illustration, .attendance-* and .quick-action-btn,
+   which had no matching rules, so every icon rendered at full container width. */
+.dashboard-container .dashboard-welcome { padding: 1.75rem 2rem; }
+.dashboard-container .welcome-content { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; width: 100%; }
+.dashboard-container .welcome-greeting { color: var(--primary-600); font-weight: 600; }
+.dashboard-container .welcome-name { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 800; margin: 0.15rem 0 0.35rem; }
+.dashboard-container .welcome-subtitle { color: #6b7280; margin: 0; }
+.dashboard-container .welcome-illustration { flex: 0 0 auto; width: 120px; }
+.dashboard-container .welcome-illustration svg { width: 100%; height: auto; display: block; }
+@media (max-width: 575.98px) { .dashboard-container .welcome-illustration { display: none; } }
+
+.dashboard-container .stat-card { position: relative; height: 100%; display: flex; flex-direction: column; gap: 0.75rem;
+  padding: 1.25rem; background: #fff; border: 1px solid #eef0f3; border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04); transition: box-shadow 0.2s ease, transform 0.2s ease; }
+.dashboard-container .stat-card:hover { box-shadow: 0 8px 20px rgba(17, 24, 39, 0.08); transform: translateY(-2px); }
+.dashboard-container .stat-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center;
+  justify-content: center; color: #fff; flex: 0 0 auto; }
+.dashboard-container .stat-icon svg { width: 22px; height: 22px; }
+.dashboard-container .stat-card-primary .stat-icon { background: linear-gradient(135deg, var(--primary-300), var(--primary-500)); }
+.dashboard-container .stat-card-success .stat-icon { background: linear-gradient(135deg, #6ee7b7, #10b981); }
+.dashboard-container .stat-card-warning .stat-icon { background: linear-gradient(135deg, #fcd34d, #f59e0b); }
+.dashboard-container .stat-card-info .stat-icon { background: linear-gradient(135deg, var(--secondary-300), var(--secondary-500)); }
+.dashboard-container .stat-content { display: flex; flex-direction: column; }
+.dashboard-container .stat-value { font-size: 1.85rem; font-weight: 800; line-height: 1.1; color: #111827; }
+.dashboard-container .stat-label { color: #6b7280; font-size: 0.9rem; }
+.dashboard-container .stat-link { margin-top: auto; display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.875rem; font-weight: 600; color: var(--primary-600); text-decoration: none; }
+.dashboard-container .stat-link svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+.dashboard-container .stat-link:hover svg { transform: translateX(3px); }
+.dashboard-container .stat-progress { height: 6px; }
+
+.dashboard-container .card-header-icon svg, .dashboard-container .empty-icon svg { width: 20px; height: 20px; }
+.dashboard-container .empty-icon { color: #9ca3af; margin-bottom: 0.5rem; }
+.dashboard-container .empty-state { text-align: center; padding: 1.5rem 1rem; }
+
+.dashboard-container .attendance-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 0.85rem 1.25rem; border-top: 1px solid #f3f4f6; }
+.dashboard-container .attendance-item:first-child { border-top: 0; }
+.dashboard-container .attendance-code { font-weight: 700; display: block; margin-bottom: 0.25rem; }
+.dashboard-container .attendance-stats { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.85rem; color: #4b5563; }
+.dashboard-container .attendance-present, .dashboard-container .attendance-absent { display: inline-flex; align-items: center; gap: 0.3rem; }
+.dashboard-container .attendance-present svg, .dashboard-container .attendance-absent svg { width: 16px; height: 16px; }
+.dashboard-container .attendance-present svg { color: #10b981; }
+.dashboard-container .attendance-absent svg { color: #ef4444; }
+.dashboard-container .percentage-circle { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-weight: 700; font-size: 0.85rem; border: 3px solid #e5e7eb; }
+.dashboard-container .percentage-circle.good { border-color: #10b981; color: #047857; }
+.dashboard-container .percentage-circle.low { border-color: #f59e0b; color: #b45309; }
+
+.dashboard-container .quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; padding: 1.25rem; }
+.dashboard-container .quick-action-btn { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1rem 0.75rem;
+  border: 1px solid #eef0f3; border-radius: 12px; background: #fff; font-weight: 600; font-size: 0.875rem; text-align: center;
+  color: var(--primary-600); text-decoration: none; transition: background 0.2s ease, border-color 0.2s ease; }
+.dashboard-container .quick-action-btn:hover { background: var(--primary-50); border-color: var(--primary-200); }
+.dashboard-container .quick-action-btn svg { width: 26px; height: 26px; }
+
+/* ---------- Polish: top bar ---------- */
+.navbar-modern .nav-link-modern, .navbar-modern .nav-link-modern span { white-space: nowrap; }
+@media (min-width: 1200px) and (max-width: 1499.98px) {
+  .navbar-modern .navbar-nav-modern .nav-link-modern { padding-left: 0.5rem; padding-right: 0.5rem; font-size: 0.875rem; }
+  .navbar-modern .navbar-nav-modern .nav-icon { display: none; }
+}
+.navbar-modern .user-email, .navbar-modern .user-name { display: block; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-dropdown-modern .dropdown-toggle { display: inline-flex; align-items: center; gap: 0.25rem; }
+
+/* ---------- Polish: tables ---------- */
+.page-container .table td.small, .page-container .table th { white-space: nowrap; }
+
+/* Top-bar account button: one line, ellipsis (the open menu still shows the full email) */
+@media (min-width: 1200px) {
+  .navbar-modern .user-menu-toggle .user-email, .navbar-modern .user-menu-toggle .user-name {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; max-width: 10rem; }
+}
+
+/* Dashboard card headers: icon beside the title */
+.dashboard-container .card-header-content { display: flex; align-items: center; gap: 0.75rem; }
+.dashboard-container .card-header-icon { width: 38px; height: 38px; border-radius: 10px; flex: 0 0 auto; display: flex;
+  align-items: center; justify-content: center; background: var(--primary-50); color: var(--primary-600); }
+.dashboard-container .card-header-icon-success { background: #ecfdf5; color: #059669; }
+.dashboard-container .card-header-icon-warning { background: #fffbeb; color: #d97706; }
+.dashboard-container .card-header-title { margin-bottom: 0.1rem; }
+.dashboard-container .card-header-subtitle { margin-bottom: 0; font-size: 0.85rem; color: #6b7280; font-weight: 400; }
+.dashboard-container .course-code { font-weight: 700; margin-right: 0.5rem; }
+.dashboard-container .room-label { margin-right: 0.3rem; color: #9ca3af; font-size: 0.8rem; text-transform: uppercase; }
+.dashboard-container .quick-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 400px) { .dashboard-container .quick-actions { grid-template-columns: 1fr; } }
+.dashboard-container .course-code, .dashboard-container .attendance-code { white-space: nowrap; }
+@media (max-width: 575.98px) { .dashboard-container .course-room { display: none; } }

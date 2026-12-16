@@ -95,7 +95,7 @@ const MyPaymentsPage = () => {
                                             <td>{voided ? <Badge bg="secondary">Dropped</Badge>
                                                 : c.paymentState === 'PAID' ? <Badge bg="success">Paid</Badge>
                                                     : <Badge bg="warning" text="dark">Unpaid</Badge>}</td>
-                                            <td className="small">{voided || c.paymentState === 'PAID' ? '—' : freeLecturesText(c.freeLecturesRemaining)}</td>
+                                            <td className="small text-nowrap">{voided || c.paymentState === 'PAID' ? '—' : freeLecturesText(c.freeLecturesRemaining)}</td>
                                             <td>{voided ? '—' : c.access === 'CLOSED'
                                                 ? <Badge bg="danger">🔒 Closed</Badge> : <span className="text-success small">Open</span>}</td>
                                         </tr>

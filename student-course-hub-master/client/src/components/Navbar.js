@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Navbar as BootstrapNavbar, Nav, Container, Dropdown } from 'react-bootstrap';
+import { Navbar as BootstrapNavbar, Nav, Container, Dropdown, NavDropdown } from 'react-bootstrap';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -117,6 +117,18 @@ const Navbar = () => {
                                             </svg>
                                             <span>Sections</span>
                                         </Nav.Link>
+                                        <NavDropdown
+                                            title={<span>Content</span>}
+                                            id="admin-content-menu"
+                                            className={`nav-link-modern nav-dropdown-modern ${['/admin/site-content', '/admin/announcements'].some((p) => location.pathname.startsWith(p)) ? 'active' : ''}`}
+                                        >
+                                            <NavDropdown.Item as={Link} to="/admin/announcements" onClick={() => setExpanded(false)}>
+                                                Announcements
+                                            </NavDropdown.Item>
+                                            <NavDropdown.Item as={Link} to="/admin/site-content" onClick={() => setExpanded(false)}>
+                                                Site Content
+                                            </NavDropdown.Item>
+                                        </NavDropdown>
                                     </>
                                 )}
                                 {isInstructor && (

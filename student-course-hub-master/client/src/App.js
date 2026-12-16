@@ -13,6 +13,8 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import UsersPage from './pages/admin/UsersPage';
 import CoursesPage from './pages/admin/CoursesPage';
 import SectionsPage from './pages/admin/SectionsPage';
+import SiteContentPage from './pages/admin/SiteContentPage';
+import AnnouncementsPage from './pages/admin/AnnouncementsPage';
 
 // Instructor Pages
 import InstructorDashboard from './pages/instructor/InstructorDashboard';
@@ -50,6 +52,8 @@ function App() {
               </ProtectedRoute>
             } 
           />
+          <Route path="/admin/site-content" element={<ProtectedRoute allowedRoles={['ADMIN']}><SiteContentPage /></ProtectedRoute>} />
+          <Route path="/admin/announcements" element={<ProtectedRoute allowedRoles={['ADMIN']}><AnnouncementsPage /></ProtectedRoute>} />
           <Route 
             path="/admin/users" 
             element={

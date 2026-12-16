@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import AnnouncementsCard from '../../components/AnnouncementsCard';
 import { Container, Row, Col, Card, Table, Badge } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { instructorAPI } from '../../api/axiosClient';
@@ -31,6 +32,8 @@ const InstructorDashboard = () => {
                 <h2 className="mb-2 fw-bold">Instructor Dashboard</h2>
                 <p className="text-muted">Manage your courses and students</p>
             </div>
+
+            <AnnouncementsCard />
 
             <Row className="mb-4">
                 <Col md={6} className="mb-4">

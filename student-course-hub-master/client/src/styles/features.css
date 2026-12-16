@@ -1,0 +1,19 @@
+/* Shared layout for the pages added with dynamic content, notifications, insights, reviews and payments. */
+.page-container { padding-top: 0.5rem; padding-bottom: 3rem; }
+.page-heading { margin-bottom: 1.75rem; }
+.page-heading h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+
+/* Site Content: live preview of the sign-in panels */
+.content-preview { top: 90px; z-index: 1; }
+.content-preview .auth-branding { display: flex; width: 100%; border-radius: 16px; padding: 2rem; min-height: 0; }
+.content-preview .auth-branding-text h1 { font-size: 1.75rem; }
+
+/* Dashboard announcements */
+.announcements-card { border: 1px solid var(--primary-200); background: var(--primary-50); }
+.announcements-title { font-weight: 700; margin-bottom: 0.75rem; }
+.announcements-list { list-style: none; padding: 0; margin: 0; }
+.announcements-list li { padding: 0.75rem 0; border-top: 1px solid var(--primary-100); }
+.announcements-list li:first-child { border-top: 0; padding-top: 0; }
+
+/* Create-account note about staff accounts */
+.auth-staff-note { font-size: 0.85rem; color: #6b7280; margin: 0.25rem 0 1rem; }
